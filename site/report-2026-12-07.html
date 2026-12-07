@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物医药晨报 · 2026-12-07</title>
+<script src="config.js"></script>
+<script>try{var q=new URLSearchParams(location.search).get("theme");document.documentElement.setAttribute("data-theme",q||localStorage.getItem("pharma_theme")||"dark");}catch(e){}</script>
+<style>
+  :root{
+    --bg:#0b0f17; --bg2:#0e131d; --card:#151b27; --line:#263041;
+    --text:#e8edf5; --muted:#9aa7bd; --faint:#6b7689;
+    --accent:#34d399; --accent2:#22d3ee; --chip:#1e2a3d; --chiptext:#7dd3c0; --gold:#fbbf24;
+    --bodybg:radial-gradient(1200px 600px at 70% -10%, #122031 0%, #0b0f17 55%);
+    --navbg:rgba(11,15,23,.9); --navbg2:rgba(11,15,23,.85);
+    --tint-reg:#1b2220; --tint-deal:#151d24; --tint-policy:#171720;
+    --sumtext:#dbe3ee;
+    --serif:"Noto Serif SC","Songti SC","SimSun","STSong",serif;
+  }
+  html[data-theme="light"]{
+    --bg:#f6f8fb; --bg2:#eef2f7; --card:#ffffff; --line:#e2e8f0;
+    --text:#0f172a; --muted:#475569; --faint:#94a3b8;
+    --accent:#0d9488; --accent2:#0891b2; --chip:#e8f1f0; --chiptext:#0f766e; --gold:#b45309;
+    --bodybg:radial-gradient(1200px 600px at 70% -10%, #e6f0f5 0%, #f6f8fb 55%);
+    --navbg:rgba(255,255,255,.92); --navbg2:rgba(255,255,255,.88);
+    --tint-reg:#fffaf0; --tint-deal:#f0f9ff; --tint-policy:#f5f3ff;
+    --sumtext:#334155;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bodybg) fixed;
+    color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px 60px}
+  /* 站点顶栏 */
+  .sitenav{position:sticky;top:0;z-index:30;background:var(--navbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .sitenav .inner{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+  .sitenav .brand{font-weight:800;font-size:16px;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:7px}
+  .sitenav .brand .badge{font-size:18px}
+  .sitenav a.navlink{font-size:14px;color:var(--muted);text-decoration:none;transition:.15s}
+  .sitenav a.navlink:hover,.sitenav a.navlink.active{color:var(--accent)}
+  .sitenav .spacer{flex:1}
+  .favToggle{cursor:pointer;font-size:13px;color:var(--muted);border:1px solid var(--line);background:transparent;padding:6px 12px;border-radius:999px;transition:.15s}
+  .favToggle:hover{color:var(--text);border-color:var(--gold)}
+  .favToggle.on{color:#0b0f17;background:var(--gold);border-color:var(--gold);font-weight:700}
+  .favCount{font-size:12.5px;color:var(--faint)}
+  /* 首页 */
+  .hero{padding:54px 0 26px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);
+    border:1px solid var(--line);background:rgba(52,211,153,.08);padding:5px 12px;border-radius:999px}
+  .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  h1{font-family:var(--serif);font-size:38px;line-height:1.2;margin:18px 0 10px;font-weight:700;letter-spacing:.5px}
+  h1 .hl{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:16px;max-width:640px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{font-size:15px;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:12px;transition:.18s;display:inline-flex;align-items:center;gap:8px}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#06231b}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(52,211,153,.25)}
+  .btn.ghost{border:1px solid var(--line);color:var(--text)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px}
+  .panel{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:22px}
+  .panel h3{font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .panel p,.panel li{color:var(--muted);font-size:14px}
+  .panel ul{margin:8px 0 0 18px}
+  .channels{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .channels span{font-size:12px;color:var(--chiptext);background:var(--chip);border:1px solid #2c3a4f;border-radius:999px;padding:4px 11px}
+  /* 同步设置 */
+  .syncbox{margin-top:14px}
+  .syncrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .syncrow input{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font-size:14px}
+  .syncrow input:focus{outline:none;border-color:var(--accent)}
+  .syncrow button{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:10px;padding:10px 16px;font-size:14px;transition:.15s}
+  .syncrow button:hover{border-color:var(--accent);color:var(--accent)}
+  .syncrow button.save{background:var(--accent);color:#06231b;border-color:var(--accent);font-weight:700}
+  .syncstatus{margin-top:10px;font-size:13px;color:var(--faint)}
+  .syncstatus.ok{color:var(--accent)}
+  .syncstatus.err{color:#f87171}
+  code{background:#0c1320;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px;color:var(--chiptext)}
+  /* channel-stats (首页管道面板) */
+  .src-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:12px}
+  .src-item{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .src-item .sn{font-size:13px;color:var(--muted)}
+  .src-item .sc{font-size:15px;font-weight:700;color:var(--accent)}
+  /* 晨报页 */
+  .sub2{color:var(--muted);font-size:15px}
+  .sub2 b{color:var(--text)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+  .stat{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:18px 16px}
+  .stat .n{font-size:30px;font-weight:800;color:var(--accent)}
+  .stat .l{font-size:13px;color:var(--muted);margin-top:4px}
+  .nav{position:sticky;top:57px;z-index:20;background:var(--navbg2);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:8px}
+  .nav .inner{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .nav a{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:999px;transition:.15s;white-space:nowrap}
+  .nav a:hover{color:var(--text);border-color:var(--accent);background:rgba(52,211,153,.08)}
+  .nav a .c{color:var(--accent);font-weight:700;margin-left:5px}
+  .nav .spacer{flex:1}
+  .backlink{font-size:13px;color:var(--accent2);text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+  .backlink:hover{border-color:var(--accent2)}
+  section{padding-top:38px;scroll-margin-top:120px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;border-left:4px solid var(--accent);padding-left:14px;margin-bottom:18px}
+  .sec-head h2{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.5px}
+  .sec-head .cnt{font-size:13px;color:var(--faint)}
+  .empty{color:var(--faint);font-size:14px;border:1px dashed var(--line);border-radius:12px;padding:18px;background:rgba(255,255,255,.02)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .card{position:relative;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:.18s;overflow:hidden}
+  .card:hover{transform:translateY(-3px);border-color:#3a4a63;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .card .idx{position:absolute;top:12px;right:14px;font-size:13px;font-weight:800;color:var(--muted);background:rgba(148,163,184,.08);border:1px solid rgba(148,163,184,.2);border-radius:8px;padding:1px 8px;min-width:30px;text-align:center}
+  .card h3{font-size:14px;font-weight:600;line-height:1.5;padding-right:42px;color:var(--muted)}
+  /* 监管审批里程碑高亮 */
+  .card.regulatory{border-left:3px solid var(--gold);background:linear-gradient(180deg,var(--tint-reg),var(--bg2))}
+  .card.regulatory:hover{border-left-color:#f59e0b}
+  .card.regulatory .idx{background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.3);color:var(--gold)}
+  .card.regulatory .milestone{display:inline-flex;align-items:center;gap:4px;
+    font-size:11px;color:var(--gold);border:1px solid rgba(251,191,36,.25);
+    background:rgba(251,191,36,.08);border-radius:999px;padding:2px 8px;margin-left:6px}
+  .card.regulatory .milestone::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  /* 头条卡：每个版块首条跨两列，大标题 + 大摘要 */
+  .card.lead{grid-column:span 2;padding:24px 26px}
+  .card.lead h3{font-size:21px;font-weight:800;color:var(--text);line-height:1.3;padding-right:60px}
+  .card.lead .summary{font-size:16.5px;color:var(--text);line-height:1.7}
+  /* 首页数据源 chips（紧凑，不再一行一个） */
+  .src-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .src-chip{font-size:12.5px;color:var(--muted);background:var(--chip);border:1px solid #2c3a4f;border-radius:999px;padding:5px 11px;display:inline-flex;align-items:center;gap:6px}
+  .src-chip b{color:var(--accent);font-weight:700}
+  /* 亮/暗切换 */
+  .themeToggle{cursor:pointer;font-size:15px;line-height:1;color:var(--muted);border:1px solid var(--line);background:transparent;padding:5px 10px;border-radius:999px;transition:.15s}
+  .themeToggle:hover{color:var(--text);border-color:var(--accent)}
+  /* 分类色图例 */
+  .legend{display:flex;gap:16px;margin-top:12px;font-size:12px;color:var(--faint)}
+  .legend .lg{display:inline-flex;align-items:center;gap:6px}
+  .legend .lg::before{content:'';width:10px;height:10px;border-radius:3px}
+  .legend .gold::before{background:var(--gold)}
+  .legend .blue::before{background:#38bdf8}
+  .legend .purple::before{background:#818cf8}
+  /* 里程碑徽章 */
+  .ms-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:-4px;margin-bottom:2px}
+  .ms-badge{font-size:11px;font-weight:600;border-radius:999px;padding:2px 9px;line-height:1.5}
+  .ms-badge.ph3{color:#c084fc;background:rgba(192,132,252,.12);border:1px solid rgba(192,132,252,.3)}
+  .ms-badge.ph2{color:#60a5fa;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.3)}
+  .ms-badge.ph1{color:#94a3b8;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.3)}
+  .ms-badge.ft{color:var(--gold);background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3)}
+  .ms-badge.bt{color:#f59e0b;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3)}
+  .ms-badge.ok{color:var(--accent);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3)}
+  .ms-badge.deal{color:#38bdf8;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3)}
+  .ms-badge.ipo{color:#f472b6;background:rgba(244,114,182,.12);border:1px solid rgba(244,114,182,.3)}
+  /* 交易速览卡片 */
+  .card.deal{border-left:3px solid #38bdf8;background:linear-gradient(180deg,var(--tint-deal),var(--bg2))}
+  .card.deal:hover{border-left-color:#60a5fa}
+  .card.deal .idx{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.25);color:#38bdf8}
+  /* 政策追踪卡片 */
+  .card.policy{border-left:3px solid #818cf8;background:linear-gradient(180deg,var(--tint-policy),var(--bg2))}
+  .card.policy:hover{border-left-color:#a5b4fc}
+  .card.policy .idx{background:rgba(129,140,248,.12);border-color:rgba(129,140,248,.25);color:#818cf8}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .chip{font-size:12px;color:var(--chiptext);background:var(--chip);border:1px solid #2c3a4f;border-radius:999px;padding:3px 10px}
+  .time{font-size:12px;color:var(--faint)}
+  .summary{font-size:15px;color:var(--sumtext);flex:1;line-height:1.65}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .more{font-size:13px;color:var(--accent);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+  .more:hover{gap:8px}
+  .fav{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--faint);font-size:18px;line-height:1;border-radius:9px;width:34px;height:30px;transition:.15s}
+  .fav:hover{color:var(--gold);border-color:var(--gold)}
+  .fav.active{color:var(--gold);border-color:var(--gold);background:rgba(251,191,36,.1)}
+  footer{margin-top:46px;border-top:1px solid var(--line);padding-top:20px;color:var(--faint);font-size:13px}
+  footer b{color:var(--muted)}
+  footer .note{margin-top:8px;font-size:12.5px;line-height:1.7}
+  footer .src{margin-top:10px;font-size:12.5px}
+  footer .src a{color:var(--chiptext);text-decoration:none;border-bottom:1px dotted #2c3a4f}
+  /* archive index */
+  .arc-item{display:flex;align-items:center;gap:16px;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;text-decoration:none;transition:.15s}
+  .arc-item:hover{border-color:var(--accent);transform:translateX(4px)}
+  .arc-item .d{font-size:20px;font-weight:800;color:var(--text);min-width:130px}
+  .arc-item .w{font-size:13px;color:var(--faint);min-width:48px}
+  .arc-item .t{font-size:13px;color:var(--muted);flex:1}
+  .badge-now{font-size:11.5px;color:#0b0f17;background:var(--accent);border-radius:999px;padding:2px 9px;font-weight:700}
+  .arc-item .go{color:var(--accent);font-weight:700}
+  @media (max-width:560px){
+    h1{font-size:27px}
+    .grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.card.lead{grid-column:span 1}
+    .arc-item .d{min-width:0;font-size:17px}
+    .nav{top:57px}
+    .cta{flex-direction:column}
+    .cta .btn{justify-content:center;text-align:center}
+    .syncrow{flex-direction:column}.syncrow input{min-width:auto}
+    .src-stats{grid-template-columns:1fr}
+    .sitenav .inner{gap:10px;flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+<nav class="sitenav"><div class="inner"><a class="brand" href="index.html"><span class="badge">💊</span> 生物医药晨报</a><a class="navlink" href="index.html">首页</a><a class="navlink active" href="latest.html">今日晨报</a><a class="navlink" href="archive.html">历史存档</a><a class="navlink" href="weekly.html">本周周报</a><span class="spacer"></span><input type="text" id="searchBox" placeholder="搜索标题/公司/药品..." style="background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 14px;font-size:13px;width:200px;margin-right:8px" oninput="doSearch(this.value)"><button class="favToggle" id="favToggle">☆ 只看收藏</button><span class="favCount" id="favCount">已收藏 0 篇</span><button class="themeToggle" id="themeToggle" title="切换亮/暗">☀️</button></div></nav><div class="wrap"><header class="hero"><span class="kicker"><span class="dot"></span> 生物医药 · 创新药 晨报 · 多渠道聚合</span><h1>2026-12-07 <span class="hl">生物医药行业日报</span></h1><p class="sub2">数据窗口 <b>2026-12-04 ~ 2026-12-07</b> · 共 <b id="totalN">0</b> 条 · 覆盖 <b>14</b> 个权威公开渠道</p><div class="channels" id="channels"></div><div class="legend"><span class="lg gold">监管审批</span><span class="lg blue">交易速览</span><span class="lg purple">政策追踪</span></div><div class="stats" id="stats"></div></header><nav class="nav"><div class="inner"><a class="backlink" href="archive.html">← 日报存档</a><span id="nav"></span><span class="spacer"></span><button class="favToggle" id="favToggle">☆ 只看收藏</button><span class="favCount" id="favCount">已收藏 0 篇</span></div></nav><main id="main"></main><footer><div>本日报共收录 <b id="footTotal">0</b> 条生物医药 / 创新药相关动态。</div><div class="note">聚合国际媒体/临试/文献/园区/交易所等公开渠道。中文摘要 DeepSeek AI 生成，仅供参考。</div><div class="src" id="srcLinks"></div></footer></div><script>
+// 同步地址 / 令牌：优先 config.js，其次首页 UI 存在 localStorage 的值
+(function(){
+  try{
+    window.__SYNC_API__=(localStorage.getItem('pharma_sync_api')||window.__SYNC_API__||'').trim();
+    window.__SYNC_TOKEN__=(localStorage.getItem('pharma_sync_token')||window.__SYNC_TOKEN__||'').trim();
+  }catch(e){}
+})();
+function apiBase(){var s=(window.__SYNC_API__||'').trim();return s?s.replace(/\/+$/,''):'';}
+function favApi(){var b=apiBase();return b?b+'/api/favs':'/api/favs';}
+function favHeaders(json){var h={};if(json)h['Content-Type']='application/json';
+  if(window.__SYNC_TOKEN__)h['X-Fav-Token']=window.__SYNC_TOKEN__;return h;}
+
+const FAV_KEY='pharma_favs';
+let FAVS=[];        // [{url,title,section,ts}]
+let SERVER=false;   // 是否连上同步服务（跨设备共享）
+let FAV_ONLY=false;
+function lsLoad(){try{return JSON.parse(localStorage.getItem(FAV_KEY))||[]}catch(e){return[]}}
+function lsSave(a){try{localStorage.setItem(FAV_KEY,JSON.stringify(a))}catch(e){}}
+async function loadFavs(){
+  if(!apiBase()){FAVS=lsLoad();SERVER=false;return;}   // 未配置后端 -> 本地
+  try{const r=await fetch(favApi(),{cache:'no-store',headers:favHeaders(false)});
+    if(r.ok){FAVS=await r.json();SERVER=true;return;}}catch(e){}
+  FAVS=lsLoad();SERVER=false;                          // 后端不可达 -> 本地回退
+}
+function isFav(u){return FAVS.some(f=>f.url===u);}
+function refreshCount(){const el=document.getElementById('favCount');
+  if(el)el.textContent='已收藏 '+FAVS.length+' 篇'+(SERVER?' · 已同步':' · 本地');}
+function paint(btn){const on=isFav(btn.dataset.url);
+  btn.classList.toggle('active',on);btn.textContent=on?'★':'☆';btn.title=on?'取消收藏':'收藏';}
+async function toggle(btn){
+  const u=btn.dataset.url,t=btn.dataset.title||'',s=btn.dataset.section||'';
+  if(SERVER){
+    try{
+      if(isFav(u))await fetch(favApi()+'?url='+encodeURIComponent(u),{method:'DELETE',headers:favHeaders(false)});
+      else await fetch(favApi(),{method:'POST',headers:favHeaders(true),
+        body:JSON.stringify({url:u,title:t,section:s,ts:Date.now()})});
+      const r=await fetch(favApi(),{cache:'no-store',headers:favHeaders(false)});
+      if(r.ok)FAVS=await r.json();
+    }catch(e){SERVER=false;}
+  }
+  if(!SERVER){
+    const i=FAVS.findIndex(f=>f.url===u);
+    if(i>=0)FAVS.splice(i,1);else FAVS.push({url:u,title:t,section:s,ts:Date.now()});
+    lsSave(FAVS);
+  }
+  document.querySelectorAll('.fav').forEach(b=>{if(b.dataset.url===u)paint(b);});
+  refreshCount();
+  if(FAV_ONLY)applyFilter();
+}
+function applyFilter(){
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display=(!FAV_ONLY||isFav(c.dataset.url))?'':'none';
+  });
+  document.querySelectorAll('section[data-sec]').forEach(sec=>{
+    const any=[...sec.querySelectorAll('.card')].some(c=>c.style.display!=='none');
+    sec.style.display=any?'':'none';
+  });
+}
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.fav');
+  if(btn)toggle(btn);
+});
+document.addEventListener('DOMContentLoaded',async()=>{
+  await loadFavs();
+  document.querySelectorAll('.fav').forEach(paint);
+  refreshCount();
+  const tg=document.getElementById('favToggle');
+  if(tg)tg.addEventListener('click',()=>{FAV_ONLY=!FAV_ONLY;tg.classList.toggle('on',FAV_ONLY);
+    tg.textContent=FAV_ONLY?'★ 只看收藏':'☆ 只看收藏';applyFilter();});
+  // 首页同步设置
+  const inp=document.getElementById('syncUrl');
+  if(inp){
+    const tinp=document.getElementById('syncToken');
+    inp.value=window.__SYNC_API__||'';
+    if(tinp)tinp.value=window.__SYNC_TOKEN__||'';
+    const st=document.getElementById('syncStatus');
+    const save=document.getElementById('syncSave');
+    const clr=document.getElementById('syncClear');
+    function setStatus(t,cls){st.textContent=t;st.className='syncstatus '+(cls||'');}
+    if(window.__SYNC_API__)setStatus('当前同步地址：'+window.__SYNC_API__+(window.__SYNC_TOKEN__?'（已带令牌）':'')+'，已生效','ok');
+    else setStatus('未配置同步地址，收藏仅保存在本浏览器。填入你的同步服务地址即可跨设备共享。');
+    save.onclick=async()=>{
+      const v=inp.value.trim();
+      const tk=tinp?tinp.value.trim():'';
+      try{localStorage.setItem('pharma_sync_api',v);localStorage.setItem('pharma_sync_token',tk);}catch(e){}
+      window.__SYNC_API__=v;window.__SYNC_TOKEN__=tk;
+      if(!v){setStatus('已清除，收藏仅本浏览器保存。');await loadFavs();refreshCount();return;}
+      try{const r=await fetch(favApi(),{cache:'no-store',headers:favHeaders(false)});
+        if(r.ok){await loadFavs();refreshCount();setStatus('已连接同步服务：'+v+(tk?'（已带令牌）':''),'ok');}
+        else if(r.status===401)setStatus('已保存，但后端要求令牌校验失败(401)。请确认令牌填写正确，且后端 FAV_TOKEN 与之匹配。','err');
+        else setStatus('已保存，但连接测试返回 '+r.status+'，请确认地址可公网访问。','err');
+      }catch(e){setStatus('已保存，但无法连接（'+e.message+'）。请确认服务已启动且可公网访问。','err');}
+    };
+    clr.onclick=()=>{try{localStorage.removeItem('pharma_sync_api');localStorage.removeItem('pharma_sync_token');}catch(e){}window.__SYNC_API__='';window.__SYNC_TOKEN__='';inp.value='';if(tinp)tinp.value='';setStatus('已清除，收藏仅本浏览器保存。');};
+  }
+});
+
+(function(){
+  var KEY='pharma_theme';
+  function apply(t){document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('themeToggle');if(b)b.textContent=(t==='light'?'🌙':'☀️');}
+  var q=new URLSearchParams(location.search).get('theme');
+  apply(q||localStorage.getItem(KEY)||'dark');
+  var b=document.getElementById('themeToggle');
+  if(b){b.addEventListener('click',function(){
+    var cur=(document.documentElement.getAttribute('data-theme')==='light')?'dark':'light';
+    apply(cur);try{localStorage.setItem(KEY,cur);}catch(e){}
+  });}
+})();
+</script>
+<script>
+const DATA = {"reportDate": "2026-12-07", "window": "2026-12-04 ~ 2026-12-07", "channels": [{"name": "Endpoints News", "home": "https://endpts.com/"}, {"name": "STAT News", "home": "https://www.statnews.com/"}, {"name": "Fierce Biotech", "home": "https://www.fiercebiotech.com/"}, {"name": "BioPharma Dive", "home": "https://www.biopharmadive.com/"}, {"name": "GEN", "home": "https://www.genengnews.com/"}, {"name": "Pharma Times", "home": "https://www.pharmatimes.com/"}, {"name": "Pharmaceutical Executive", "home": "https://www.pharmexec.com/"}, {"name": "PRNewswire BioTech", "home": "https://www.prnewswire.com/biotechnology/"}, {"name": "Nat Rev Drug Discovery", "home": "https://www.nature.com/nrd/"}, {"name": "ClinicalTrials.gov", "home": "https://clinicaltrials.gov/"}, {"name": "Europe PMC", "home": "https://europepmc.org/"}, {"name": "北京亦庄·经开区官网", "home": "https://kfqgw.beijing.gov.cn/"}, {"name": "SEC EDGAR", "home": "https://www.sec.gov/"}, {"name": "Recursion IR", "home": "https://ir.recursion.com/"}], "sections": [{"label": "监管审批", "items": [{"title": "Pharmaceutical Executive Daily: FDA Approves Jyelei", "url": "https://www.pharmexec.com/view/daily-fda-approves-jyelei", "source": "Pharmaceutical Executive", "time": "2026-12-04T18:33:38Z", "desc": "FDA approves Jyelei as an interchangeable biosimilar to Eylea, Insilico Medicine and Hansa Biopharma launch an AI-driven enzyme discovery collaboration, and Sinopia Biosciences’ Aarash Bordbar discusses using AI to target Parkinson’s disease.", "section": "监管审批", "summary": "FDA批准Jyelei作为Eylea的可互换生物类似药，Insilico与Hansa Biopharma亦有动态"}, {"title": "恒瑞医药：1类创新药HRS-9231注射液上市申请获受理", "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4wWTdBSHU3bDFUOG4wU25QYVpzU3M5MEhXTVZiblI0M0J4LXB6aUFnbUpiOFgyX0EwWTJaVVFzc0N4ZFZlQm5GR2IxWkVOQkRhSmxTaXJaUng0SmljOVZQag?oc=5", "source": "东方财富网", "time": "2026-12-05T20:23:55Z", "desc": "恒瑞医药：1类创新药HRS-9231注射液上市申请获受理 东方财富网", "section": "监管审批", "summary": "恒瑞医药1类创新药HRS-9231注射液上市申请获受理"}, {"title": "New Treatment for Gorlin Syndrome Appears Headed to the FDA", "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNOFhyZmphZG1yR3ZJNkxjZ0dZTThBMmlaY0ZjQTl4QlJnSkRlZG5EckV6ZXVxTmJHRENoNUE4aGE4YVlQOWhKZ29hNmRzNDBIT016ZGlCV0UtekNPVmFyenNXV0VWSjVMMVJrY0JOSFhXaFpEQW5Ra1RaekhKNnB2Y2UtWjVTQmtnRzZSVTl1WE1YQ1BTc3V4WXJ5VndlSkU?oc=5", "source": "Medscape", "time": "2026-12-04T13:07:52Z", "desc": "New Treatment for Gorlin Syndrome Appears Headed to the FDA Medscape", "section": "监管审批", "summary": "Gorlin综合征新疗法有望提交FDA审批"}]}, {"label": "临床试验", "items": [{"title": "Sacituzumab tirumotecan meets primary endpoint in phase III trial for treatment of gastroesophageal adenocarcinoma", "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBMb1hHbmk5VWdQT2M0S1k5elppb0h1U1JDRjc1VHN3aGYxNGgyRHItSDNhMmdQMk12NHdiRUduNFBqQU1RNlV4T180Ulo2UDVhbVZnTThfSGxXeUFzYXNlTjZnZlM?oc=5", "source": "The Cancer Letter", "time": "2026-12-04T19:48:06Z", "desc": "Sacituzumab tirumotecan meets primary endpoint in phase III trial for treatment of gastroesophageal adenocarcinoma The Cancer Letter", "section": "临床试验", "summary": "Sacituzumab tirumotecan在胃食管腺癌III期试验中达到主要终点"}, {"title": "Intracutaneous Sterile Water and Normal Saline Injections During Active Labour in Terms of Pain Scores", "url": "https://clinicaltrials.gov/study/NCT07975786", "source": "ClinicalTrials.gov", "time": "2026-12-03T16:00:00Z", "desc": "登记号 NCT07975786；申办方 RESnTEC, Institute of Research；适应症 Labor Pain。There is limited local evidence comparing the efficacy of intracutaneous sterile water and normal saline injections for pain relief during active labour. This study aimed to compare mean pain scores between women receivi", "section": "临床试验", "_nct": "NCT07975786", "summary": "登记号NCT07975786，评估分娩活跃期皮内注射无菌水与生理盐水对疼痛评分的影响"}, {"title": "Mirtazapine for Prevention of Nausea, Vomiting, and Pruritus After Cesarean Delivery", "url": "https://clinicaltrials.gov/study/NCT07976670", "source": "ClinicalTrials.gov", "time": "2026-12-03T16:00:00Z", "desc": "登记号 NCT07976670；申办方 Al-Azhar University；适应症 Postoperative Nausea and Vomiting (PONV)、Opioid-Induced Pruritus、Cesarean Section (MeSH: D002585)。Women undergoing cesarean delivery under spinal anesthesia commonly receive intrathecal morphine for postoperative pain control. Although intrathecal morphine provides effective and prolonged analgesia, it is frequently ", "section": "临床试验", "_nct": "NCT07976670", "summary": "登记号NCT07976670，评估Mirtazapine预防剖宫产后恶心呕吐及瘙痒的效果"}, {"title": "Efficacy of Ultrasound-Guided Erector Spinae Plane Block for Chronic Discogenic Low Back Pain", "url": "https://clinicaltrials.gov/study/NCT07976046", "source": "ClinicalTrials.gov", "time": "2026-12-03T16:00:00Z", "desc": "登记号 NCT07976046；申办方 Bangladesh Medical University；适应症 Discogenic Low Back Pain。The goal of this assessor-blinded randomized controlled trial is to evaluate whether adding an ultrasound-guided Erector Spinae Plane (ESP) block to standard pharmacological treatment improves pain relief and functional ", "section": "临床试验", "_nct": "NCT07976046", "summary": "登记号NCT07976046，评估超声引导下竖脊肌平面阻滞治疗慢性椎间盘源性腰痛"}, {"title": "Effectiveness and Safety of Intravaginal Misoprostol Compared With Intracervical Foley's Catheter in Termination of 2nd Trimester Pregnancies in Scarred Uterus", "url": "https://clinicaltrials.gov/study/NCT07976579", "source": "ClinicalTrials.gov", "time": "2026-12-03T16:00:00Z", "desc": "登记号 NCT07976579；申办方 Avicenna Medical College Lahore；适应症 Abortion。Abortion during the second trimester occurs when a pregnancy is terminated between 13 and 28 weeks of gestation. Maternal conditions such as uterine deformity, fibroids, or cervical issues may be the cause of second trim", "section": "临床试验", "_nct": "NCT07976579", "summary": "登记号NCT07976579，比较阴道用米索前列醇与宫颈Foley导管用于瘢痕子宫中孕引产"}, {"title": "Advanced Imaging Methods (4DCT and Dual-Energy CT) for Visualizing Lung Tumor Location for Radiation Therapy Among Patients With Stage I-IIIC Non-small Lung Cancer", "url": "https://clinicaltrials.gov/study/NCT07972497", "source": "ClinicalTrials.gov", "time": "2026-12-02T16:00:00Z", "desc": "登记号 NCT07972497；申办方 OHSU Knight Cancer Institute；适应症 Lung Non-Small Cell Carcinoma、Stage I Lung Cancer AJCC v8、Stage II Lung Cancer AJCC v8。This early phase I trial studies the feasibility of using advanced imaging methods (four dimensional computed tomography \\[4DCT\\] and dual-energy computed tomography \\[DECT\\]) in visualizing the locations of lung tumors ", "section": "临床试验", "_nct": "NCT07972497", "summary": "登记号NCT07972497，评估4DCT与双能CT在I-IIIC期非小细胞肺癌放疗定位中的应用"}, {"title": "A Mass Balance Study of [14C] MT200605 in Healthy Adult Male Chinese Subjects", "url": "https://clinicaltrials.gov/study/NCT07973927", "source": "ClinicalTrials.gov", "time": "2026-12-02T16:00:00Z", "desc": "登记号 NCT07973927；申办方 Shaanxi Micot Pharmaceutical Technology Co., Ltd.；适应症 Acute Ischemic Stroke。MT200605 is an agonist of the receptor tyrosine kinase B (TrkB).This study is being conducted to determine the mass balance and routes of excretion of total radioactivity after the dose of \\[14C\\] MT200605.", "section": "临床试验", "_nct": "NCT07973927", "summary": "登记号NCT07973927，在健康中国男性中开展[14C]MT200605质量平衡研究，适应症急性缺血性卒中"}, {"title": "Jazz says epilepsy drug achieved 'profound' reduction in seizures in early study", "url": "https://endpoints.news/jazz-says-epilepsy-drug-achieved-profound-reduction-in-seizures-in-early-study/", "source": "Endpoints News", "time": "2026-12-04T16:01:02Z", "desc": "Jazz Pharmaceuticals said its experimental drug JZP6979 reduced seizure frequency by at least 50% in a small group of patients with a rare form of genetic epilepsy. The results came from the first 11 patients ...", "section": "临床试验", "summary": "Jazz称癫痫药物JZP6979在早期研究中使发作频率降低至少50%"}, {"title": "Vaxcyte data sparks investor angst; Ardelyx cuts staff", "url": "https://www.biopharmadive.com/news/vaxcyte-infant-ardelyx-layoffs-gsk-shingrix-incyte-ozempic/876220/", "source": "BioPharma Dive", "time": "2026-12-04T12:41:00Z", "desc": "New results indicated Pfizer’s next-generation pneumococcal vaccine might have an edge over Vaxcyte’s in infants. Elsewhere, Incyte is eyeing a label expansion and GSK is testing whether Shingrix might protect heart health.", "section": "临床试验", "summary": "Vaxcyte数据引发投资者担忧，Ardelyx裁员；辉瑞下一代肺炎球菌疫苗或具优势"}, {"title": "TAGRISSO® (osimertinib) plus chemotherapy demonstrated unprecedented landmark survival in EGFR-mutated advanced lung cancer with more than 40% of patients alive at five years​", "url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxPanFGUWd0d3U5aWV4ZGZCbzRwNnA4SFc1dVV0LVd1bnZvLXp6VVhMRkt0WENqY1dFakpaa3pHNnMtUUxveVBZbUhMREEwcERMSmg1MklZZ2dGek9mYlJQWlRyeFNadWQ2eXpzWVljRXRBeTZkZWlMdGVlWk9hRmhUNldIWnFnbjRtc2sxelRacktka25XdlhWMVJfXzFRamVicHZiYkR4Z01iaC1tb1R0NjZTVHJIbHBpRWxId09ocFF2SkNUNXVNVFNPQjhFQ0ZZcTBfZ056RXREWUJjNm90VExSc0ZJV2NDMzcwRUNhQm5OMGduOVhRbnVmaFZXQ2VTalVDLWF0blcwRnM0X3hmYVF4dGZXajNybUhoVWpPOE11eEllbU5vdFlnR29kaFY1S0paYlo2Y3ZGRm1GcXBmVWk4Q2ZraDhvSUJj?oc=5", "source": "Business Wire", "time": "2026-12-04T12:00:00Z", "desc": "TAGRISSO® (osimertinib) plus chemotherapy demonstrated unprecedented landmark survival in EGFR-mutated advanced lung cancer with more than 40% of patients alive at five years​ Business Wire", "section": "临床试验", "summary": "TAGRISSO（osimertinib）联合化疗在EGFR突变晚期肺癌中显示五年生存超40%"}]}, {"label": "交易速览", "items": [{"title": "Insilico Medicine and Hansa Biopharma Launch AI Enzyme Discovery Collaboration", "url": "https://www.pharmexec.com/view/insilico-medicine-hansa-biopharma-launch-ai-enzyme-collaboration", "source": "Pharmaceutical Executive", "time": "2026-12-04T14:41:19Z", "desc": "Insilico Medicine and Hansa Biopharma launch an AI-driven collaboration to design novel therapeutic enzymes for autoimmune diseases.", "section": "交易速览", "summary": "Insilico Medicine与Hansa Biopharma启动AI驱动合作，共同设计新型治疗药物"}]}, {"label": "行业动态", "items": [{"title": "Roche’s big Alzheimer’s bet; Drug pricing protections in licensing deals; and more", "url": "https://endpoints.news/roches-big-alzheimers-bet-drug-pricing-protections-in-licensing-deals-and-more/", "source": "Endpoints News", "time": "2026-12-05T11:00:43Z", "desc": "Welcome back to another edition of Endpoints Weekly! We hope your Thanksgiving holiday was restful and just what you needed. For those who celebrate, we also wish you a Happy Hanukkah, which started last night. ...", "section": "行业动态", "summary": "Roche加大阿尔茨海默病布局，Endpoints Weekly还关注许可交易中的药价保护条款等话题"}, {"title": "“上市蓄水池”效应初显 累计股权融资超700亿元 北京“专精特新”专板扩容至1500余家", "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1RY1N5a0stUmthTHZHVzY1alJyYnh4bnN6dDVDT0liZjhJbUtnQWVlVUhWc0stazBialRHcWdObkRWSXFTaElKeTlkLWdCb3hKS2Y1QmVWOV83NmtqSURlNE4zWURGbnJfYTVjTHItaU55aEZ5MFRLbGNjOA?oc=5", "source": "北京市人民政府门户网站", "time": "2026-12-07T00:30:00Z", "desc": "“上市蓄水池”效应初显 累计股权融资超700亿元 北京“专精特新”专板扩容至1500余家 北京市人民政府门户网站", "section": "行业动态", "summary": "北京“专精特新”专板扩容至1500余家，累计股权融资超700亿元"}, {"title": "Ebola relief supply workers killed in Congo armed attack, WHO chief says", "url": "https://www.statnews.com/2026/12/06/ebola-congo-relief-supply-workers-killed-armed-attack/?utm_campaign=rss", "source": "STAT News", "time": "2026-12-06T18:46:57Z", "desc": "Two men transporting Ebola response supplies were killed in an armed attack in Congo, the WHO director-general said Sunday.", "section": "行业动态", "summary": "WHO总干事称刚果武装袭击致两名埃博拉救援物资运输人员死亡"}, {"title": "New cancer drug shrinks tumors by targeting a once “undruggable” mutation", "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5FYkZvem1XUUxYYzNncFhhY19uc3VPdDROYTlycUl5QTVCaGU5MzZzc2lLQzZfLVNSVWcteDBIUlNwMWw5dnk5YXFmaHhiUXdGaXc0YWV2aXZHMVBNRGpuUjRNSTVOLW9Zc2owUkstWQ?oc=5", "source": "Science Daily", "time": "2026-12-06T18:05:14Z", "desc": "New cancer drug shrinks tumors by targeting a once “undruggable” mutation Science Daily", "section": "行业动态", "summary": "新型抗癌药通过靶向曾被认为“不可成药”的突变使肿瘤缩小"}, {"title": "罗氏制药11款创新药纳入首版《商业健康保险药品保障推荐清单》，共筑多层次医疗保障体系建设", "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1jcy1WOG9QbHo2VjJQVFJNTEVjQ3lpWWQ4TDhGZ3NFbEJ5cE1qem5yci02bm1TcWEwUXUxR2tmNWpLZlEwbFVUYks3Tk1MbVlfVDF2Tjc5UFdHeXRPWFNtUXcyZlZwWmx1WHhoYUpsOVg4cEM2Vl84SHFKQ0s1QQ?oc=5", "source": "ByDrug", "time": "2026-12-05T16:49:48Z", "desc": "罗氏制药11款创新药纳入首版《商业健康保险药品保障推荐清单》，共筑多层次医疗保障体系建设 ByDrug", "section": "行业动态", "summary": "罗氏制药11款创新药纳入首版《商业健康保险药品保障推荐清单》"}, {"title": "全链条发力 全要素保障 推动生物医药产业 聚链成群高质量发展", "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE95dEFwc0ZRN1VZZzVoVV9JdG9aMHl5SWVQWUN0aHNRWV82R2dFRFAxWGpwbG1HMk1MSVNfTkNKZlVqeDFYajVuRTZ4WmhzM2xQWm9COA?oc=5", "source": "kjj.cxz.gov.cn", "time": "2026-12-05T10:22:08Z", "desc": "全链条发力 全要素保障 推动生物医药产业 聚链成群高质量发展 kjj.cxz.gov.cn", "section": "行业动态", "summary": "全链条发力推动生物医药产业聚链成群高质量发展"}, {"title": "上海寰耀生物医药创新发展中心启动搭建生物医药高水平开放协同平台_行业新闻", "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE53MmIya1E3NDNtSWV5SDkwNVFBMWd3Y2pEU2ZrMlhxWG01WHZMRDZJaVVlOXk5V09XUG8yMFZ6eDJNenowbmhXYWFmZHU3QmgyR044Wk00bUw0aVVtUkdpVlNEd0k?oc=5", "source": "证券之星", "time": "2026-12-05T04:29:57Z", "desc": "上海寰耀生物医药创新发展中心启动搭建生物医药高水平开放协同平台_行业新闻 证券之星", "section": "行业动态", "summary": "上海寰耀生物医药创新发展中心启动，搭建生物医药高水平开放协同平台"}, {"title": "Lung cancer drug with deep roots at Mass General Brigham illustrates the journey from discovery to clinical impact", "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQY1hOR3FNVUtReGRlWDZvMEhqUTRqWENvY2R4YUdKdXRGRkowNndCODRfeV9LdmRXOE9lUG13UjRraWcxYnRZVVY3Mmtpdnk1MnBOdWo2eGFNNFZSMXVyV3RwMTR6UEo1RTljakJsTWJlalJIVXdkVjlNMDRDN2V5MHk0MmVkY0JtZ3Q4d1hCdHpDS1ZQ?oc=5", "source": "Mass General Brigham", "time": "2026-12-05T02:20:42Z", "desc": "Lung cancer drug with deep roots at Mass General Brigham illustrates the journey from discovery to clinical impact Mass General Brigham", "section": "行业动态", "summary": "Mass General Brigham深度参与的肺癌药物展现从发现到临床影响的转化历程"}, {"title": "全球药械 链聚鹏城｜2026深圳全球招商大会生物医药与医疗器械产业专场推介圆满举办", "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9RdVRFbHpqbUx2dGxLSzE3MDlreVBfQTFySXhzVnhpRHUzbnBjRGREUWNiQ2ZIY0QwTHl5aEU3TDAyc0oyVUlqZTRQcDVGN2dDb0dQMkltcmdoRFJLUnN5M2ZRQk1uN0h4VVBkdHBPV3pIQQ?oc=5", "source": "深圳市发展和改革委员会", "time": "2026-12-04T22:56:33Z", "desc": "全球药械 链聚鹏城｜2026深圳全球招商大会生物医药与医疗器械产业专场推介圆满举办 深圳市发展和改革委员会", "section": "行业动态", "summary": "2026深圳全球招商大会生物医药与医疗器械产业专场推介举办"}, {"title": "12月4日科创创新药ETF国泰基金份额减少5600万份，重仓股艾力斯、百济神州、荣昌生物_基金提醒_雷达", "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9iNTljbjBUbGVIZFJwcDRFWmxIbTgzcFZyU0lBOE5UNlAxUnBSbDlrZEVjdWFYbVpIZHZJYWZJZEl1NnVpeV9JQVlWZnRDSmM5OGRhY0lsV0NoZjNUUlNxdERR?oc=5", "source": "证券之星", "time": "2026-12-04T22:42:41Z", "desc": "12月4日科创创新药ETF国泰基金份额减少5600万份，重仓股艾力斯、百济神州、荣昌生物_基金提醒_雷达 证券之星", "section": "行业动态", "summary": "科创创新药ETF国泰基金份额减少5600万份，重仓股含艾力斯、百济神州、荣昌生物"}, {"title": "Hypermobile Ehlers-Danlos is getting a new name, and patients are furious", "url": "https://www.statnews.com/2026/12/04/hypermobile-ehlers-danlos-syndrome-patients-upset-name-change-heds-hsd/?utm_campaign=rss", "source": "STAT News", "time": "2026-12-04T19:34:27Z", "desc": "Patients fear that a new classification for a type of Ehlers-Danlos syndrome will lead to more people being disbelieved or overlooked.", "section": "行业动态", "summary": "过度活动型Ehlers-Danlos综合征将更名，患者对新分类表示不满"}, {"title": "楚雄州召开生物医药产业链（集群）发展暨2026腾冲科学家论坛·中医药现代化（楚雄）专题活动资源转化利用工作调度会", "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAwTlFnUVlyZHNKNWd3TEdqOVFsMTVxOTNoanNuZDFWeDZLZS1YZ3ZjU01ScHFKaDdOSEp4RWRIZzZraFBDY21jeThiNW9RTWhHd1EtWQ?oc=5", "source": "kjj.cxz.gov.cn", "time": "2026-12-04T17:53:12Z", "desc": "楚雄州召开生物医药产业链（集群）发展暨2026腾冲科学家论坛·中医药现代化（楚雄）专题活动资源转化利用工作调度会 kjj.cxz.gov.cn", "section": "行业动态", "summary": "楚雄州召开生物医药产业链发展暨中医药现代化专题活动资源转化利用调度会"}, {"title": "Google deepens clinical AI push with new open model for developers", "url": "https://www.biopharmadive.com/news/google-deepens-clinical-ai-push-with-new-open-model-for-developers/876399/", "source": "BioPharma Dive", "time": "2026-12-04T14:10:00Z", "desc": "Google has launched MedGemma 2, an open health AI model trained to parse electronic health records and medical literature for developers building clinical tools.", "section": "行业动态", "summary": "Google推出开放健康AI模型MedGemma 2，深化临床AI布局"}, {"title": "AI Combines Histology and Transcriptomics to Uncover Hidden Tumor Features", "url": "https://www.genengnews.com/topics/cancer/ai-combines-histology-and-transcriptomics-to-uncover-hidden-tumor-features/", "source": "GEN", "time": "2026-12-04T12:18:01Z", "desc": "Dilated Spatial Context for the Tumor Microenvironment (DiSCoTME) integrates histology images with spatial transcriptomics for an approach that could help researchers investigate how local tissue environments relate to cancer behavior. The post AI Combines Histology and Transcriptomics to Uncover Hidden Tumor Features appeared first on GEN - Genetic Engineering and Biotechnology News .", "section": "行业动态", "summary": "DiSCoTME整合组织学图像与空间转录组学，揭示隐藏的肿瘤特征"}, {"title": "财中ETF风向标｜恒瑞医药(600276)创新药收入占比升至64.59%，医疗ETF华宝（512170）规模居同指数首位｜医药早参", "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAyWTY1V3p4ejl6amljWWtxbFJiLThpNktIV0IxVEF3ckppMEtSNmxHZ0EtUUdkOFpaZVZoSG1VQlp2c2JZeVNKUEVZSndEanhYSHBFcnNGSmhpMlp4LWREbUVNTXo?oc=5", "source": "财中社", "time": "2026-12-04T02:27:00Z", "desc": "财中ETF风向标｜恒瑞医药(600276)创新药收入占比升至64.59%，医疗ETF华宝（512170）规模居同指数首位｜医药早参 财中社", "section": "行业动态", "summary": "恒瑞医药创新药收入占比升至64.59%，医疗ETF华宝规模居同指数首位"}, {"title": "摆脱危重症“救命药”进口依赖！全球首个“稻米造血”创新药百吨级基地在武汉启动投产：每公斤糙米提取30克白蛋白；明年1月1日起可走医保医药新闻-ByDrug-一站式医药资源共享中心-医药魔方", "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0taXpMYm5OYW1tWEYxbXNvSDl1TTFXVUVUTlE3TE56M3Z3TVM4QmlZaUNORzBDc3N5ZGhuRU1RWDVNLUtyYlZLdTg5eE9ubmJ6ZWtsZ2NkbVRkTzFESEJPd1FBM2xWek12bnZQSFIyeFl1N1BId09uSU16clVmQQ?oc=5", "source": "ByDrug", "time": "2026-12-05T04:29:00Z", "desc": "摆脱危重症“救命药”进口依赖！全球首个“稻米造血”创新药百吨级基地在武汉启动投产：每公斤糙米提取30克白蛋白；明年1月1日起可走医保医药新闻-ByDrug-一站式医药资源共享中心-医药魔方 ByDrug", "section": "行业动态", "summary": "全球首个“稻米造血”创新药百吨级基地武汉投产，每公斤糙米提取30克白蛋白，明年起可走医保"}]}, {"label": "亦庄园区动态", "items": [{"title": "关于《北京石油化工学院生物医药健康产教融合实训基地建设项目规划综合实施方案》公示反馈意见采信情况的通告", "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOY3FjbThnWmE4d2Q1M1JnN3FDamFxR2h3d3RpX1dhWkNNUXFoeS1QYXdYMktfbHNvU2NHX2RpdzJlOUJGcWdlODJSRGx5U09IMUp0TWptUjdLSVVkQWlWczVTajd6d0VTeGhBZENwY05PYWVBUmVvV1FWOUkzSlhFY3Jsb0g5SHRhby14UmJEVmZOSXZ1TGg0?oc=5", "source": "北京市规划和自然资源委员会", "time": "2026-12-04T10:16:57Z", "desc": "关于《北京石油化工学院生物医药健康产教融合实训基地建设项目规划综合实施方案》公示反馈意见采信情况的通告 北京市规划和自然资源委员会", "section": "亦庄园区动态", "summary": "北京石油化工学院生物医药健康产教融合实训基地建设项目规划方案公示反馈通告"}, {"title": "悦康药业新药获FDA临床试验批准", "url": "https://kfqgw.beijing.gov.cn/cxyzkfq/yzal/202611/t20261130_4960518.html", "source": "北京亦庄·经开区官网", "time": "2026-11-30T00:00:00Z", "desc": "本报讯（融媒体中心 许淑芳）近日，北京经开区企业悦康药业集团股份有限公司子公司北京悦康科创医药科技股份有限公司获美国食品药品监督管理局（FDA）关于同意YKYY018雾化吸入剂用于人副流感病毒感染治疗与预防的临床试验申请的函告。这是该药继呼吸道合胞病毒与人偏肺病毒相关临床试验申请获批后的又一重要进展，标志着其适应症进一步拓展，有望为更广泛呼吸道病毒感染人群提供防治新选择。 人副流感病毒是引起婴幼儿及儿童、免疫功能低下人群及部分老年人急性呼吸道感染的重要病原体，共分为HPIV-1～4四个血清型，其中HPIV-3是最主要的流行型别，可引起毛细支气管炎、肺炎等", "section": "亦庄园区动态", "summary": "北京经开区企业悦康药业YKYY018雾化吸入剂获FDA临床试验批准，用于人副流感病毒感染治疗"}]}, {"label": "论文研究", "items": [{"title": "Intraoperative Cavity Drug Delivery System for Simultaneous Blockade of TGF-β in Local and Distant Pre-metastatic Niche to Prevent Breast Cancer Recurrence.", "url": "https://doi.org/10.1021/acsami.6c17836", "source": "Europe PMC", "time": "2026-12-06T16:00:00Z", "desc": "期刊 。Postoperative recurrence remains a significant challenge in breast cancer management. Transforming growth factors-β (TGF-β) plays a key pro-tumor role in postoperative recurrence, with postoperative inflammation upregulating its levels in neutrophil extracellu", "section": "论文研究", "summary": "研究开发术中腔药物递送系统，局部与远端转移前微环境同步阻断TGF-β，预防乳腺癌术后复发"}, {"title": "PEACE sleep quality and circulating trace elements in adults from the Sarno River Basin: PREVES-STOP 2026 community cohort analysis.", "url": "https://doi.org/10.1515/jbcpp-2026-0194", "source": "Europe PMC", "time": "2026-12-06T16:00:00Z", "desc": "期刊 。Objectives To examine associations between circulating trace elements and sleep quality assessed with the five-item Promoting Evaluation and Awareness of Comfort in Sleep (PEACE) scale in PREVES-STOP 2026 participants. Methods This community-based cross-sectio", "section": "论文研究", "summary": "PREVES-STOP队列分析Sarno河流域成人睡眠质量与循环微量元素关联"}, {"title": "A Single Adolescent Dose of 4CMenB Effectively Boosts Immune Responses up to 19 Years after Priming in Infancy: Results from a Phase 3b, Open-Label, Multicenter Study.", "url": "https://doi.org/10.1093/cid/ciag756", "source": "Europe PMC", "time": "2026-12-05T16:00:00Z", "desc": "期刊 。Vaccination against meningococcal serogroup B (MenB) in adolescence can provide protection against the second MenB disease peak. This study (NCT06995430) assessed immune responses to a booster dose of MenB vaccine, 4CMenB, in individuals aged 10-20 years who w", "section": "论文研究", "summary": "4CMenB青少年单剂加强可在婴儿期初免后19年有效增强MenB免疫应答，IIIb期研究"}, {"title": "pH-Responsive Carboxymethyl Chitosan Nanoparticles Co-delivering Doxorubicin and Quercetin for Enhanced Breast Cancer Combination Therapy.", "url": "https://doi.org/10.1080/03639045.2026.2774974", "source": "Europe PMC", "time": "2026-12-05T16:00:00Z", "desc": "期刊 。To evaluate a pH-responsive CMCS-based nanosystem co-delivering DOX and QT for breast cancer therapy. The co-delivery of QT with acid-triggered DOX release is designed to evaluate their potential combined antitumor activity; pharmacological synergy was not qua", "section": "论文研究", "summary": "pH响应羧甲基壳聚糖纳米粒共递送DOX与槲皮素增强乳腺癌联合治疗"}, {"title": "Management and Perinatal Outcomes in Hemolytic Disease of the Fetus and Newborn: A Single-Center Cohort Study.", "url": "https://doi.org/10.1002/pd.70320", "source": "Europe PMC", "time": "2026-12-05T16:00:00Z", "desc": "期刊 。To evaluate the perinatal management of hemolytic disease of the fetus and newborn (HDFN) at University Hospital (UZ) Leuven (2006-2025) and to assess outcomes in relation to clinical characteristics and current evidence. All diagnosed HDFN cases requiring at ", "section": "论文研究", "summary": "单中心队列评估胎儿新生儿溶血病围产期管理与结局"}, {"title": "The effect of interposed soft tissue grafts at second stage surgery on gingival and prosthetic appearance: a randomized, controlled, split-mouth, prospective clinical trial.", "url": "https://doi.org/10.1186/s40729-026-00710-5", "source": "Europe PMC", "time": "2026-12-05T16:00:00Z", "desc": "期刊 。The aim of this clinical study was to evaluate the effect of interposed soft tissue grafts at second stage surgery on gingival and prosthetic appearance. Patients with bilaterally symmetrical maxillary implants received second stage surgery with an apically re", "section": "论文研究", "summary": "随机对照裂口设计试验评估二期手术间置软组织移植对牙龈及修复外观的影响"}, {"title": "Treatment of Severe Uraemic Pruritus With Indirect, 3-D Cold Atmospheric Plasma-Aerosol.", "url": "https://doi.org/10.1155/crin/3643327", "source": "Europe PMC", "time": "2026-12-04T16:00:00Z", "desc": "期刊 。Uraemic pruritus affects a significant proportion of patients with end-stage kidney disease having limited treatment options besides, if possible, a kidney transplantation. This case report describes the first known use of indirect, 3-dimensional cold atmosphe", "section": "论文研究", "summary": "间接3-D冷大气等离子体气溶胶治疗重度尿毒症性瘙痒"}, {"title": "An Atypical Presentation of NF1 Microdeletion Syndrome: A Case Report.", "url": "https://doi.org/10.1155/crig/7953124", "source": "Europe PMC", "time": "2026-12-04T16:00:00Z", "desc": "期刊 。Neurofibromatosis Type 1 is an autosomal dominant disorder caused by pathogenic variants in the NF1 gene, most commonly small insertions/deletions and point mutations, though whole-gene deletions make up a small proportion of the population and are often assoc", "section": "论文研究", "summary": "NF1微缺失综合征非典型表现病例报告"}]}, {"label": "政策追踪", "items": [{"title": "浦东新区人工智能+生物医药产业集聚区建设方案（2026-2028年）", "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPQ2dndk95enNlX0RvQ284US1GYnBDV3BPdkxBckRSX0ZuUS03X2J5WmNaY0FMWWFXbHo5dFdqNW1WeWk1elhJVXF1UUN2VUZUdnlYdFJ5Rjdxb1dtSmhIZUExUG9uYjJfbDZKM0JQS05OV21nZlRmel9HRkNKZGg3NzFIVEY1Ri1ORy10WDN4YVZQaGZsazhr?oc=5", "source": "上海浦东", "time": "2026-12-05T14:57:28Z", "desc": "浦东新区人工智能+生物医药产业集聚区建设方案（2026-2028年） 上海浦东", "section": "政策追踪", "summary": "浦东新区发布人工智能+生物医药产业集聚区建设方案（2026-2028年）"}, {"title": "FDA plans to revisit oversight, standards for mRNA vaccines", "url": "https://endpoints.news/fda-plans-to-revisit-oversight-standards-for-mrna-vaccines/", "source": "Endpoints News", "time": "2026-12-04T19:03:05Z", "desc": "The Food and Drug Administration plans to strengthen oversight and quality control standards for mRNA vaccines and other new technologies, the agency said in a statement released this week. The Wednesday", "section": "政策追踪", "summary": "FDA计划重新审视mRNA疫苗的监管与质量标准"}]}, {"label": "政策与观点", "items": [{"title": "创新药出海时代，临床研究管理者该如何破局？", "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8xSTdCTFZaS241VW5KLVo3RVZLYWVKcFYwbHR6LXpvZFByaUR0dGJTeVRtV0FVSXBKZDhRUE5lNDZncl9mcnE3cjJCY1RHSUpkOUJ1SHhmRjczX0s4d0hFbU5xcFVLd1RQN29MVE9raElRcGhiUWp2Y2pSYTBmZw?oc=5", "source": "ByDrug", "time": "2026-12-04T22:44:01Z", "desc": "创新药出海时代，临床研究管理者该如何破局？ ByDrug", "section": "政策与观点", "summary": "创新药出海背景下，临床研究管理者如何破局的行业探讨"}, {"title": "进院松绑，创新药拐点已至", "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFB5TG9HRk5mczRsemNuZmZ0OFdTOGJKNlBTU0VXT0g5MFl0aVlqakF1X2NwS2dYUmhlRzRhVDgtUjZMM3VJcnI0SWxNd2VUd1NaRTBwWW5EU0ZDWHRfZmhNV2NiN29Ma3FvMGlwcS1tNjhydjdJLTg2ckN3Q205dw?oc=5", "source": "ByDrug", "time": "2026-12-05T22:13:11Z", "desc": "进院松绑，创新药拐点已至 ByDrug", "section": "政策与观点", "summary": "创新药进院松绑，行业拐点已至的观点分析"}, {"title": "医药生物行业周报：审批及监管制度优化叠加流感季需求弹性，关注中药板块机遇", "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOd0RVdkZYOHExRlRzRWY1ZkpUcXBjanhGNm9pUEFKNndVUnIyNlY5X29zVERjTEtvTFlDRW1faElVaTNyYktyZXJvaXJNZm1JWEFUZW44cC02dFk2VW9hN0hyVi1RakpGb3JmSGpqb1VGZlVxV25XeVdWOGVMN0RXNA?oc=5", "source": "ByDrug", "time": "2026-12-05T01:01:43Z", "desc": "医药生物行业周报：审批及监管制度优化叠加流感季需求弹性，关注中药板块机遇 ByDrug", "section": "政策与观点", "summary": "医药生物行业周报：审批及监管制度优化叠加流感季需求，关注中药板块机遇"}, {"title": "康方生物王炸！夏瑜这一战，直接打穿了西方医药百年的傲慢", "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1KVjJEREhDSllqbFNyWnVZeVM3OUVKUUZIQ1hjaFNRUlc0M19TNmVBeGZ5SDBpY3duVm1OU0lZTXpMTDBpc0I3MTF5c2RNekowM3ZlZm1MVktwUXJodUJzdVF3?oc=5", "source": "潮起网", "time": "2026-12-04T17:00:18Z", "desc": "康方生物王炸！夏瑜这一战，直接打穿了西方医药百年的傲慢 潮起网", "section": "政策与观点", "summary": "康方生物夏瑜相关评论文章，探讨中国创新药企与西方医药竞争"}, {"title": "The week in charts: the FDA’s revolving door", "url": "https://www.biopharmadive.com/news/biotech-charts-fda-leadership-changes-pd1-vegf-stocks/876410/", "source": "BioPharma Dive", "time": "2026-12-04T16:09:00Z", "desc": "The latest installment in BioPharma Dive’s visualization-focused series examines the unprecedented level of turnover within the FDA’s highest ranks.", "section": "政策与观点", "summary": "BioPharma Dive图表专栏聚焦FDA人员“旋转门”现象"}, {"title": "当中国药企成为创新药商业化主力", "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9hZE1xSHp6Q1F2YUJpQzc3ZE9IY2pnMXBnSzRaY3hHcXhnQmNLdTVvRFBMWnVwR2ZyYzU4aFVybUlybmVTa0t3RkFia2ZwTTktYURMUDBPVjRyTFdtOFctZ2pVN2Jra2U2VWtsT0s4Z1V1T1J2UTlkczF0U2hnZw?oc=5", "source": "ByDrug", "time": "2026-12-04T09:28:00Z", "desc": "当中国药企成为创新药商业化主力 ByDrug", "section": "政策与观点", "summary": "中国药企成为创新药商业化主力军的行业观察"}]}], "sourceNote": "聚合国际媒体/临试/文献/园区/交易所等公开渠道。中文摘要 DeepSeek AI 生成，仅供参考。"};
+const WD = ["周日","周一","周二","周三","周四","周五","周六"];
+function fmtBJ(iso){ if(!iso) return ""; const d=new Date(iso); const bj=new Date(d.getTime()+8*3600*1000);
+  const m=bj.getUTCMonth()+1,day=bj.getUTCDate(),wd=WD[bj.getUTCDay()];
+  const hh=String(bj.getUTCHours()).padStart(2,'0'),mm=String(bj.getUTCMinutes()).padStart(2,'0');
+  return `${m}月${day}日 ${wd} ${hh}:${mm}`; }
+const chEl=document.getElementById('channels');
+(DATA.channels||[]).forEach(c=>{const s=document.createElement('span');s.textContent=c.name;chEl.appendChild(s);});
+const statsEl=document.getElementById('stats');
+DATA.sections.forEach(s=>{const d=document.createElement('div');d.className='stat';
+  d.innerHTML=`<div class="n">${s.items.length}</div><div class="l">${s.label}</div>`;statsEl.appendChild(d);});
+const navEl=document.getElementById('nav');
+DATA.sections.forEach((s,i)=>{const a=document.createElement('a');a.href=`#sec-${i}`;
+  a.innerHTML=`${s.label}<span class="c">${s.items.length}</span>`;navEl.appendChild(a);});
+let idx=0; const mainEl=document.getElementById('main');
+DATA.sections.forEach((s,i)=>{
+  const sec=document.createElement('section');sec.id=`sec-${i}`;sec.setAttribute('data-sec',i);
+  sec.innerHTML=`<div class="sec-head"><h2>${s.label}</h2><span class="cnt">${s.items.length} 条</span></div>`;
+  if(!s.items.length){const e=document.createElement('div');e.className='empty';
+    e.textContent='本期该渠道未检索到相关动态。';sec.appendChild(e);}
+  else{const g=document.createElement('div');g.className='grid';
+    [...s.items].sort((a,b)=>new Date(b.time)-new Date(a.time)).forEach((it,pos)=>{idx++;
+      const c=document.createElement('article');c.className='card';c.dataset.url=it.url;
+      if(pos===0)c.classList.add('lead');
+      if(s.label==='监管审批')c.classList.add('regulatory');
+      if(s.label==='交易速览')c.classList.add('deal');
+      if(s.label==='政策追踪')c.classList.add('policy');
+      c.innerHTML=`<div class="idx">${idx}</div><h3>${it.title}</h3>
+        <div class="meta"><span class="chip">${it.source}</span><span class="time">${fmtBJ(it.time)}（北京时间）</span></div>
+        <p class="summary">${it.summary}</p>
+        <div class="foot"><a class="more" href="${it.url}" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+        <button class="fav" data-url="${it.url}" data-title="${it.title}" data-section="${s.label}" title="收藏">☆</button></div>`;
+      g.appendChild(c);});
+    sec.appendChild(g);}
+  mainEl.appendChild(sec);
+});
+document.getElementById('totalN').textContent=idx;
+document.getElementById('footTotal').textContent=idx;
+const sl=document.getElementById('srcLinks');
+if((DATA.channels||[]).length){sl.innerHTML='来源渠道：'+DATA.channels.map(c=>`<a href="${c.home}" target="_blank" rel="noopener noreferrer">${c.name}</a>`).join(' · ');}
+// 里程碑徽章注入（投资视角关键信号）
+document.querySelectorAll('.card').forEach(c=>{
+  const t=(c.querySelector('h3')?.textContent||'')+(c.querySelector('.summary')?.textContent||'');
+  const b=[];
+  if(/\bphase\s*3\b|phase\s*iii|iii期/.test(t.toLowerCase()))b.push('<span class="ms-badge ph3">Phase 3</span>');
+  if(/\bphase\s*2\b|phase\s*ii(?!\s*i)|ii期/.test(t.toLowerCase()))b.push('<span class="ms-badge ph2">Phase 2</span>');
+  if(/\bphase\s*1\b|phase\s*i(?!\s*i)|i期/.test(t.toLowerCase()))b.push('<span class="ms-badge ph1">Phase 1</span>');
+  if(/fast\s*track|快速通道/.test(t.toLowerCase()))b.push('<span class="ms-badge ft">Fast Track</span>');
+  if(/breakthrough|突破性疗法/.test(t.toLowerCase()))b.push('<span class="ms-badge bt">突破性</span>');
+  if(/fda\s*approv|获批|批准上市|authori[sz]/i.test(t.toLowerCase()))b.push('<span class="ms-badge ok">获批</span>');
+  if(/\$[\d.,]+\s*(billion|million|亿|万)|[\d.]+\s*(亿|万)\s*(美元|美金)/.test(t))b.push('<span class="ms-badge deal">交易</span>');
+  if(/\bipo\b|首次公开|上市/.test(t.toLowerCase()))b.push('<span class="ms-badge ipo">IPO</span>');
+  if(b.length){const d=document.createElement('div');d.className='ms-badges';
+    d.innerHTML=b.join('');c.insertBefore(d,c.querySelector('.meta'));}
+});
+// 搜索框
+function doSearch(q){
+  if(!q||q.trim().length<2){document.querySelectorAll('.card').forEach(c=>c.style.display='');
+    document.querySelectorAll('section[data-sec]').forEach(s=>s.style.display='');return;}
+  q=q.toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>{
+    const txt=(c.querySelector('h3')?.textContent||'')+(c.querySelector('.summary')?.textContent||'');
+    c.style.display=txt.toLowerCase().includes(q)?'':'none';
+  });
+  document.querySelectorAll('section[data-sec]').forEach(sec=>{
+    const any=[...sec.querySelectorAll('.card')].some(c=>c.style.display!=='none');
+    sec.style.display=any?'':'none';
+  });
+}
+</script>
+</body>
+</html>
