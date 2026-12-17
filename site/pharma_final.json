@@ -1,6 +1,6 @@
 {
- "reportDate": "2026-12-16",
- "window": "2026-12-13 ~ 2026-12-16",
+ "reportDate": "2026-12-17",
+ "window": "2026-12-14 ~ 2026-12-17",
  "channels": [
   {
    "name": "Endpoints News",
@@ -64,67 +64,22 @@
    "label": "监管审批",
    "items": [
     {
-     "title": "Pharmaceutical Executive Daily: FDA Approves Khondaya",
-     "url": "https://www.pharmexec.com/view/daily-fda-approves-khondaya",
-     "source": "Pharmaceutical Executive",
-     "time": "2026-12-15T18:58:56Z",
-     "desc": "FDA approves Khondaya, a roundup covers three biopharma deals, and Leigh Verbois raises concerns about expanding the online marketplace for compounded peptides.",
+     "title": "Asthma approval expands Trimbow options",
+     "url": "https://pharmatimes.com/news/asthma-approval-expands-trimbow-options/",
+     "source": "Pharma Times",
+     "time": "2026-12-16T11:46:08Z",
+     "desc": "New dry-powder inhaler approved by MHRA",
      "section": "监管审批",
-     "summary": "FDA批准Khondaya，同日汇总三笔生物医药交易及Leigh Verbois相关表态。"
+     "summary": "MHRA批准Trimbow新型干粉吸入剂，扩大哮喘治疗选择。"
     },
     {
-     "title": "First FDA Approval for Multi-Cancer Detection Blood Test for Adults Aged 50 and Older",
-     "url": "http://www.fda.gov/news-events/press-announcements/first-fda-approval-multi-cancer-detection-blood-test-adults-aged-50-and-older",
-     "source": "FDA Press",
-     "time": "2026-12-15T16:37:40Z",
-     "desc": "The FDA approved Galleri, a prescription blood test that uses a single blood draw to screen for multiple types of cancer in adults aged 50 years and older who are not already being evaluated for suspected cancer.",
+     "title": "MHRA grants PIM status to Felzartamab",
+     "url": "https://pharmatimes.com/news/mhra-grants-pim-status-to-felzartamab/",
+     "source": "Pharma Times",
+     "time": "2026-12-16T11:50:37Z",
+     "desc": "Biogen gains early access milestone",
      "section": "监管审批",
-     "summary": "FDA批准Galleri，首个面向50岁及以上成人的多癌种检测血液测试，单次采血即可筛查多种癌症。"
-    },
-    {
-     "title": "FDA Approves First Treatment for Severe Sjögren’s Disease, a Chronic Autoimmune Condition",
-     "url": "http://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-severe-sjogrens-disease-chronic-autoimmune-condition",
-     "source": "FDA Press",
-     "time": "2026-12-15T14:52:27Z",
-     "desc": "FDA Approves First Treatment for Severe Sjögren’s Disease, a Chronic Autoimmune Condition",
-     "section": "监管审批",
-     "summary": "FDA批准首个用于重度干燥综合征（Sjögren's Disease）的治疗药物，该病为慢性自身免疫病。"
-    },
-    {
-     "title": "ENYO Pharma Receives FDA Fast Track Designation for Vonafexor in Alport Syndrome",
-     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQcDNVdHU3bUZuQ3ppX3JYc1BVVjYyRllkd240ZXF4UlpMTFM4TDJ0bmdmVnJhQlZhYllSQ0wxNTBfTFBOOVc3UUVNMkR1NVB5MXRUdldUR0JhRlRSbTlkSnF3bDZMc2RGS2IwRE91N0RxSmo3WVlWZ1BSQUZrZHlfZS0xMnhLVnZuX2JrS08ycGY3aVkyOTZJYnVoLXprTWtqbUE5YkM2aEJEOHFuWlNFR05PWUFHMFNwcFVEN0FHeEVrcVA5ZnRsd05EZkNJWXpfODM0?oc=5",
-     "source": "Business Wire",
-     "time": "2026-12-15T12:30:00Z",
-     "desc": "ENYO Pharma Receives FDA Fast Track Designation for Vonafexor in Alport Syndrome Business Wire",
-     "section": "监管审批",
-     "summary": "ENYO Pharma的Vonafexor获FDA快速通道资格，用于Alport综合征。"
-    },
-    {
-     "title": "信达生物在研ADC新药拟纳入优先审评|齐鲁制药在研减重siRNA 1类新药获批临床",
-     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE81WFFtVnN6bFVFb1dNd0E1bFZSNzcxZUJfb3BGdXJJaC12Y0hDOVpadzREOWRIdEhGeVBSMU8yT1dqVHdxYzg4YkZBVVlvdFJ3YnFtVWw3UnFDVjhBeFNnSF96Z2RJdktXd2tLSmNTMmU5X3BIS1ZtalF3?oc=5",
-     "source": "中国医药创新促进会",
-     "time": "2026-12-14T06:58:02Z",
-     "desc": "信达生物在研ADC新药拟纳入优先审评|齐鲁制药在研减重siRNA 1类新药获批临床 中国医药创新促进会",
-     "section": "监管审批",
-     "summary": "信达生物ADC新药拟纳入优先审评；齐鲁制药减重siRNA 1类新药获批临床。"
-    },
-    {
-     "title": "和黄医药CFO郑泽锋将接任CEO；恒瑞医药两款创新药同日获批临床｜医药早参",
-     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFAwb1VzZXNyT1QxQWZfa2hRVnBoa2xHOWxFUFVoTUFBMlV6aGlZV2F1QWNVMnRIOHRfZzNJUk9NSmNRb285RFc0bG5lNmxFaHNOV1hiT1VRMFRWaTlXQmk0LUx4c2hDdw?oc=5",
-     "source": "https://www.mrjjxw.com/",
-     "time": "2026-12-14T05:13:54Z",
-     "desc": "和黄医药CFO郑泽锋将接任CEO；恒瑞医药两款创新药同日获批临床｜医药早参 https://www.mrjjxw.com/",
-     "section": "监管审批",
-     "summary": "和黄医药CFO郑泽锋将接任CEO；恒瑞医药两款创新药同日获批临床。"
-    },
-    {
-     "title": "FDA rejects Praxis’ rare epilepsy drug, company says agency 'inaccurate' in reasoning",
-     "url": "https://endpoints.news/fda-rejects-praxis-rare-epilepsy-drug-company-says-agency-inaccurate-in-reasoning/",
-     "source": "Endpoints News",
-     "time": "2026-12-16T00:02:50Z",
-     "desc": "The FDA unexpectedly rejected neuroscience-focused Praxis Precision Medicines’ application for a rare epilepsy drug that showed promise a year ago. The FDA took issue with the company's study called EMBOLD, Praxis said in a press ...",
-     "section": "监管审批",
-     "summary": "FDA意外拒绝Praxis罕见癫痫药物申请，公司称监管理由“不准确”。"
+     "summary": "MHRA授予Felzartamab PIM资格，Biogen获早期准入里程碑。"
     }
    ]
   },
@@ -132,145 +87,82 @@
    "label": "临床试验",
    "items": [
     {
-     "title": "Merck’s next-gen immune drug ‘underwhelms’ in ulcerative colitis study",
-     "url": "https://www.biopharmadive.com/news/merck-tl1a-tulisokibart-ulcerative-colitis-atlas-study-results/877349/",
+     "title": "Xenon bounces back with surprise win in depression study",
+     "url": "https://www.biopharmadive.com/news/xenon-azetukalner-depression-drug-data/886014/",
      "source": "BioPharma Dive",
-     "time": "2026-12-15T16:57:00Z",
-     "desc": "While tulisokibart succeeded in Phase 3 testing, analysts questioned the drug’s effect size as well as its ability to compete with emerging and marketed medicines for inflammatory bowel disease.",
+     "time": "2026-12-16T16:50:00Z",
+     "desc": "A drug program recently slowed by safety concerns produced benefits in a late-stage trial that surpassed investor expectations and calmed some fears about its future.",
      "section": "临床试验",
-     "summary": "Merck下一代免疫药tulisokibart在溃疡性结肠炎III期成功，但分析师质疑其效应量。"
+     "summary": "Xenon抑郁症药物后期试验意外取得积极结果，疗效超越对照。"
     },
     {
-     "title": "3 Patients Die in Trial of Merck Blood Cancer Drug From $6.7 Billion Deal",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOb0F2dGxWaGNzczhDUlhLakhNNXFXRE9Md2dwUVltMFo2ckRHMnhtVmJXYldyRnJtRnFiX0l0eG1IWDN3dHJRRXp5SDJGb1ZKNGthSjlnSW5wOTRNTldMNWZ1T3JwZ3BjNkEtZHZSY1dPbkRjU2diT1BUQ2dpNWdLNVhaX1hZVnYzWmhMUU54bVFhSTRD?oc=5",
-     "source": "Barron's",
-     "time": "2026-12-15T15:56:00Z",
-     "desc": "3 Patients Die in Trial of Merck Blood Cancer Drug From $6.7 Billion Deal Barron's",
+     "title": "Mirtazapine for Preventing Nausea and Vomiting After Moderately Emetogenic Chemotherapy",
+     "url": "https://clinicaltrials.gov/study/NCT07996846",
+     "source": "ClinicalTrials.gov",
+     "time": "2026-12-15T16:00:00Z",
+     "desc": "登记号 NCT07996846；申办方 Second Affiliated Hospital of Soochow University；适应症 Nausea and Vomiting Chemotherapy-Induced。Chemotherapy-induced nausea and vomiting (CINV) is a common and distressing side effect of cancer treatment. While standard antiemetic regimens combined with olanzapine are effective, olanzapine can cause significant sed",
      "section": "临床试验",
-     "summary": "Merck源自67亿美元收购的血液肿瘤药物试验中3名患者死亡。"
+     "_nct": "NCT07996846",
+     "summary": "苏州大学附属第二医院登记NCT07996846，评估米氮平预防中度致吐化疗后恶心呕吐。"
     },
     {
-     "title": "Hair-Loss Drug From Absci Shows Promise in Early Trial",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSk5QcU1tUUc0aEV0TWhxN0liQTAyTzBqMlFTX05MMjRfSFZ5MjVRZUoxMllOT3ZFLXJWc3pneWZKT0xETjN0eW55ZVBObmdIamtzZVp0cEprS2pTUWNoYmNyQWxJRVI2U3p0QXNJNU9mYmRZWXcwbVlLSzdacXQ5STdsYTRJbHk2azZVaTBaWF9iLW95R2dOV0VXVnRiWDdCX044bnRfeWU?oc=5",
-     "source": "Bloomberg",
-     "time": "2026-12-15T15:28:21Z",
-     "desc": "Hair-Loss Drug From Absci Shows Promise in Early Trial Bloomberg",
-     "section": "临床试验",
-     "summary": "Absci脱发药物早期试验显示潜力。"
-    },
-    {
-     "title": "Merck’s $11B Prometheus bet sparks phase 3 ulcerative colitis win",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOYW5EX3FUY1k1Y3VucEpheEFyU3J0eF9fdnlsNUVqMGhRYTJRVjEzX3FNS2N5aG1nREU5LW5iU18yaW1LcFk5MDVqUVplaEpGZDZyMC00SllOaGhyRjlfVEdqelBMZ1ZSOGx6Nm9lZXpsXzNCWS1iWl9QSnozMnp2MU1CQXlyTmFyc3FJcktmZ2hwVmljWUhicHNza0ZiRlAzaTQ0?oc=5",
-     "source": "Fierce Biotech",
-     "time": "2026-12-15T13:53:57Z",
-     "desc": "Merck’s $11B Prometheus bet sparks phase 3 ulcerative colitis win Fierce Biotech",
-     "section": "临床试验",
-     "summary": "Merck 110亿美元收购Prometheus后，其药物在溃疡性结肠炎III期取得胜利。"
-    },
-    {
-     "title": "A Study to Evaluate the Safety, Tolerability, Pharmacokinetics, Immunogenicity and Efficacy of SYS6069 in Participants With Malignant Solid Tumors",
-     "url": "https://clinicaltrials.gov/study/NCT07995598",
+     "title": "Hypoxia Imaging During Extreme Fractionation: A Pilot Study of Functional MRI as a Real-Time Intratumoural Hypoxia Biomarker for Prostate SBRT on the MR-Linac",
+     "url": "https://clinicaltrials.gov/study/NCT07995923",
      "source": "ClinicalTrials.gov",
      "time": "2026-12-14T16:00:00Z",
-     "desc": "登记号 NCT07995598；申办方 CSPC Megalith Biopharmaceutical Co.,Ltd.；适应症 Malignant Solid Tumors。This is a multi-center, open-label, dose-escalation, dose-expansion and cohort expansion Phase I/II first-in-human study, designed to evaluate the safety, tolerability, PK profile, immunogenicity, and preliminary anti-tu",
+     "desc": "登记号 NCT07995923；申办方 University Health Network, Toronto；适应症 Prostate Cancer。The purpose of this study is to see if additional MRI scans taken with and without oxygen delivery can identify prostate tumours with low levels of oxygen. Participants will be asked to have MRI (Magnetic Resonance Imagi",
      "section": "临床试验",
-     "_nct": "NCT07995598",
-     "summary": "CSPC Megalith登记SYS6069治疗恶性实体瘤的I期研究，评估安全性、耐受性、药代及疗效。"
+     "_nct": "NCT07995923",
+     "summary": "多伦多大学健康网络登记NCT07995923，探索功能MRI实时监测前列腺SBRT瘤内缺氧。"
     },
     {
-     "title": "IV OR TOPICAL TRANEXAMIC ACID IN TOTAL KNEE ARTHROPLASTY",
-     "url": "https://clinicaltrials.gov/study/NCT07995793",
+     "title": "The Pharmacodynamics and Pharmacokinetics of Well-Characterized Kratom Extract Product",
+     "url": "https://clinicaltrials.gov/study/NCT07993583",
      "source": "ClinicalTrials.gov",
      "time": "2026-12-14T16:00:00Z",
-     "desc": "登记号 NCT07995793；申办方 Liaquat National Hospital & Medical College；适应症 Total Knee Replacement、Blood Transfusion、Anemia。This study aims to compare the effectiveness of intravenous and topical tranexamic acid (TXA) in reducing perioperative blood loss in patients undergoing total knee arthroplasty (TKA). The study will assess blood loss, b",
+     "desc": "登记号 NCT07993583；申办方 Johns Hopkins University；适应症 Kratom Safety。This study will evaluate the safety, subjective and behavioral effects of a well-characterize kratom extract.",
      "section": "临床试验",
-     "_nct": "NCT07995793",
-     "summary": "Liaquat National Hospital登记氨甲环酸静脉或局部给药用于全膝关节置换术的研究。"
+     "_nct": "NCT07993583",
+     "summary": "约翰霍普金斯大学登记NCT07993583，评估Kratom提取物产品的安全性与药代动力学。"
     },
     {
-     "title": "RADIANCE is a Phase II, Multicenter, Multi-arm Study of up to 203 Participants Designed to Establish an Evidence-based Standard of Care for All Ages of Patients Diagnosed With NLPHL.",
-     "url": "https://clinicaltrials.gov/study/NCT07992972",
+     "title": "Phase I Dose-Escalating Study of LPJT-026, Insulin Glargine and Placebo in Healthy Males",
+     "url": "https://clinicaltrials.gov/study/NCT07995871",
+     "source": "ClinicalTrials.gov",
+     "time": "2026-12-14T16:00:00Z",
+     "desc": "登记号 NCT07995871；申办方 Bishan Hospital of Chongqing；适应症 Healthy Participants。This is a single-center, randomized, single-blind, dose-escalating Phase 1 study in healthy male participants. Participants will receive a single subcutaneous injection of LPJT-026 Injection, Insulin Glargine Injection (",
+     "section": "临床试验",
+     "_nct": "NCT07995871",
+     "summary": "重庆璧山医院登记NCT07995871，开展LPJT-026、甘精胰岛素及安慰剂I期剂量递增研究。"
+    },
+    {
+     "title": "A Study to Evaluate ATL-101 in Adult Participants With Huntington's Disease",
+     "url": "https://clinicaltrials.gov/study/NCT07990424",
      "source": "ClinicalTrials.gov",
      "time": "2026-12-13T16:00:00Z",
-     "desc": "登记号 NCT07992972；申办方 University of Rochester；适应症 Nodular Lymphocyte-predominant Hodgkin Lymphoma (NLPHL)。The RADIANCE trial will establish the first prospective, evidence-based standard of care for patients with low-risk NLPHL across the age spectrum to which novel agents can then be compared. By identifying patients who ca",
+     "desc": "登记号 NCT07990424；申办方 Arexera Therapeutics；适应症 Huntington's Disease (HD)。The goal of this study is to evaluate the safety, tolerability, pharmacokinetics (PK) and pharmacodynamics (PD) of ATL-101 administered via intrathecal lumbar route in adult patients with Huntington's Disease",
      "section": "临床试验",
-     "_nct": "NCT07992972",
-     "summary": "罗切斯特大学登记RADIANCE II期多中心研究，探索NLPHL各年龄段标准治疗。"
+     "_nct": "NCT07990424",
+     "summary": "Arexera Therapeutics登记NCT07990424，评估ATL-101治疗亨廷顿病的疗效与安全性。"
     },
     {
-     "title": "Enoxaparin and Nadroparin After Caesarean Delivery With or Without Labour",
-     "url": "https://clinicaltrials.gov/study/NCT07991971",
+     "title": "Lymphadenectomy Under Neoadjuvant Immunochemotherapy in Gastric Cancer: A Randomized Noninferiority Trial Comparing D1 and D2 Lymphadenectomy After Neoadjuvant Immunochemotherapy for Locally Advanced Gastic Cancer (LUMEN Trial)",
+     "url": "https://clinicaltrials.gov/study/NCT07991750",
      "source": "ClinicalTrials.gov",
      "time": "2026-12-13T16:00:00Z",
-     "desc": "登记号 NCT07991971；申办方 Charles University, Czech Republic；适应症 Postpartum Period、Venous Thromboembolism、Caesarean Section。Low-molecular-weight heparins are widely used to prevent blood clots after caesarean delivery, but their effects in the early postpartum period are not fully understood. This study will compare two commonly used medicine",
+     "desc": "登记号 NCT07991750；申办方 Ruijin Hospital；适应症 Advanced Gastric Cancer、Gastroesophageal Junction (GEJ) Adenocarcinoma。This study intends to enroll patients with histologically confirmed locally advanced gastric adenocarcinoma or gastroesophageal junction adenocarcinoma who are PD-L1 (Combined Positive Score) CPS ≥ 5 and pathologically c",
      "section": "临床试验",
-     "_nct": "NCT07991971",
-     "summary": "布拉格查理大学登记剖宫产后依诺肝素与那屈肝素预防静脉血栓栓塞的研究。"
+     "_nct": "NCT07991750",
+     "summary": "瑞金医院登记NCT07991750，比较新辅助免疫化疗后D1与D2淋巴结清扫治疗局部晚期胃癌。"
     },
     {
-     "title": "Preoperative Pregabalin Strategies for Pain Control After Arthroscopic Rotator Cuff Repair",
-     "url": "https://clinicaltrials.gov/study/NCT07990515",
-     "source": "ClinicalTrials.gov",
-     "time": "2026-12-13T16:00:00Z",
-     "desc": "登记号 NCT07990515；申办方 Korea University Anam Hospital；适应症 Rotator Cuff Tear、Postoperative Pain。The goal of this clinical trial is to learn which preoperative pregabalin strategy best reduces pain and opioid use after arthroscopic rotator cuff repair in adults aged 19 years or older. The main questions it aims to a",
-     "section": "临床试验",
-     "_nct": "NCT07990515",
-     "summary": "高丽大学安岩医院登记普瑞巴林用于肩袖修复术后疼痛控制的术前给药策略研究。"
-    },
-    {
-     "title": "A Study of BLB101 in Participants With Advanced Solid Tumors",
-     "url": "https://clinicaltrials.gov/study/NCT07990411",
-     "source": "ClinicalTrials.gov",
-     "time": "2026-12-13T16:00:00Z",
-     "desc": "登记号 NCT07990411；申办方 Baylink Biosciences (Jiangsu) Ltd.；适应症 Advanced Solid Tumors。The trial includes Phase 1 and Phase 2. Phase 1: Assesses safety, tolerability, PK, and preliminary efficacy of BLB101 in advanced solid tumors using ATD + BOIN. If a dose is safe after DLT review and shows positive sign",
-     "section": "临床试验",
-     "_nct": "NCT07990411",
-     "summary": "Baylink Biosciences登记BLB101治疗晚期实体瘤的研究。"
-    },
-    {
-     "title": "STAT+: ASH highlights: AstraZeneca aims to help CAR-T reach its potential, and Novo sickle cell drug shows promise",
-     "url": "https://www.statnews.com/2026/12/15/ash-highlights-astrazeneca-cart-cancer-novo-sickle-cell-therapy/?utm_campaign=rss",
-     "source": "STAT News",
-     "time": "2026-12-15T20:29:15Z",
-     "desc": "Highlights from the biggest hematology meeting of the year.",
-     "section": "临床试验",
-     "summary": "ASH亮点：AstraZeneca助力CAR-T潜力释放，Novo镰状细胞药物显示潜力。"
-    },
-    {
-     "title": "Gilead's CAR-T, T cell engagers, Incyte and Merck jostle for the spotlight at ASH",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNWk40ZFIzd09GSFBJeEVvMFFwV2FKQUptUlNaQW14VEx5RVIwMjY2THN5SVVZeUl2Y01PX3dUWFhQendFNlM0N3FiUHpSYWlITlFXWFRuM012U2RFajNYRE4wU1BIMmdIVWxPVUlqYXNJZTl3d3N5bHFKdWM1eG5YVFVVYnZxaDZWekd1dzAzUXB0SVZMcEJmS2EwZ3B1M1pWcTVV?oc=5",
-     "source": "Endpoints News",
-     "time": "2026-12-15T14:31:46Z",
-     "desc": "Gilead's CAR-T, T cell engagers, Incyte and Merck jostle for the spotlight at ASH Endpoints News",
-     "section": "临床试验",
-     "summary": "ASH大会上Gilead的CAR-T、T细胞衔接器与Incyte、Merck同台竞逐焦点。"
-    },
-    {
-     "title": "ASH: Pfizer oncology chief lays out Elrexfio’s path to challenge J&J’s multiple myeloma dominance",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPVkpnZUNxVGVpQy1jOEVPS2N5VHRyME1MNkhpbnFiakpVN2w1dGI0aFRQQlFXaERKaE1EU3AtMktsTzJ2aDEtUFJjR19ndnQwRzA1cGVydE9qQzZ2RWNvRUV3ZUY2ZV9EOXE3cjVERDNLcUhpeGxuZzhidF96Q2QzM1lZcW1iTFhyUnhINXZZbG00Y0M0LWRYT2ZTV0tXNWRvcFFBclR5aXpTNEt5VFpFOEwxRWxqaEFyV1h3anBvUWI1Zw?oc=5",
-     "source": "Fierce Pharma",
-     "time": "2026-12-15T13:40:00Z",
-     "desc": "ASH: Pfizer oncology chief lays out Elrexfio’s path to challenge J&J’s multiple myeloma dominance Fierce Pharma",
-     "section": "临床试验",
-     "summary": "ASH：Pfizer肿瘤负责人阐述Elrexfio挑战J&J多发性骨髓瘤主导地位的路径。"
-    },
-    {
-     "title": "Oruka hits ‘home run’ as psoriasis drug shows potential for once-yearly dosing",
-     "url": "https://www.biopharmadive.com/news/oruka-psoriasis-drug-long-term-results-everlast-skyrizi/877202/",
+     "title": "Alkermes pops on new data for sleep drug",
+     "url": "https://www.biopharmadive.com/news/alkermes-orexin-alixorexton-clinical-trial-data-idiopathic-hypersomnia/886057/",
      "source": "BioPharma Dive",
-     "time": "2026-12-14T20:05:00Z",
-     "desc": "New study results surpassed Wall Street expectations as well as benchmarks associated with AbbVie’s blockbuster biologic Skyrizi, lifting Oruka’s market value past $7 billion.",
+     "time": "2026-12-16T17:14:00Z",
+     "desc": "Results from a study focused on “idiopathic hypersomnia” reinforced, at least to some analysts, that Alkermes is the leading developer in a market labeled as a multibillion-dollar opportunity.",
      "section": "临床试验",
-     "summary": "Oruka银屑病药物新研究结果超预期，显示每年一次给药潜力。"
-    },
-    {
-     "title": "Bristol Myers, J&J blood thinner suffers ‘stunning’ failure in stroke study",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOTDNiWVBjeXlGS2hYcHNBMFpuSTg2X2lYdGhwREFabGQ3VXdLSlhsNnQ5NnktZXF4dFVlTmdjZ0psN1RFWmVjeU5CTkdPMjl1XzBUcmFNT1lZZDktRERTbEhndFh6djlWeGVTM3c1VHQ5ZG1WNFpYNlQ3aUJxOHRsZ1kwOGhQZkk0NXprZWUzWFY0cEdOQkNyd25nbVBGM3JwMlZHUUN2RXRaYnFuTzRwam90MA?oc=5",
-     "source": "BioPharma Dive",
-     "time": "2026-12-14T16:42:39Z",
-     "desc": "Bristol Myers, J&J blood thinner suffers ‘stunning’ failure in stroke study BioPharma Dive",
-     "section": "临床试验",
-     "summary": "Bristol Myers与J&J合作抗凝药在卒中研究中遭遇\"惊人\"失败。"
+     "summary": "Alkermes睡眠药物新数据提振股价，特发性嗜睡症研究结果获分析师认可。"
     }
    ]
   },
@@ -278,31 +170,31 @@
    "label": "交易速览",
    "items": [
     {
-     "title": "AstraZeneca, with $10B Rhythm buy, doubles down on rare disease",
-     "url": "https://www.biopharmadive.com/news/astrazeneca-rhythm-acquisition-rare-disease-drugs-deal/877343/",
-     "source": "BioPharma Dive",
-     "time": "2026-12-15T17:17:00Z",
-     "desc": "The acquisition hands AstraZeneca a drug franchise that builds upon a 2020 buyout of Alexion and could generate more than $5 billion in yearly sales, executives said on a conference call.",
+     "title": "GSK signs $1.4B deal for COPD, asthma biotech Clement in 4th acquisition of 2026",
+     "url": "https://endpoints.news/gsk-signs-1-4b-deal-for-copd-asthma-biotech-clement-in-4th-acquisition-of-2026/",
+     "source": "Endpoints News",
+     "time": "2026-12-16T21:05:16Z",
+     "desc": "GSK has long prioritized drugs for asthma and chronic obstructive pulmonary disease, and now it's spending as much as $1.4 billion to expand that investment. The UK drugmaker is acquiring Clement Therapeutics and its long-acting ...",
      "section": "交易速览",
-     "summary": "AstraZeneca以100亿美元收购Rhythm，加码罕见病领域。"
+     "summary": "GSK以14亿美元收购COPD与哮喘生物技术公司Clement，为其2026年第四笔收购。"
     },
     {
-     "title": "首付8000万美元！国产PRMT5创新药获海外授权",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBnTjdteXRBMGg1Nm1NYS1kZ2lMNzRSSDJSMnhlVm10ejB3YkZNSDNuRXQ1R0o4SndNMWcxUW5Xb1RVaFVRWVBySE5reEFocFY1RmlkV1c3Y1dOb1JMUWE5NExiTHZkNmt6T2w4UGFtbDAwSUxQMm41NVo3M242dw?oc=5",
-     "source": "ByDrug",
-     "time": "2026-12-15T08:06:00Z",
-     "desc": "首付8000万美元！国产PRMT5创新药获海外授权 ByDrug",
+     "title": "Lilly devoted billions to M&A this year. The hard part is yet to come",
+     "url": "https://endpoints.news/lilly-devoted-billions-to-ma-this-year-the-hard-part-is-yet-to-come/",
+     "source": "Endpoints News",
+     "time": "2026-12-16T20:00:17Z",
+     "desc": "Eli Lilly’s buying spree is easy to quantify in terms of spending: The company has promised up to $34 billion this year on acquisitions, pushing it far ahead of most of its rivals. Harder to ...",
      "section": "交易速览",
-     "summary": "国产PRMT5创新药获海外授权，首付款8000万美元。"
+     "summary": "礼来年内并购投入数十亿美元，整合与后续开发挑战仍待应对。"
     },
     {
-     "title": "腾讯参投！13亿融资押注镇痛新药",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1iNVNQY3hrZGY4THBBaFFQRlNBWEN3X3pLenF6OUVxZVVYSTFkYUtZRTRhTXZsRHNxTWVRNFF3cGwycjU2Y201ZnpzenRGYklEdllkZU53WmJOemJUUEpQRVpxWG56dG5OLWJnUEFkQ3RGbEJMQzBFMEo0WXBUdw?oc=5",
-     "source": "ByDrug",
-     "time": "2026-12-14T08:54:00Z",
-     "desc": "腾讯参投！13亿融资押注镇痛新药 ByDrug",
+     "title": "Pharmaceutical Executive Daily: Ribo & Bayer Enter $1 Billion siRNA Collaboration",
+     "url": "https://www.pharmexec.com/view/daily-ribo-bayer-1-billion-sirna-collaboration",
+     "source": "Pharmaceutical Executive",
+     "time": "2026-12-16T21:00:39Z",
+     "desc": "Ribo & Bayer enter global collaboration, Eisai appoints Keisuke Naito as CEO, and Matt Toresco discusses healthcare's most underused dataset.",
      "section": "交易速览",
-     "summary": "腾讯参投，13亿元融资押注镇痛新药。"
+     "summary": "Ribo与拜耳达成10亿美元siRNA全球合作；卫材任命Keisuke Naito为CEO。"
     }
    ]
   },
@@ -310,103 +202,58 @@
    "label": "行业动态",
    "items": [
     {
-     "title": "Psychedelics Are Nearing Market. Can the System Deliver Them?",
-     "url": "https://www.pharmexec.com/view/psychedelics-are-nearing-market-can-the-system-deliver-them-",
+     "title": "Pneumococcal Gene Discoveries Reveal New Ways to Increase Antibiotic Sensitivity and Effectiveness",
+     "url": "https://www.genengnews.com/topics/infectious-diseases/pneumococcal-gene-discoveries-reveal-new-ways-to-increase-antibiotic-sensitivity-and-effectiveness/",
+     "source": "GEN",
+     "time": "2026-12-16T20:47:03Z",
+     "desc": "Using CRISPRi-seq technology, researchers studied how different variants of pneumococcus respond to antibiotics, revealing shared weak spots that could guide the development of treatments to make these bacteria more sensitive to existing drugs. The post Pneumococcal Gene Discoveries Reveal New Ways to Increase Antibiotic Sensitivity and Effectiveness appeared first on GEN - Genetic Engineering and Biotechnology News .",
+     "section": "行业动态",
+     "summary": "CRISPRi-seq揭示肺炎球菌基因变异对抗生素敏感性的影响，为增效提供新思路。"
+    },
+    {
+     "title": "Landmark Study Reveals Most Detailed Whole-Brain Blueprint of Neuronal Connectivity",
+     "url": "https://www.genengnews.com/topics/translational-medicine/landmark-study-reveals-most-detailed-whole-brain-blueprint-of-neuronal-connectivity/",
+     "source": "GEN",
+     "time": "2026-12-16T20:39:01Z",
+     "desc": "Researchers have created the most comprehensive blueprint of neuronal connectivity in mouse brains, revealing intricate circuit architecture and providing an unprecedented open-access resource for advancing neuroscience, medicine, and artificial intelligence. The post Landmark Study Reveals Most Detailed Whole-Brain Blueprint of Neuronal Connectivity appeared first on GEN - Genetic Engineering and Biotechnology News .",
+     "section": "行业动态",
+     "summary": "里程碑研究绘制小鼠全脑神经元连接最详尽蓝图。"
+    },
+    {
+     "title": "Elevance introduces new health plan that ditches deductibles and copays",
+     "url": "https://endpoints.news/elevance-introduces-new-health-plan-that-ditches-deductibles-and-copays/",
+     "source": "Endpoints News",
+     "time": "2026-12-16T20:32:31Z",
+     "desc": "Elevance Health is pushing deeper into alternative health plans with a new offering that does away with the trappings of traditional employer coverage, including deductibles and copays. Under the new plan, which the health insurer ...",
+     "section": "行业动态",
+     "summary": "Elevance推出取消免赔额与共付额的新型健康计划。"
+    },
+    {
+     "title": "Kayvon Modjarrad: At the Front Lines of Prevention",
+     "url": "https://www.pharmexec.com/view/kayvon-modjarrad-at-the-front-lines-of-prevention",
      "source": "Pharmaceutical Executive",
-     "time": "2026-12-15T20:00:00Z",
-     "desc": "Positive phase 3 results, regulatory momentum and major pharma investment have brought psychedelic medicines closer to approval. The next test is whether developers can build treatment models that sites can deliver, payers can fund and patients can navigate.",
+     "time": "2026-12-16T19:15:00Z",
+     "desc": "From fieldwork in Mongolia and Zambia to the Army’s COVID-19 vaccine effort, Kayvon Modjarrad, Pfizer’s global medical lead for seasonal and pipeline vaccines, talks about the mentors who shaped his path and why the next pandemic response is being built today.",
      "section": "行业动态",
-     "summary": "阳性III期结果、监管进展与大药企投资推动致幻剂药物临近上市，行业关注供应体系能否承接。"
+     "summary": "辉瑞Kayvon Modjarrad谈从蒙古、赞比亚现场到美军新冠疫苗的预防一线经历。"
     },
     {
-     "title": "走访两家细胞与基因治疗产业背后的服务商 不建厂也能制药 跨过中试放大关",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5kU1UyRW02dTJSbEdramtpYzFJMFFQMEppbUhobXAzWC1mbFpzOXVreUs4NVFucF9TdWtLQ0NOZF9wR2JWR0g4YVVJbTZSaXZ4Z3hsbG1SOHVNeTFvdVZ2YzUwZE1pUXFzUzlCMzUtNzU0TGEzV2owU0ROdw?oc=5",
-     "source": "北京市人民政府门户网站",
-     "time": "2026-12-16T00:52:00Z",
-     "desc": "走访两家细胞与基因治疗产业背后的服务商 不建厂也能制药 跨过中试放大关 北京市人民政府门户网站",
+     "title": "Bridging User Experience and Pharma Strategy: How Consumer-Led Innovation Enhances Market Positioning",
+     "url": "https://www.pharmexec.com/view/bridging-user-experience-and-pharma-strategy-how-consumer-led-innovation-enhances-market-positioning",
+     "source": "Pharmaceutical Executive",
+     "time": "2026-12-16T19:07:09Z",
+     "desc": "Innovation in OTC/CHC and supplements often fails because consumer needs are not considered in the development of new OTC products. Brand/marketing and technical teams frequently work in parallel, each pursuing their own priorities, and without a unifying focus they may struggle to align. Consumer insights provide that common reference point. When both teams take them seriously, they can build products that are technically strong, commercially relevant, and genuinely valued by end-users. By combining consumer insights with clear product and brand priorities, and then applying structured design-thinking workshops and rapid prototyping, companies can create concepts that both resonate with consumers and strengthen brand positioning. Projects using this approach have achieved far higher success rates, in some cases more than double, while reducing wasted investment and risk. In this article, Dr Jürgen Ott, CEO of HERMES PHARMA discusses how CDMOs can help put the consumer at the center to align brand and technical teams — to deliver more successful innovations.",
      "section": "行业动态",
-     "summary": "北京走访两家细胞与基因治疗服务商，探索“不建厂也能制药”的中试放大模式。"
+     "summary": "探讨以消费者需求驱动的OTC/CHC与补充剂创新如何提升药企市场定位。"
     },
     {
-     "title": "Diabetes-Associated Microbiota Blunt Alveolar Macrophage Influenza Defense in Mice",
-     "url": "https://www.genengnews.com/topics/translational-medicine/diabetes-associated-microbiota-blunt-alveolar-macrophage-influenza-defense-in-mice/",
+     "title": "Earthworm Drugs Hinge on Better Bioprocessing",
+     "url": "https://www.genengnews.com/topics/bioprocessing/earthworm-drugs-hinge-on-better-bioprocessing/",
      "source": "GEN",
-     "time": "2026-12-15T22:16:25Z",
-     "desc": "Trillions of microbes in the gut help shape the immune defenses that protect distant organs, including the lungs. A new mouse study shows that diabetes can upset that balance and leave the body less able to fight influenza. The post Diabetes-Associated Microbiota Blunt Alveolar Macrophage Influenza Defense in Mice appeared first on GEN - Genetic Engineering and Biotechnology News .",
+     "time": "2026-12-16T17:00:59Z",
+     "desc": "A new systematic review of 41 studies finds earthworm-derived compounds show antimicrobial, anti-inflammatory, and clot-busting promise, but none have been tested in humans, and inconsistent extraction and purification methods are still holding the field back. The post Earthworm Drugs Hinge on Better Bioprocessing appeared first on GEN - Genetic Engineering and Biotechnology News .",
      "section": "行业动态",
-     "summary": "小鼠研究显示糖尿病相关肠道菌群削弱肺泡巨噬细胞抗流感防御。"
-    },
-    {
-     "title": "Immune Cell Triads Linked with Clinical Response to Glioma Virotherapy",
-     "url": "https://www.genengnews.com/topics/cancer/immune-cell-triads-linked-with-clinical-response-to-glioma-virotherapy/",
-     "source": "GEN",
-     "time": "2026-12-15T19:32:27Z",
-     "desc": "Researchers found that organized clusters of three immune cells – called triads – formed shortly after virotherapy targeting glioma, with study results suggesting that these triads play an important role in coordinating antitumor responses. The post Immune Cell Triads Linked with Clinical Response to Glioma Virotherapy appeared first on GEN - Genetic Engineering and Biotechnology News .",
-     "section": "行业动态",
-     "summary": "研究发现胶质瘤病毒治疗后形成的免疫细胞三联体与临床应答相关。"
-    },
-    {
-     "title": "10 年压缩到 5 年、26 亿美元砍到数亿：AI 正在重写创新药研发，这份 276 页报告把\"怎么落地\"讲透了",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFAwVmJoREI4am4telF4bmdBWFhuZ3E5bWJkM2MwN2N2SmxCTFNlLXVNOWFhdXBUR2cwSHVkS1A4TVJ4Q3Q3TUFScmlnblQwRDhEbTZfSDZkT0ZMVC1fWTZHV0tRS2RGTXpkbHBsUnBrRnFLMmZvdkxZNTNTUVVXQQ?oc=5",
-     "source": "ByDrug",
-     "time": "2026-12-15T15:33:55Z",
-     "desc": "10 年压缩到 5 年、26 亿美元砍到数亿：AI 正在重写创新药研发，这份 276 页报告把\"怎么落地\"讲透了 ByDrug",
-     "section": "行业动态",
-     "summary": "276页报告解析AI如何将创新药研发周期从10年压缩至5年、成本从26亿美元降至数亿。"
-    },
-    {
-     "title": "信达生物制药：中国创新药迈向全球化兑现期",
-     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNMDVaUGlVMEdlWVpKRU12ZzgzVXQ5elozMUJBOFZBeHZkV2M4UjQ5Z3VsZExOMExrby14NFVkQVFaZWFQNlB0R3B5ZDlraDB3VE9paW9SWmEyLVFqVFpCa0s0TDhWOWp2WjJFR2U5ZWlDblRNMnFKN0N1ckdDMkpBSVBvZw?oc=5",
-     "source": "AAstocks",
-     "time": "2026-12-15T13:52:00Z",
-     "desc": "信达生物制药：中国创新药迈向全球化兑现期 AAstocks",
-     "section": "行业动态",
-     "summary": "信达生物制药称中国创新药正迈向全球化兑现期。"
-    },
-    {
-     "title": "Michael Laferrera",
-     "url": "https://pharmatimes.com/appointments/michael-laferrera/",
-     "source": "Pharma Times",
-     "time": "2026-12-15T11:15:20Z",
-     "desc": "Verista has appointed Michael Laferrera as Chief Executive Officer",
-     "section": "行业动态",
-     "summary": "Verista任命Michael Laferrera为首席执行官。"
-    },
-    {
-     "title": "金山生物医药产业扩容蓄能厂房向上“生长” 药链向前延伸",
-     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE8xbWxkWGtsakJHcGtxQ1BQM2ZZOU5WZFhWZDB1OUR6eXZoMk1oeFUyVU9NX3VhdndyNHJVdE5ic1dTd2g1aFdLYW0yOEtYOXpNWVpGcFlDYkZhVTdHaWVxMGZldkUyRFo4?oc=5",
-     "source": "上海市金山区人民政府",
-     "time": "2026-12-15T04:11:55Z",
-     "desc": "金山生物医药产业扩容蓄能厂房向上“生长” 药链向前延伸 上海市金山区人民政府",
-     "section": "行业动态",
-     "summary": "上海金山生物医药产业扩容蓄能，厂房向上生长、药链向前延伸。"
-    },
-    {
-     "title": "New BCG strain from Japan proves effective for treating bladder cancer",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQbjRpS04xSEdpR3EzSExOdkltUVlHZkUxU2phOXpSY3JvZHhaMlJTYW56dUNMTUlpSjEyTFFtYnotOXYtS2ZOZFQ2ZXJqZ21DZjdXcE9zWFkwNS1hcGNBTmpfRE44ZEZ1dGRQLXJpOUtqbzVzZVVfM1ZnUGpTVEFsYXNCbWpYSThld3BFd1pET1dvZHN6bm9qcEVENTAyd2xfbkFOcEpRRWtPZVRNbU5QSXJ3STZfbXVGcWc?oc=5",
-     "source": "News-Medical",
-     "time": "2026-12-14T19:17:00Z",
-     "desc": "New BCG strain from Japan proves effective for treating bladder cancer News-Medical",
-     "section": "行业动态",
-     "summary": "日本新型BCG菌株在膀胱癌治疗中显示有效，为膀胱癌免疫治疗提供新选择。"
-    },
-    {
-     "title": "Dr András Strassz",
-     "url": "https://pharmatimes.com/appointments/dr-andras-strassz/",
-     "source": "Pharma Times",
-     "time": "2026-12-14T11:15:00Z",
-     "desc": "Simris Group has appointed Dr András Strassz as CMO",
-     "section": "行业动态",
-     "summary": "Simris Group任命Dr András Strassz为首席医学官。"
-    },
-    {
-     "title": "东吴医药周报：2026 SABCS大会：ADC加速向前线渗透，国产创新药全球竞争力持续提升",
-     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNX1FLSkU1cXNOQUM0YmVmMU93MHJBd2s5Mk5RZ1ZPdVhWZVVBUDVPaUtSZ3ZxbjhmQmVHRFdDLWg0ZjU5WTdPUFlFTlJXS2tZb3pxaWlia0RKRmU0ckJGcW91UlpKVEFwQXV1c240R1czQU96aW4tVER3ejhQMTd2YQ?oc=5",
-     "source": "ByDrug",
-     "time": "2026-12-14T01:09:30Z",
-     "desc": "东吴医药周报：2026 SABCS大会：ADC加速向前线渗透，国产创新药全球竞争力持续提升 ByDrug",
-     "section": "行业动态",
-     "summary": "东吴医药周报：2026 SABCS大会ADC加速向前线渗透，国产创新药竞争力提升。"
+     "summary": "系统综述41项研究，蚯蚓来源化合物显示抗菌、抗炎等活性，生物工艺待优化。"
     }
    ]
   },
@@ -420,7 +267,7 @@
      "time": "2026-12-14T00:00:00Z",
      "desc": "本报讯（融媒体中心 许淑芳）近日，2026北京亦庄AI与生命科学产业创新论坛在北京经开区举办。本次论坛由北京亦庄国际生物医药投资管理有限公司和比邻星投资共同主办，以“智汇亦庄·AI重塑生命健康”为主题，依托北京经开区完善的生物技术和大健康产业生态及国家人工智能应用中试基地（医疗）· 北京资源优势，汇聚产学研医金各方力量，搭建产业合作与投融资对接平台，共同探讨AI与生命科学融合创新之路。论坛透露，北京经开区正加快建设生物智能产业高地。 “本次论坛旨在深入贯彻落实国家‘人工智能+’行动部署，加快推进北京经开区全域人工智能之城建设，充分发挥国家人工智能应用中试",
      "section": "亦庄园区动态",
-     "summary": "2026北京亦庄AI与生命科学产业创新论坛举办，加快建设生物智能产业高地。"
+     "summary": "2026北京亦庄AI与生命科学产业创新论坛举办，加快打造生物智能产业高地。"
     },
     {
      "title": "孔磊主持召开AI与生命科学产业创新交流会，聚力打造生物智能产业高地",
@@ -429,7 +276,7 @@
      "time": "2026-12-11T00:00:00Z",
      "desc": "12月10日上午，工委书记孔磊主持召开AI与生命科学产业创新交流会，邀请AI制药新锐企业、行业骨干企业代表齐聚一堂，深入研判产业前沿态势，共谋融合创新发展新路径。 会上，与会企业代表分别介绍了业务发展情况，并围绕AI制药领域的技术路线选择、数据开放共享、算力供给保障、监管与临床衔接、产业生态培育等方面提出意见建议。 孔磊指出，生物技术和大健康是北京经开区四大主导产业之一，全区已集聚医药健康企业 5500 余家，构建起覆盖创新药、细胞基因治疗、新型疫苗、现代中药、高端医疗器械、CRO/CDMO服务平台的完整产业链条，同时高标准建设国际医药创新公园，保障国家",
      "section": "亦庄园区动态",
-     "summary": "孔磊主持AI与生命科学产业创新交流会，聚力打造生物智能产业高地。"
+     "summary": "工委书记孔磊主持AI与生命科学产业创新交流会，共谋融合发展新路径。"
     },
     {
      "title": "拜耳医药保健获批在经开区设立博士后科研工作站园区分站 经开区医药健康科技创新再添新动能",
@@ -439,15 +286,6 @@
      "desc": "本报讯（融媒体中心 许淑芳）近日，拜耳医药保健有限公司获批在北京经开区设立博士后科研工作站园区分站。这是拜耳深化产学研医协同、集聚青年科研人才的重要一步，也将为首都医药健康科技创新注入新动能。 拜耳集团处方药事业部全球执行副总裁兼中国区总裁、拜耳中国区总裁周晓兰表示：“博士后科研工作站是连通学术前沿与医药产业的关键桥梁。我们将以此为新起点，持续深化产学研协同攻关，聚焦生物医药前沿方向潜心探索，以科研成果赋能健康产业，把平台建设成为医药创新的活力策源地。” 分站将依托拜耳在药物研发、真实世界证据、数据科学及人工智能等领域的积累，汇聚医学、研发、准入、人力资",
      "section": "亦庄园区动态",
      "summary": "拜耳医药保健获批在经开区设立博士后科研工作站园区分站。"
-    },
-    {
-     "title": "高校学子走进国际医药创新公园交流",
-     "url": "https://kfqgw.beijing.gov.cn/ywdt/dwkfgd/kfyz/202612/t20261209_4978917.html",
-     "source": "北京亦庄·经开区官网",
-     "time": "2026-12-09T00:00:00Z",
-     "desc": "高校学子走进展厅体验前沿技术。 旧宫港/供图 本报讯（融媒体中心 刘茜）近日，“亦企同行·医路启航”高校学子走进国际医药创新公园交流活动在北京经开区举行。来自北京大学、清华大学、首都医科大学等高校的100余名生物医药相关专业学子走进园区，循着政策解读、技术分享、圆桌对话、企业参访的脉络，读懂经开区生物医药产业的创新生态，寻找书本知识与产业需求的交汇点。 此次活动在经开区工委组织人事部亦企服务港旧宫港、经开区总工会、经开区团工委等部门支持下，由北京亦庄人才服务有限公司承办。活动立足区域生物医药产业发展和青年人才成长需求，搭建高校与企业之间的交流桥梁。 现场",
-     "section": "亦庄园区动态",
-     "summary": "高校学子走进国际医药创新公园开展交流活动。"
     }
    ]
   },
@@ -455,40 +293,13 @@
    "label": "论文研究",
    "items": [
     {
-     "title": "Antimicrobials and Risk for Incident Anxiety Disorders.",
-     "url": "https://doi.org/10.1097/jcp.0000000000002311",
-     "source": "Europe PMC",
+     "title": "AI platform designs dual-target peptides",
+     "url": "https://www.nature.com/articles/d41573-026-00202-6",
+     "source": "Nat Rev Drug Discovery",
      "time": "2026-12-15T16:00:00Z",
-     "desc": "期刊 。Background Systemically administered antibacterials (antibiotics) are among the most frequently prescribed medications and carry the unintended consequence of disrupting gut microbiota. Given emerging research on the gut-brain axis and limited evidence linking",
+     "desc": "Nature Reviews Drug Discovery, Published online: 16 December 2026; doi:10.1038/d41573-026-00202-6 AI platform designs dual-target peptides",
      "section": "论文研究",
-     "summary": "期刊研究探讨抗菌药物使用与焦虑症发病风险之间的关联。"
-    },
-    {
-     "title": "Emerging challenges and lessons learned from the COVID-19 pandemic for the control of drug-related infectious diseases in prisons.",
-     "url": "https://doi.org/10.1108/ijoph-04-2026-0046",
-     "source": "Europe PMC",
-     "time": "2026-12-15T16:00:00Z",
-     "desc": "期刊 。Purpose Drug use is one of the main and most important health-care issues among people living in prisons and represents a major public health concern. High-risk behaviors, including the sharing of injection equipment, substantially increase the transmission of",
-     "section": "论文研究",
-     "summary": "期刊分析COVID-19疫情对监狱药物相关传染病控制的挑战与经验。"
-    },
-    {
-     "title": "The buffering effect of albumin: resolving a longstanding dispute.",
-     "url": "https://doi.org/10.1515/jbcpp-2026-0342",
-     "source": "Europe PMC",
-     "time": "2026-12-15T16:00:00Z",
-     "desc": "期刊 。Objectives Recent studies on the buffering action of albumin (a weak acid under plasma conditions) have produced contradictory results. Indices based on Stewart's perspective confirm that increasing albumin concentration reduces buffering capacity in plasma, w",
-     "section": "论文研究",
-     "summary": "期刊探讨白蛋白缓冲作用，试图解决长期存在的学术争议。"
-    },
-    {
-     "title": "From laboratory findings to clinical decisions: diagnostic interpretation and specialist communication.",
-     "url": "https://doi.org/10.1515/dx-2026-0210",
-     "source": "Europe PMC",
-     "time": "2026-12-15T16:00:00Z",
-     "desc": "期刊 。Analytically reliable laboratory findings do not necessarily establish their biological interpretation or clinical significance. Physicians may reach different assessments because they have access to different information, understand diagnostic statements diff",
-     "section": "论文研究",
-     "summary": "期刊讨论从实验室发现到临床决策的诊断解读与专科沟通问题。"
+     "summary": "Nat Rev Drug Discovery：AI平台设计双靶点肽。"
     },
     {
      "title": "Author Correction: In vivo chimeric antigen receptor (CAR)-T cell therapy",
@@ -497,7 +308,7 @@
      "time": "2026-12-14T16:00:00Z",
      "desc": "Nature Reviews Drug Discovery, Published online: 15 December 2026; doi:10.1038/s41573-026-01610-4 Author Correction: In vivo chimeric antigen receptor (CAR)-T cell therapy",
      "section": "论文研究",
-     "summary": "Nat Rev Drug Discovery发布体内CAR-T细胞疗法论文的作者更正。"
+     "summary": "Nat Rev Drug Discovery发布体内CAR-T细胞疗法论文作者更正。"
     },
     {
      "title": "Author Correction: Approvals by the China NMPA in 2025",
@@ -506,118 +317,17 @@
      "time": "2026-12-14T16:00:00Z",
      "desc": "Nature Reviews Drug Discovery, Published online: 15 December 2026; doi:10.1038/s41573-026-01611-3 Author Correction: Approvals by the China NMPA in 2025",
      "section": "论文研究",
-     "summary": "Nat Rev Drug Discovery发布2025年中国NMPA审批情况论文的作者更正。"
-    },
-    {
-     "title": "Expanding the therapeutic landscape",
-     "url": "https://www.nature.com/articles/d41573-026-00195-2",
-     "source": "Nat Rev Drug Discovery",
-     "time": "2026-12-13T16:00:00Z",
-     "desc": "Nature Reviews Drug Discovery, Published online: 14 December 2026; doi:10.1038/d41573-026-00195-2 To mark the 25th anniversary of the journal, we have begun a series of articles on the expansion of the therapeutic landscape and the technologies that are enabling this.",
-     "section": "论文研究",
-     "summary": "Nat Rev Drug Discovery发表扩展治疗格局相关文章。"
+     "summary": "Nat Rev Drug Discovery发布2025年中国NMPA批准药物论文作者更正。"
     }
    ]
   },
   {
    "label": "政策追踪",
-   "items": [
-    {
-     "title": "STAT+: Bernie Sanders plans to use FDA funding bill to push for drug price cuts, agency reforms",
-     "url": "https://www.statnews.com/2026/12/15/bernie-sanders-fda-reform-drug-price-cuts-pdufa-process/?utm_campaign=rss",
-     "source": "STAT News",
-     "time": "2026-12-15T18:56:23Z",
-     "desc": "Sanders plans to push for FDA reforms, and for lower drug prices.",
-     "section": "政策追踪",
-     "summary": "Sanders拟借FDA拨款法案推动药价下降与机构改革。"
-    },
-    {
-     "title": "关于召开安徽省生物医药产业计量测试中心批筹评审会的通知",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5adG9xVFpOMWl1bEUtbjZkbGwxeU1vZ2puY25fSl9OenphSktFeXRuSk5BNXcxRVA3eXBGWS1GVWNaOGtyQ3J5NGJ0ZFU3ZFhuNGVTQUl1dWJnZGRHbG5wWFFGajhvT2FwRzQtVDNITEo5eDRzajZ1cmV4dk4wQQ?oc=5",
-     "source": "安徽省市场监督管理局",
-     "time": "2026-12-14T18:56:17Z",
-     "desc": "关于召开安徽省生物医药产业计量测试中心批筹评审会的通知 安徽省市场监督管理局",
-     "section": "政策追踪",
-     "summary": "安徽省市场监管局召开生物医药产业计量测试中心批筹评审会。"
-    },
-    {
-     "title": "关于“生物医药2.0”2026年政策兑现第一批审核结果的公示",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE02TE9xdEg1UVQzOTV4V1R0eUJ2WndMZ1ctc3VuRUhLaDB5RUJWZV9WOG80d3V5cHZIeElGWk1qcEdSOGQ3WnN3ZkY4V3NKSDJ4OHJFYlJwcWs0V00xcEtya2dBUlRMbkd0NzZNUXJGWFhreTVPaUo0Y1daaw?oc=5",
-     "source": "广州市黄埔区人民政府",
-     "time": "2026-12-14T13:33:11Z",
-     "desc": "关于“生物医药2.0”2026年政策兑现第一批审核结果的公示 广州市黄埔区人民政府",
-     "section": "政策追踪",
-     "summary": "广州黄埔区公示\"生物医药2.0\"2026年政策兑现第一批审核结果。"
-    },
-    {
-     "title": "福建出台24条措施支持生物医药产业高质量发展_ 工信要闻",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9rS2tKZHpBRUVlazZBdGJERTlmbG9La2h4SlJBbDREdVZ0RUEtd0tmcUlaVzZ4ZGpTVExhaThISlVIM0NMbDMzVzMyUjdrdFRzTW5ucklEQmY2VXZBb3ZqZ2tiN082MjNucEhCckNUX1NTdXd5VGc?oc=5",
-     "source": "福建省工业和信息化厅",
-     "time": "2026-12-14T03:19:00Z",
-     "desc": "福建出台24条措施支持生物医药产业高质量发展_ 工信要闻 福建省工业和信息化厅",
-     "section": "政策追踪",
-     "summary": "福建出台24条措施支持生物医药产业高质量发展。"
-    },
-    {
-     "title": "2025年度湛江市生物医药行业中、初级职称评审、认定通过人员名单公示",
-     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFByeWc3RkJCZmg1ZXNnQWNyV2NxZXZCUFpSZEQyci1ab2g5RnQyVUh3clJUOXRGNlY0NnA3QVM3NV9IbFZWRUxTUnRPY3RBM0ZJQUVJd1NVUVloX1FnMWxhWi1Gc1B2UXF6U19nTkQyNmc5VXc?oc=5",
-     "source": "湛江市市场监督管理局",
-     "time": "2026-12-13T22:29:36Z",
-     "desc": "2025年度湛江市生物医药行业中、初级职称评审、认定通过人员名单公示 湛江市市场监督管理局",
-     "section": "政策追踪",
-     "summary": "湛江市公示2025年度生物医药行业中初级职称评审通过人员名单。"
-    }
-   ]
+   "items": []
   },
   {
    "label": "政策与观点",
-   "items": [
-    {
-     "title": "How a top FDA official talks about CDER's new trials modernization office",
-     "url": "https://endpoints.news/how-a-top-fda-official-talks-about-cders-new-trials-modernization-office/",
-     "source": "Endpoints News",
-     "time": "2026-12-16T00:07:24Z",
-     "desc": "A senior FDA official provided the first glimpse of how a new clinical trial modernization office will operate and what will constitute success, as the agency broadly pushes for reforms to speed up trials. The ...",
-     "section": "政策与观点",
-     "summary": "FDA高级官员首次披露CDER新设临床试验现代化办公室的运作思路。"
-    },
-    {
-     "title": "China’s Rise as Innovation Engine",
-     "url": "https://www.pharmexec.com/view/china-s-rise-as-innovation-engine",
-     "source": "Pharmaceutical Executive",
-     "time": "2026-12-15T17:00:00Z",
-     "desc": "The country’s global ambitions in pharma are following the same hyperscale script that has already reached solar, batteries and other industries.",
-     "section": "政策与观点",
-     "summary": "中国作为创新引擎崛起，其全球雄心沿袭超大规模发展路径。"
-    },
-    {
-     "title": "医药生物行业2027年投资策略：中国创新药出海进入百花齐放阶段",
-     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNM190T2MxSmk5NG1JNXdBTVFhd3lzeVR1Y3lQSF9adHlDZFdkTTU1WGlQYlFzRkJUallDSlFZVWlMSmVWcTJzX0Q2eFppVjJqQmRVSWtZMWpZOUtOVUFFTnFjMXFTbndDMHhJbW4xeGc5anQ1b1BkVDZ6ZnRBWXNDRw?oc=5",
-     "source": "ByDrug",
-     "time": "2026-12-15T01:09:51Z",
-     "desc": "医药生物行业2027年投资策略：中国创新药出海进入百花齐放阶段 ByDrug",
-     "section": "政策与观点",
-     "summary": "医药生物行业2027年投资策略：中国创新药出海进入百花齐放阶段。"
-    },
-    {
-     "title": "【兴证医药】攻守兼备，创新药及产业链延续高景气度，内需具备边际改善与估值修复机会（2026.12.07-2026.12.11）",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBFTkdDSFFldFpBOGxxNFRtMUlCeURLd3ZQS1I4TmVEYVQ1ZkpkVU1tZHVZV1pmTjRMMDJWTFh1dTViZHlJM0ZNdlFSZ21DSFB6QUhIcXQ1ZWd3MjRaRkJDYmZHQU5TTVlmTHVnd3M1VlFLSklOdE1HR3FpMnduQQ?oc=5",
-     "source": "ByDrug",
-     "time": "2026-12-14T20:05:24Z",
-     "desc": "【兴证医药】攻守兼备，创新药及产业链延续高景气度，内需具备边际改善与估值修复机会（2026.12.07-2026.12.11） ByDrug",
-     "section": "政策与观点",
-     "summary": "兴证医药周报：创新药及产业链延续高景气，内需具备边际改善与估值修复机会。"
-    },
-    {
-     "title": "商保目录，让更多医保外的创新药“用得起”",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9KQnlXWXdRdkdjQmR6MnlmU3NyTi1FMWt6NGw2eFR0dmRDVVZPSFN2WWljckdvQjY4WG9fMzdwenc5R3hYUFdyVXlaX05ZQ1RJVFlLd1pzV3pNQmxJMkdieHg0RWx1SGEzaG5BclJ5RzZGT0VLOUxiV0VzUFkxdw?oc=5",
-     "source": "ByDrug",
-     "time": "2026-12-15T05:44:00Z",
-     "desc": "商保目录，让更多医保外的创新药“用得起” ByDrug",
-     "section": "政策与观点",
-     "summary": "商保目录助力更多医保外创新药\"用得起\"，引发行业关注。"
-    }
-   ]
+   "items": []
   }
  ],
  "sourceNote": "聚合国际媒体/临试/文献/园区/交易所等公开渠道。中文摘要 DeepSeek AI 生成，仅供参考。"
