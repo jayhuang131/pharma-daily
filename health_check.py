@@ -12,10 +12,10 @@ def check_proxy():
     try:
         out = subprocess.run(
             ["curl", "-s", "-o", "NUL", "-w", "%{http_code}", "--max-time", "8",
-             "-x", PROXY, "https://api.github.com"],
+             "-x", PROXY, "https://github.com"],
             capture_output=True, timeout=15)
         code = out.stdout.decode("utf-8", "ignore").strip()
-        return code == "200", "proxy_http_" + (code or "none")
+        return code.startswith(("2", "3")), "proxy_http_" + (code or "none")
     except Exception as e:
         return False, "proxy_error:" + str(e)[:60]
 
