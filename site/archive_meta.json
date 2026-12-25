@@ -213,5 +213,10 @@
   "file": "report-2026-12-24.html",
   "total": 47,
   "weekday": "周四"
+ },
+ "2026-12-25": {
+  "file": "report-2026-12-25.html",
+  "total": 41,
+  "weekday": "周五"
  }
 }
