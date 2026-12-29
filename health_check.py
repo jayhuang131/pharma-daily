@@ -3,6 +3,11 @@
 import json, os, subprocess
 from datetime import datetime
 
+try:
+    import proxy_guard  # 系统代理残留守护（见 proxy_guard.py）
+except Exception:
+    proxy_guard = None
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 GIT = r"C:\Users\zijia\.workbuddy\vendor\PortableGit\cmd\git.exe"
 PROXY = "http://127.0.0.1:10808"
@@ -50,6 +55,12 @@ def check_push():
 
 
 def main():
+    guard_msg = "disabled"
+    if proxy_guard is not None:
+        try:
+            guard_msg = proxy_guard.guard()
+        except Exception as e:
+            guard_msg = "guard_error:" + str(e)[:60]
     p_ok, p_msg = check_proxy()
     r_ok, r_msg = check_report()
     u_ok, u_msg = check_push()
@@ -68,6 +79,7 @@ def main():
         "report": {"ok": r_ok, "detail": r_msg},
         "push": {"ok": u_ok, "detail": u_msg},
         "reasons": reasons,
+        "proxy_guard": guard_msg,
     }
     with open(os.path.join(BASE, "health.json"), "w", encoding="utf-8") as f:
         json.dump(health, f, ensure_ascii=False, indent=1)
