@@ -1,6 +1,6 @@
 {
- "reportDate": "2026-12-30",
- "window": "2026-12-27 ~ 2026-12-30",
+ "reportDate": "2026-12-31",
+ "window": "2026-12-28 ~ 2026-12-31",
  "channels": [
   {
    "name": "Endpoints News",
@@ -73,13 +73,22 @@
      "summary": "恒瑞医药两款1类新药获批临床，AR-PROTAC针对前列腺癌耐药，小分子针对原发性膜性肾病"
     },
     {
-     "title": "信达生物：眼科创新药依莫芙普-α新药上市申请获受理",
-     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1QYTlxWFpzRDJIZU9XbVBsSEQtR2Zjd21aemg4WVlkY0NqdnFQbWFEcS1SOWF1QzF5OW9FUDBZc2o1c1Z5bVhUdGRES3A4VEJFUHJWd3Q5bUJjZEFvUGtWUU5fU3pEUQ?oc=5",
-     "source": "东方财富",
-     "time": "2026-12-28T04:36:46Z",
-     "desc": "信达生物：眼科创新药依莫芙普-α新药上市申请获受理 东方财富",
+     "title": "信达生物：眼科1类创新药，申报上市！",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4wVEVHZUxlLWNoOWNmX3c4R0ZSQk9lQmtueHZlUVctSjVsX1MwMG9rQ2FpZDRubG1IcXVnZ05laWJYbk9FV3dUSGZDcnZhZmNmNkRtOWZYZUJaVGpKSWdwTUxDekxuUzhJQ1pGQThxa2Vna3luUUJwdlMydGJ5Zw?oc=5",
+     "source": "ByDrug",
+     "time": "2026-12-28T07:03:00Z",
+     "desc": "信达生物：眼科1类创新药，申报上市！ ByDrug",
      "section": "监管审批",
-     "summary": "信达生物眼科创新药依莫芙普-α（IBI302）新药上市申请获受理，用于治疗眼底疾病。"
+     "summary": "信达生物眼科1类创新药申报上市"
+    },
+    {
+     "title": "加科思自研新药获得美国FDA临床“入场券”",
+     "url": "https://kfqgw.beijing.gov.cn/cxyzkfq/yzal/202612/t20261228_5023601.html",
+     "source": "北京亦庄·经开区官网",
+     "time": "2026-12-28T00:00:00Z",
+     "desc": "本报讯（融媒体中心 许淑芳）近日，北京经开区企业北京加科思新药研发有限公司（以下简称“加科思”）宣布，其自主研发的HER2-STING免疫细胞招募型抗体偶联药物JAB-BX467的新药临床试验申请获美国食品药品监督管理局（FDA）批准，拟用于开展针对晚期实体瘤患者的I/IIa期临床试验，标志着该药物正式从早期研发进入临床试验阶段，取得新药研发的关键突破。 JAB-BX467是一款靶向HER2的STING招募剂抗体偶联药物。STING是人体免疫系统里一个重要的“开关”，激活它，可以唤醒免疫系统去攻击肿瘤。所谓“招募剂”，就是能把STING这个开关“拉响”的",
+     "section": "监管审批",
+     "summary": "加科思HER2-STING抗体偶联药物JAB-BX467获FDA临床试验申请批准。"
     }
    ]
   },
@@ -87,13 +96,31 @@
    "label": "临床试验",
    "items": [
     {
+     "title": "Early clinical trial: experimental drug plus chemo may greatly shrink pancreatic tumours",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVmRUZldkMEZjS2Vaei0tT1d1YzRvMW9IRHZRUjdmMXdGV0plblo4eXZWQ0VpcXJSWTZiQkg3TUt5S3F1UG5xTG0wSGF6RHhJaEFtVG9qVE1QZ1VzLUdidkR2R3pFeTU1YjkxUm90ZEdjYWtEaWRIUkhBb0ZNejcxSlJPS3pCS1I1aHRYUDRWakN1NEc1YVp1Ty0wTTJDZFV2Q0dpMkU4cGJ4UEVjT29Ua1NCSW9GTVA0RWRyMng3S0E?oc=5",
+     "source": "Euronews.com",
+     "time": "2026-12-30T06:03:45Z",
+     "desc": "Early clinical trial: experimental drug plus chemo may greatly shrink pancreatic tumours Euronews.com",
+     "section": "临床试验",
+     "summary": "早期临床试验显示，实验性药物联合化疗或可大幅缩小胰腺肿瘤"
+    },
+    {
+     "title": "Coiled Therapeutics to expand cancer drug trial in early 2027",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNbW9tLVk0T21udFd1LWVVNEtlZUZtN2lQT0FMV2ZrVWk2dWg0UWtIVEVmdTZTeEZ1bWdTa2hid1FSekVOem9lY2hHdnRZZ28zdXZqalJieFo3VkF3WkdEMUFxSjNsZmVyMGswZlIyN2pWY0ZXdkViUGhOemt5ZUQ2aDlJRnl1ZnU5SENQaEs4UHNBSmZmVkl2XzJuMTJwUU1kUUhNMktfN0tZalotMFRQZms5VHdXSFlid3d5dUZfZnFLVmRWTEl3TmJoYzY?oc=5",
+     "source": "Proactive financial news",
+     "time": "2026-12-29T07:26:00Z",
+     "desc": "Coiled Therapeutics to expand cancer drug trial in early 2027 Proactive financial news",
+     "section": "临床试验",
+     "summary": "Coiled Therapeutics计划于2027年初扩大其癌症药物临床试验"
+    },
+    {
      "title": "众生药业控股子公司众生睿创一类创新药ZSP1601片III期临床试验获组长单位伦理批件",
      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5vaG9WQU5nY1hQSjkzaUxFbEFiaUNZbnpJUHIwdHVCSnZkX21BUWxDTV8zaE5XOWZOeTJ3SmV5SFpqUGFVblMweEZ1T0c4bGxfWkVmeTVvMFRxTm5zS3BmNjFyb3BIYl9EV0hONGw4Y05TbHJJSzdRendBRjA3Zw?oc=5",
      "source": "ByDrug",
      "time": "2026-12-28T11:07:00Z",
      "desc": "众生药业控股子公司众生睿创一类创新药ZSP1601片III期临床试验获组长单位伦理批件 ByDrug",
      "section": "临床试验",
-     "summary": "众生睿创ZSP1601片III期临床试验获组长单位伦理批件"
+     "summary": "众生睿创一类创新药ZSP1601片III期临床试验获组长单位伦理批件"
     },
     {
      "title": "A Study to Investigate the Safety, Tolerability, Pharmacokinetics, and Immunogenicity of ACER1416 in Healthy Adults",
@@ -103,7 +130,7 @@
      "desc": "登记号 NCT08016710；申办方 Aceris Biosciences；适应症 Healthy Adult。The purpose of this study in healthy adults is to look at the safety of the drug, how well it is tolerated, how the body processes the drug, and how the immune system responds to the study drug.",
      "section": "临床试验",
      "_nct": "NCT08016710",
-     "summary": "Aceris Biosciences登记ACER1416在健康成人中的安全性、耐受性、药代及免疫原性研究"
+     "summary": "Aceris Biosciences登记NCT08016710，评估ACER1416在健康成人中的安全性、耐受性、药代动"
     },
     {
      "title": "Dactinomycin Plus Toripalimab as First-Line Treatment for Patients With Gestational Trophoblastic Neoplasia With a FIGO Score of 5-6",
@@ -113,7 +140,7 @@
      "desc": "登记号 NCT08015956；申办方 Peking Union Medical College Hospital；适应症 Gestational Trophoblastic Neoplasias (GTN)、Immunotherapy、Toripalimab。Gestational trophoblastic neoplasia (GTN) is a group of pregnancy-related tumors that arise from placental trophoblastic cells. Although most patients with low-risk GTN can be cured with single-agent chemotherapy, patien",
      "section": "临床试验",
      "_nct": "NCT08015956",
-     "summary": "北京协和医院登记放线菌素D联合特瑞普利单抗一线治疗FIGO评分5-6分妊娠滋养细胞肿瘤研究"
+     "summary": "北京协和医院登记NCT08015956，评估Dactinomycin联合Toripalimab一线治疗FIGO评分5-6"
     },
     {
      "title": "A Study of KT-300 in Adults With Advanced Solid Tumors That Have a RAS Mutation",
@@ -123,7 +150,7 @@
      "desc": "登记号 NCT08013499；申办方 Kayak Therapeutics Inc；适应症 Solid Tumor, Adult、Carcinoma, Non-Small-Cell Lung、Colorectal Neoplasms。The goal of this study is to learn about the safety of KT-300 and how well people tolerate it. KT-300 is an experimental medicine taken by mouth. It is being tested in adults with advanced solid tumors that have a change",
      "section": "临床试验",
      "_nct": "NCT08013499",
-     "summary": "Kayak Therapeutics登记KT-300治疗RAS突变晚期实体瘤研究"
+     "summary": "Kayak Therapeutics登记NCT08013499，评估KT-300治疗RAS突变晚期实体瘤"
     },
     {
      "title": "Periapical Healing Assessment Following the Use of Mesoporous Silica Nanoparticles With or Without Manuka Honey Versus Calcium Hydroxide as Intracanal Medicament in Necrotic Mandibular First Premolars With Apical Periodontitis \"A Randomized Clinical Trial\"",
@@ -133,7 +160,7 @@
      "desc": "登记号 NCT08011133；申办方 Future University in Egypt；适应症 Periapical Healing。The goal of this randomized clinical trial is to evaluate the effectiveness of mesoporous silica nanoparticles (MSNs), with or without Manuka honey, compared with calcium hydroxide as intracanal medicaments in promoting ",
      "section": "临床试验",
      "_nct": "NCT08011133",
-     "summary": "埃及未来大学开展介孔二氧化硅纳米颗粒联合麦卢卡蜂蜜根管消毒的随机对照试验"
+     "summary": "埃及Future University登记NCT08011133，比较介孔二氧化硅纳米颗粒联合或不联合Manuka蜂蜜与"
     },
     {
      "title": "Comparison of Early Combination Therapy withEmpagliflozin and Furosamide Verses Furosamide Alone on Decongestion Biomarker and 30 Days Readmission in Type 2 Diabetics With Congestive Heart Failure.",
@@ -143,7 +170,7 @@
      "desc": "登记号 NCT08011393；申办方 Shalamar Institute of Health Sciences；适应症 Congestive Heart Failure (CHF)。This 18-month prospective, two-arm comparative study at Shalamar Medical and Dental College / Shalamar Hospital in Lahore evaluates the short-term clinical efficacy and safety of adding empagliflozin to standardized loop",
      "section": "临床试验",
      "_nct": "NCT08011393",
-     "summary": "巴基斯坦Shalamar研究所比较恩格列净联合呋塞米与单用呋塞米对2型糖尿病合并心衰患者的减充血效果"
+     "summary": "Shalamar Institute登记NCT08011393，比较Empagliflozin联合Furosamide与"
     },
     {
      "title": "Sepsis Immunometabolism and Metformin Study",
@@ -153,16 +180,7 @@
      "desc": "登记号 NCT08013226；申办方 University of Pittsburgh；适应症 Sepsis、Immunometabolism。The goal of this study is to evaluate health outcomes and learn whether metformin can improve recovery following sepsis in adults ages 50 years and older. Sepsis is a life-threatening condition cause by the body's respon",
      "section": "临床试验",
      "_nct": "NCT08013226",
-     "summary": "匹兹堡大学开展脓毒症免疫代谢与二甲双胍研究"
-    },
-    {
-     "title": "PIVOT-006 Top-Line Results of Cretostimogene Versus Surveillance in Intermediate-Risk NMIBC - Max Kates",
-     "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPSXY1amtfTHVyaWw1ZERtZDFIbmFiSU5pYzNMbHp2YU5JaWFhaklkajNCb1JXLTVqaXBZcjNmZHQ1bXpSeUI5U3JrcFZoRWZoYVJqb3p3NFRZLWktRjhlN2ZyVFBrZHBobmtINTlweThpNTBGaWVWcXJyMTgzSlJoMV9aRVUtUVVJUzZPZ3dRcGQtOGszUHdqbi1HN0R5ZTRuSkZEdFl2RldtQ1NTUEEwdWV0UlNWeHM3cFliUThadUFha1BnTldsRU5EYWVfdjlGSUFiblJJcnRDR2UxTXNSZlRDalRJckpGYXBmeWo0VXVpQWtUUzUyUzRB?oc=5",
-     "source": "UroToday",
-     "time": "2026-12-30T06:32:10Z",
-     "desc": "PIVOT-006 Top-Line Results of Cretostimogene Versus Surveillance in Intermediate-Risk NMIBC - Max Kates UroToday",
-     "section": "临床试验",
-     "summary": "PIVOT-006公布Cretostimogene对比监测治疗中危NMIBC的顶线结果"
+     "summary": "匹兹堡大学登记NCT08013226，研究脓毒症免疫代谢及二甲双胍的作用"
     },
     {
      "title": "Verastem Oncology Advances VS-7375 KRAS G12D Clinical Program and Provides Year-End Portfolio Update",
@@ -171,13 +189,31 @@
      "time": "2026-12-28T21:01:00Z",
      "desc": "Verastem Oncology Advances VS-7375 KRAS G12D Clinical Program and Provides Year-End Portfolio Update Business Wire",
      "section": "临床试验",
-     "summary": "Verastem Oncology推进VS-7375 KRAS G12D临床项目并更新年末管线"
+     "summary": "Verastem Oncology推进VS-7375 KRAS G12D临床项目并发布年末管线更新"
     }
    ]
   },
   {
    "label": "交易速览",
    "items": [
+    {
+     "title": "12月30日科创创新药ETF汇添富基金份额增加900万份，重仓股艾力斯、百济神州、荣昌生物_基金提醒_雷达",
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5WZ3hoTWVaeER4aEdDdTVUeVpZZnNnZ1plZk1Nb0JBUGRlWXFqa3F0WGJkT3JNdXkzNjBmTXpyQ1JsUjdTOVZ3bDFERWlVbEM2VEI1R0tBcWdhenJXZEY5Q0tR?oc=5",
+     "source": "证券之星",
+     "time": "2026-12-30T22:51:50Z",
+     "desc": "12月30日科创创新药ETF汇添富基金份额增加900万份，重仓股艾力斯、百济神州、荣昌生物_基金提醒_雷达 证券之星",
+     "section": "交易速览",
+     "summary": "科创创新药ETF汇添富份额增加900万份，重仓艾力斯、百济神州、荣昌生物"
+    },
+    {
+     "title": "12月30日港股通创新药ETF工银基金份额减少2000万份，重仓股康方生物、百济神州、石药集团",
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBuMG1CRzFNWl9BV3g4bU8wbWNIakhSX1h0RHFEN2ZPM3FuenRpY3NTdnNfQk5zejVkOGJEdGNtWWh4Si12N182WS1ZLTBjSTZXeEdPdEc5REM4VHJxRzZadzF3?oc=5",
+     "source": "证券之星",
+     "time": "2026-12-30T22:35:50Z",
+     "desc": "12月30日港股通创新药ETF工银基金份额减少2000万份，重仓股康方生物、百济神州、石药集团 证券之星",
+     "section": "交易速览",
+     "summary": "港股通创新药ETF工银份额减少2000万份，重仓康方生物、百济神州、石药集团"
+    },
     {
      "title": "就在刚刚，中国创新药敲定4笔内循环BD，总额突破78亿",
      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1xSXpaa1hvcVNBd2IyaWdMbWxoc0ZUbTY0Tzl6UU1GblgtdGxWWHRDNTZYMWZtNW5Ea1h0QWl1eUNaNkx4a1FmNkJlS0RjTDNIVGJWOE0yNWhuWExkb09vR0lWMkhYTTN1aWZKbmxCbDUyRVM4M2RPZVJDVFZUdw?oc=5",
@@ -186,6 +222,15 @@
      "desc": "就在刚刚，中国创新药敲定4笔内循环BD，总额突破78亿 ByDrug",
      "section": "交易速览",
      "summary": "中国创新药敲定4笔内循环BD交易，总额突破78亿元"
+    },
+    {
+     "title": "强强联合推动1类创新药SCT650C商业化进程",
+     "url": "https://kfqgw.beijing.gov.cn/cxyzkfq/yzal/202612/t20261230_5028791.html",
+     "source": "北京亦庄·经开区官网",
+     "time": "2026-12-30T00:00:00Z",
+     "desc": "本报讯（融媒体中心 许淑芳）近日，北京经开区企业北京神州细胞生物技术集团股份公司控股子公司神州细胞工程有限公司（以下简称“神州细胞”）与云顶新耀医药科技有限公司（以下简称“云顶新耀”）达成合作与许可协议，将1类创新药SCT650C在大中华区（包括中国内地、中国香港、中国澳门和中国台湾地区）的开发和商业化权益授予云顶新耀，并由云顶新耀旗下主体担任药品上市许可持有人。 根据协议，神州细胞将继续负责SCT650C用于治疗银屑病、强直性脊柱炎、类风湿关节炎及化脓性汗腺炎四项适应症在中国大陆地区的研发并承担全部费用。云顶新耀需向神州细胞支付人民币2.2亿元的首付款",
+     "section": "交易速览",
+     "summary": "神州细胞与云顶新耀就1类创新药SCT650C达成合作与许可协议，推进商业化进程。"
     }
    ]
   },
@@ -193,13 +238,13 @@
    "label": "行业动态",
    "items": [
     {
-     "title": "2026 in Review: Breast Cancer's Biggest Approvals, Trials, and Voices",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRkEycHJSa0poLVRqbVNkaldwamUzbHY0cG5KOGQtQlg1TUxPZVFGVmtZRHg4cUYzdU93eURrR3c5ZFpMdWR2UW9XQzBQMkZfcDNjbTlqN2JpNFFsVEJ4TFhSdmZKa2twUUM2UnhnY0h5MFAzWl9tT19ESm9jODVBeURHQlJYMkdkbXpTOEJXNVJ2YkVtSTY5WFI0ZFcwck5keUQ0?oc=5",
-     "source": "CancerNetwork",
-     "time": "2026-12-29T15:18:48Z",
-     "desc": "2026 in Review: Breast Cancer's Biggest Approvals, Trials, and Voices CancerNetwork",
+     "title": "Oura refreshes registration filing months after postponing IPO",
+     "url": "https://endpoints.news/oura-refreshes-registration-filing-months-after-postponing-ipo/",
+     "source": "Endpoints News",
+     "time": "2026-12-30T20:11:10Z",
+     "desc": "Three months after Oura pulled its initial public offering, the smart ring maker on Wednesday filed an amended registration statement with the SEC. Oura in September delayed its public market debut at ...",
      "section": "行业动态",
-     "summary": "CancerNetwork盘点2026年乳腺癌领域重要审批、临床试验与专家观点"
+     "summary": "智能戒指厂商Oura推迟IPO数月后重新提交注册文件"
     },
     {
      "title": "深化中乌医药产业交流合作，乌兹别克斯坦医药代表团到访大兴生物医药产业基地",
@@ -209,6 +254,24 @@
      "desc": "深化中乌医药产业交流合作，乌兹别克斯坦医药代表团到访大兴生物医药产业基地 北京市投资促进服务中心",
      "section": "行业动态",
      "summary": "乌兹别克斯坦医药代表团到访大兴生物医药产业基地，深化中乌医药产业合作"
+    },
+    {
+     "title": "Daraxonrasib in 2026: 7 Developments Oncology Nurses Should Know",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdXd5akxRTDc0UHNSMTJ0SkttRzlOT2M4Si1tZ0dhZS1TMFM0YWRjbmo0NHVnWldwM0ZWSEdPXzZpUW00dTE0M1RmZENrZ2RpOVV6a0VaMVhuaEpkNUk4MHJjdmJZVlRueFdnYlhYQ0kweDZJcTQ3TmhIS0tGSE1VOXBwN1l5ZkRaNnBDY3BTcWN4ZHNaSHhvT0tPekRHdENU?oc=5",
+     "source": "Oncology Nursing News",
+     "time": "2026-12-30T13:06:08Z",
+     "desc": "Daraxonrasib in 2026: 7 Developments Oncology Nurses Should Know Oncology Nursing News",
+     "section": "行业动态",
+     "summary": "Daraxonrasib在2026年的7项进展，肿瘤科护士需关注"
+    },
+    {
+     "title": "JP Morgan 2027 Preview: Bristol Myers Squibb Builds for the 2030s",
+     "url": "https://www.pharmexec.com/view/jp-morgan-2027-preview-bristol-myers-squibb-builds-2030s",
+     "source": "Pharmaceutical Executive",
+     "time": "2026-12-30T11:00:00Z",
+     "desc": "BMS heads into J.P. Morgan 2027 after a $1.8B Halia deal and a CAR-T setback, with investors watching if its pipeline can offset patent losses.",
+     "section": "行业动态",
+     "summary": "BMS携18亿美元Halia交易与CAR-T挫折进入J.P. Morgan 2027，布局2030年代"
     },
     {
      "title": "恒瑞医药前三季度赚了69亿元，创新药出海的账怎么算？",
@@ -229,15 +292,6 @@
      "summary": "Recursion Pharmaceuticals销售额增长但股价下跌"
     },
     {
-     "title": "创新药盘点系列报告（29）：特应性皮炎新药竞争格局，长效注射与口服能否改变一线用药选择？",
-     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNM0lFUks5ZUg4bldDUVVsYnFLckhkc3ZUSFgxZ0pSSDNtWEZIdllrUjBZS3FDQzgtejl1WkRQV2UxQm9mQTRNazdjQ1lCSlhQSVFFeEFlVDZrVHItSFp4bVJ1WFhwYU1tRXVjRkx3QzhqeGl0bWhCR1g2QXdDZ0hPcw?oc=5",
-     "source": "ByDrug",
-     "time": "2026-12-30T01:16:08Z",
-     "desc": "创新药盘点系列报告（29）：特应性皮炎新药竞争格局，长效注射与口服能否改变一线用药选择？ ByDrug",
-     "section": "行业动态",
-     "summary": "ByDrug报告盘点特应性皮炎新药竞争格局，分析长效注射与口服药物对一线用药的影响"
-    },
-    {
      "title": "康方生物荣登TOPGBR 2026大中华区创新药品牌竞争力第2、全球第14",
      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE43RE5GQXc4MmVRczk5bVRvaHZNMlNkQ1AxVV9OdzBKNHJuOW5Ld2ZvT1BZWENfTHktZllKYU4wZFJtRWRnTUo3ZmdhS1ZVaVlmaExUVk9UTGVqWVE4ZVJuQXF0bDJXcFQ3Z1RoLW15N1VCNG9vVl9LbWlvLUpCdw?oc=5",
      "source": "ByDrug",
@@ -247,22 +301,13 @@
      "summary": "康方生物位列TOPGBR 2026大中华区创新药品牌竞争力第2、全球第14"
     },
     {
-     "title": "12月29日港股创新药ETF景顺基金份额减少2000万份，重仓股药明生物、百济神州、信达生物",
-     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE93TlVvY2c1UEVqNHVEWlRab0JGOW0tQktVazJKUFhnRGloNTlhRWkzcmpCd3dONUk3RWc5aC1hdFpoODFfQ182N1pMMTRtMWx0b3UwYjFUay1fS2Z3X19QUlNn?oc=5",
-     "source": "证券之星",
-     "time": "2026-12-29T22:46:09Z",
-     "desc": "12月29日港股创新药ETF景顺基金份额减少2000万份，重仓股药明生物、百济神州、信达生物 证券之星",
-     "section": "行业动态",
-     "summary": "港股创新药ETF景顺基金份额减少2000万份，重仓药明生物、百济神州、信达生物"
-    },
-    {
      "title": "Former Pfizer CSO, NVIDIA & Lilly on AI Drug Discovery",
      "url": "https://www.fiercebiotech.com/resource/former-pfizer-cso-nvidia-lilly-ai-drug-discovery",
      "source": "Fierce Biotech",
      "time": "2026-12-29T19:56:16Z",
      "desc": "Former Pfizer CSO, NVIDIA & Lilly on AI Drug Discovery Is AI delivering on its promise in drug discovery? Hear from former Pfizer CSO Dr. Mikael Dolsten and leaders from NVIDIA and Eli Lilly as they explore real-world progress, remaining challenges, and the path from AI models to medicines. Join us during JPM Week on Jan 13 in San Francisco or online. pesurya Tue, 12/29/2026 - 14:56 Is AI delivering on its promise in drug discovery? Hear from former Pfizer CSO Dr. Mikael Dolsten and leaders from NVIDIA and Eli Lilly as they explore real-world progress, remaining challenges, and the path from AI models to medicines. Join us during JPM Week on Jan 13 in San Francisco or online. GenScript Resource Type Industry Event fierce_preview_issue.jpg Tue, 12/29/2026 - 14:56 Biotech Landing Page Url Learn More Byline Hosted by GenScript & ProBio",
      "section": "行业动态",
-     "summary": "前辉瑞CSO与NVIDIA、礼来高管讨论AI药物研发是否兑现承诺"
+     "summary": "前辉瑞CSO、NVIDIA与礼来探讨AI药物发现是否兑现承诺"
     },
     {
      "title": "Moderna wins appeal in patent case against Roivant, Arbutus",
@@ -271,16 +316,7 @@
      "time": "2026-12-29T19:25:45Z",
      "desc": "Moderna may be done paying settlement money to Roivant and Arbutus Biopharma, after an appeals court sided with the global Covid-19 vaccinemaker in a closely watched patent case. A federal appeals court for the federal ...",
      "section": "行业动态",
-     "summary": "Moderna在与Roivant、Arbutus的专利诉讼上诉中胜诉"
-    },
-    {
-     "title": "GI Cancer in 2026: 8 Updates That Shaped Oncology Nursing Practice",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSFFLbWUwRTBVSHhZRmgzZ05JaGptLUZTLVAxNFJDUUswQlJtUzJPQklWcXFZNTZMd0ZpX2lTcEdqM1FCLV8tdDVBbmZROUNvUGdZNjRtbW41T09abXlkNlpPUUgtSFJ5UUJ0M01DQUhsS2hGVWZvS2dFQno0WlNjdWttbDFQbndKd1BDQkZ5Q2IwX24yX1VBZ1lnbEx3LXRFQ2Nz?oc=5",
-     "source": "Oncology Nursing News",
-     "time": "2026-12-29T17:02:37Z",
-     "desc": "GI Cancer in 2026: 8 Updates That Shaped Oncology Nursing Practice Oncology Nursing News",
-     "section": "行业动态",
-     "summary": "Oncology Nursing News盘点2026年影响肿瘤护理实践的8项胃肠道肿瘤进展"
+     "summary": "Moderna在与Roivant、Arbutus的专利诉讼上诉中胜诉，或无需再支付和解金"
     },
     {
      "title": "JP Morgan 2027 Preview: Can Eli Lilly Extend Its Lead?",
@@ -289,7 +325,7 @@
      "time": "2026-12-29T11:00:00Z",
      "desc": "Eli Lilly heads into J.P. Morgan 2027 as the obesity market leader, with new access deals, manufacturing and a deep pipeline to defend.",
      "section": "行业动态",
-     "summary": "J.P. Morgan 2027前瞻：礼来能否凭借肥胖症市场领先地位扩大优势"
+     "summary": "礼来携肥胖症市场领先地位、新准入协议与产能布局进入J.P. Morgan 2027"
     },
     {
      "title": "Scientists discover a hidden weakness in drug-resistant breast cancer",
@@ -298,16 +334,7 @@
      "time": "2026-12-29T09:47:14Z",
      "desc": "Scientists discover a hidden weakness in drug-resistant breast cancer Science Daily",
      "section": "行业动态",
-     "summary": "Science Daily报道科学家发现耐药乳腺癌的隐藏弱点"
-    },
-    {
-     "title": "柳药集团：公司董事会和管理层重视市值管理和股东回报_公司新闻",
-     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9PWXlEV3JzaEhyOURCdzI2XzJKV0dlQ2wzMTctUEJyc3Jpd2RfMzkwZ3M3bDhVR0xKVkpMN2ExX0cxWXpURUVEc1lMSldVYzVkRUVnM0xwMUhwb3pnbXM0dA?oc=5",
-     "source": "证券之星",
-     "time": "2026-12-29T08:01:00Z",
-     "desc": "柳药集团：公司董事会和管理层重视市值管理和股东回报_公司新闻 证券之星",
-     "section": "行业动态",
-     "summary": "柳药集团称董事会和管理层重视市值管理与股东回报"
+     "summary": "科学家发现耐药性乳腺癌的隐藏弱点"
     },
     {
      "title": "Recursion Pharmaceuticals (RXRX) Stock Still Looks Pricey After Early AI Drug Results",
@@ -316,7 +343,7 @@
      "time": "2026-12-29T01:05:00Z",
      "desc": "Recursion Pharmaceuticals (RXRX) Stock Still Looks Pricey After Early AI Drug Results Yahoo Finance",
      "section": "行业动态",
-     "summary": "Recursion Pharmaceuticals早期AI药物结果公布后股价仍显偏高"
+     "summary": "Recursion Pharmaceuticals早期AI药物结果公布后股价仍显高估"
     },
     {
      "title": "Only 1 in 7 Biopharma Launches Breaks Out…",
@@ -325,16 +352,7 @@
      "time": "2026-12-28T20:05:48Z",
      "desc": "Only 1 in 7 Biopharma Launches Breaks Out… More than half fall short of expectations, and the molecule is rarely the reason. This white paper draws on nearly 400 launches to show what the winners do differently. pesurya Mon, 12/28/2026 - 15:05 Blue Matter Consulting Resource Type Whitepaper Blue Matter Mon, 12/28/2026 - 15:05 Biotech Landing Page Url Learn More Byline Presented by Blue Matter, strategic consultants in the life sciences",
      "section": "行业动态",
-     "summary": "Fierce Biotech：仅七分之一生物制药上市产品超预期，过半未达预期"
-    },
-    {
-     "title": "JP Morgan 2027 Preview: What Path Will Pfizer Take?",
-     "url": "https://www.pharmexec.com/view/jp-morgan-2027-preview-what-path-will-pfizer-take",
-     "source": "Pharmaceutical Executive",
-     "time": "2026-12-28T11:00:00Z",
-     "desc": "Pfizer heads into J.P. Morgan 2027 with new obesity, cell therapy and AI deals, and pressure to show its 2026 strategy is working.",
-     "section": "行业动态",
-     "summary": "J.P. Morgan 2027前瞻：辉瑞携肥胖症、细胞治疗与AI新交易面临业绩压力"
+     "summary": "仅七分之一生物药上市产品实现突破，超半数未达预期"
     },
     {
      "title": "上海这位金融人竟是生物化工专业博士！五年帮上千家生物医药企业拿到500亿元贷款，懂产业懂技术，架起科技创新与银行风险研判之间的桥梁_中共上海市委金融委员会办公室、中共上海市金融工作委员会",
@@ -343,7 +361,7 @@
      "time": "2026-12-28T04:51:14Z",
      "desc": "上海这位金融人竟是生物化工专业博士！五年帮上千家生物医药企业拿到500亿元贷款，懂产业懂技术，架起科技创新与银行风险研判之间的桥梁_中共上海市委金融委员会办公室、中共上海市金融工作委员会 中共上海市委金融委员会办公室",
      "section": "行业动态",
-     "summary": "上海金融人五年助上千家生物医药企业获500亿元贷款"
+     "summary": "上海金融人（生物化工博士）五年助上千家生物医药企业获500亿元贷款"
     },
     {
      "title": "西安雁塔：搭建对接平台激活生物医药产业发展新动能",
@@ -360,31 +378,13 @@
    "label": "亦庄园区动态",
    "items": [
     {
-     "title": "加科思自研新药获得美国FDA临床“入场券”",
-     "url": "https://kfqgw.beijing.gov.cn/cxyzkfq/yzal/202612/t20261228_5023601.html",
-     "source": "北京亦庄·经开区官网",
-     "time": "2026-12-28T00:00:00Z",
-     "desc": "本报讯（融媒体中心 许淑芳）近日，北京经开区企业北京加科思新药研发有限公司（以下简称“加科思”）宣布，其自主研发的HER2-STING免疫细胞招募型抗体偶联药物JAB-BX467的新药临床试验申请获美国食品药品监督管理局（FDA）批准，拟用于开展针对晚期实体瘤患者的I/IIa期临床试验，标志着该药物正式从早期研发进入临床试验阶段，取得新药研发的关键突破。 JAB-BX467是一款靶向HER2的STING招募剂抗体偶联药物。STING是人体免疫系统里一个重要的“开关”，激活它，可以唤醒免疫系统去攻击肿瘤。所谓“招募剂”，就是能把STING这个开关“拉响”的",
-     "section": "亦庄园区动态",
-     "summary": "北京经开区企业加科思自研HER2-STING抗体偶联药物JAB-BX467获美国FDA临床试验许可。"
-    },
-    {
      "title": "经开区医疗器械企业扩产提效忙交付",
      "url": "https://kfqgw.beijing.gov.cn/cxyzkfq/yzal/202612/t20261225_5016784.html",
      "source": "北京亦庄·经开区官网",
      "time": "2026-12-25T00:00:00Z",
      "desc": "本报讯（融媒体中心 许淑芳）近日，走进位于北京经开区的北京科仪邦恩医疗器械科技有限公司（以下简称“科仪医疗”）生产车间，自动化设备一字排开，轰鸣声扑面而来，关节、运动医学、脊柱、创伤四类产品线同步运转，一片繁忙的生产景象。公司创始人兼董事长郭谦介绍：“现在我们所处的生产空间大约1万平方米，产线全部是饱和生产状态，机器昼夜运转，各类临床急需产品从这里持续发往全国各地。” 科仪医疗深耕骨科植入类医疗器械，产品覆盖关节、脊柱、创伤、运动医学四大板块，在集中带量采购常态化的行业背景下，公司稳步推进全国渠道建设，目前地市级市场基本完成布局，产品进入全国千余家医院，",
      "section": "亦庄园区动态",
-     "summary": "北京经开区科仪医疗关节、运动医学、脊柱、创伤四类产品线扩产提效，加速交付。"
-    },
-    {
-     "title": "泰德制药苏乐达®4.6mg获批上市",
-     "url": "https://kfqgw.beijing.gov.cn/cxyzkfq/yzal/202612/t20261225_5016776.html",
-     "source": "北京亦庄·经开区官网",
-     "time": "2026-12-25T00:00:00Z",
-     "desc": "本报讯（融媒体中心 许淑芳）近日，位于北京经开区的北京泰德制药股份有限公司（以下简称“泰德制药”）宣布，其开发的利斯的明透皮贴剂（苏乐达 ® ）4.6mg/24小时规格获批上市，用于治疗轻、中度阿尔茨海默病。该药物与公司已获批的苏乐达 ® （9.5mg/24小时）相互衔接，能够为临床开展个体化剂量调整及长期用药管理提供更丰富的用药选择。 泰德制药有关负责人介绍，苏乐达 ® 采用透皮给药方式，每日贴敷一次，药物经皮肤持续释放和吸收，不仅简化了日常用药管理，提升患者用药依从性，同时这种给药方式使血药浓度相对平稳，减少因药物浓度波动而引起的副作用和药效波动。 ",
-     "section": "亦庄园区动态",
-     "summary": "北京经开区泰德制药利斯的明透皮贴剂苏乐达®4.6mg/24小时规格获批上市，用于轻中度阿尔茨海默病。"
+     "summary": "北京经开区科仪医疗关节、运动医学、脊柱、创伤四类产品线扩产提效忙交付。"
     }
    ]
   },
@@ -392,40 +392,31 @@
    "label": "论文研究",
    "items": [
     {
-     "title": "The gut microbiome in HIV control.",
-     "url": "https://doi.org/10.1097/coh.0000000000001101",
+     "title": "[Thrombo-Embolic Complications in the Burned Child].",
+     "url": "https://europepmc.org/article/MED/43163673",
      "source": "Europe PMC",
-     "time": "2026-12-29T16:00:00Z",
-     "desc": "期刊 。Purpose of review The gut microbiome is increasingly recognized as a key component of HIV pathogenesis, comorbidity and viral persistence. Mechanistic, multiomic and randomized trials are moving the field beyond descriptive dysbiosis toward testable host-micro",
+     "time": "2026-12-30T16:00:00Z",
+     "desc": "期刊 。Venous thromboembolic complications (VTE), including deep vein thrombosis (DVT) and pulmonary embolism (PE), are rare but potentially severe events in pediatric burn patients, with limited available pediatric data. We conducted a retrospective descriptive stud",
      "section": "论文研究",
-     "summary": "综述探讨肠道微生物组在HIV感染控制中的作用及其机制。"
+     "summary": "期刊论文探讨烧伤患儿静脉血栓栓塞并发症，涵盖深静脉血栓与肺栓塞。"
     },
     {
-     "title": "Clinical significance and diagnostic implications of frequently overlooked low alkaline phosphatase activity.",
-     "url": "https://doi.org/10.1515/cclm-2026-1965",
+     "title": "Microvascular Dysfunction and Burn-Induced Coagulopathy: The Hidden Vascular Catastrophe.",
+     "url": "https://europepmc.org/article/MED/43163247",
      "source": "Europe PMC",
-     "time": "2026-12-29T16:00:00Z",
-     "desc": "期刊 。Alkaline phosphatase (ALP) activity is routinely measured in clinical practice, but low ALP activity is often missed or regarded as clinically insignificant despite its diagnostic implications. ALP activity varies throughout an individual's lifespan and by sex",
+     "time": "2026-12-30T16:00:00Z",
+     "desc": "期刊 。Severe thermal injury triggers one of the most complex systemic inflammatory responses in medicine. Traditionally conceptualised as \"Parkland physiology,\" a state of capillary leak and hypovolemia managed by formula-driven resuscitation, this view is increasin",
      "section": "论文研究",
-     "summary": "综述分析低碱性磷酸酶活性在临床中的意义与诊断价值。"
+     "summary": "期刊论文分析严重烧伤所致微血管功能障碍与凝血病机制。"
     },
     {
-     "title": "DMPT and personalized medicine: a farewell and a new beginning.",
-     "url": "https://doi.org/10.1515/dmpt-2026-0098",
+     "title": "[Toxic Epidermal Necrolysis of Unknown Origin in a Paediatric ICU : A Diagnosis and Therapeutic Challenge. A case report in Casablanca's Teaching Hospital].",
+     "url": "https://europepmc.org/article/MED/43163231",
      "source": "Europe PMC",
-     "time": "2026-12-29T16:00:00Z",
-     "desc": "期刊 。",
+     "time": "2026-12-30T16:00:00Z",
+     "desc": "期刊 。Toxic epidermal necrolysis, or Lyell's syndrome, is a rare and potentially life-threatening dermatological condition characterized by extensive skin detachment and severe mucosal involvement. Although the etiology is most commonly drug-induced, an idiopathic o",
      "section": "论文研究",
-     "summary": "DMPT与个体化医疗专题的告别与展望。"
-    },
-    {
-     "title": "The pediatrician's role in adherence to Argentine national immunization schedule: Well-child visits and vaccine presciption quality.",
-     "url": "https://doi.org/10.5546/aap.2026-11259.eng",
-     "source": "Europe PMC",
-     "time": "2026-12-29T16:00:00Z",
-     "desc": "期刊 。Introduction. In Argentina, the National Immunization Schedule (CNV, by its Spanish acronym) is free and mandatory; however, vaccination coverage is suboptimal. It is important to evaluate pediatricians' role in vaccine recommendations. Objectives. To evaluate",
-     "section": "论文研究",
-     "summary": "研究阿根廷儿科医生在儿童保健随访中促进国家免疫规划接种依从性的作用。"
+     "summary": "期刊病例报告：儿科ICU不明原因中毒性表皮坏死松解症的诊断与治疗挑战。"
     }
    ]
   },
@@ -448,7 +439,7 @@
      "time": "2026-12-28T10:52:15Z",
      "desc": "关于2026年度第二批广州开发区、黄埔区生物医药企业（机构）入库名单的公示_通知公告 广州市黄埔区人民政府",
      "section": "政策追踪",
-     "summary": "广州黄埔区公示2026年度第二批生物医药企业（机构）入库名单"
+     "summary": "广州开发区、黄埔区公示2026年度第二批生物医药企业（机构）入库名单"
     },
     {
      "title": "关于“生物医药3.0”2026年政策兑现审核结果的公示_通知公告",
@@ -471,7 +462,7 @@
      "time": "2026-12-30T09:30:00Z",
      "desc": "Bernie Sanders is in charge of a crucial funding bill. And the rise of AI presents major challenges.",
      "section": "政策与观点",
-     "summary": "STAT+梳理2027年FDA三大关注议题，涉及Sanders主导的拨款法案与AI监管挑战"
+     "summary": "STAT+梳理2027年FDA三大关注议题：Sanders主导关键拨款法案、AI监管挑战等"
     },
     {
      "title": "Opinion: STAT readers’ hottest takes on medicine in 2026",
@@ -480,7 +471,7 @@
      "time": "2026-12-30T09:30:00Z",
      "desc": "Perhaps turmoil in health care and scientific funding might be “the proverbial chest pain that lands the people in the ER,” writes a STAT reader.",
      "section": "政策与观点",
-     "summary": "STAT读者就2026年医疗与科研经费动荡发表观点"
+     "summary": "STAT读者观点：医疗与科研经费动荡或成2026年医学领域“胸痛”预警"
     },
     {
      "title": "The Case for Integrated Development: Q&A with Luke Wilson",
@@ -489,25 +480,7 @@
      "time": "2026-12-29T11:00:00Z",
      "desc": "Luke Wilson discusses how aligning clinical, manufacturing, and supply planning early can help emerging biotechs avoid costly delays and preserve runway toward key milestones.",
      "section": "政策与观点",
-     "summary": "Pharmaceutical Executive专访Luke Wilson，探讨临床、生产与供应早期协同的整合开发"
-    },
-    {
-     "title": "Can AI give India a shortcut from pharma manufacturing to drug discovery",
-     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPWnhHWjI2clh4czk0X0szd1Z2NEY0ZldmNzQ3R1Bxb2VTbDgzYWZRejdmclJ3WDRtZGJ1eWUyUGRqSUV6M2Nyemkxbl9MdjdOWUltbkZxckN6SGQzOF9kLTZpYWNzMnUzX3d3TXFTOFl6ZlBUejZFcHpXT3JOZHZoblljVmY4MVpoVGFrLVpibnRueW1QM3ppQmxBajMtSTZJVGEzR0VJMjQ5cVVQR1c0Vm1fVjN2bTc2WmZrdXVZa2RNNWRrN2dMUDRtZGpiWGpqVUpNNUsyYTDSAd4BQVVfeXFMUGRLOERDZjNnRDMxei1VOW1wUVUzb0t2MFozLXlTYUtZYll6eVd0dThaZDRhczFNMHBTUXk0cFc3WklSWWFxUm1VelE4M3RHeHRVUFE0R082TGRCcE5KdV9fMjFKbjFVVGw4T3ZNNDAxTkwtRmJRZGxBMlFHendsN0otaGxhV0hxX2k0RVFXS1lld2tWUUEyemtqQ0NEX042dXAxYWxyQ2VXRHVadTRQTS13Nk8xTExqeGZRa0dVQ0s3Z01IbU1KLXQxek5MM0pOekFJMlk5WGNuRzdpRGx3?oc=5",
-     "source": "CNBC TV18",
-     "time": "2026-12-29T06:27:50Z",
-     "desc": "Can AI give India a shortcut from pharma manufacturing to drug discovery CNBC TV18",
-     "section": "政策与观点",
-     "summary": "CNBC TV18探讨AI能否帮助印度从制药制造迈向药物发现"
-    },
-    {
-     "title": "医药生物行业2027年投资策略：创新出海步入收获期，寻找医药产业结构性机会",
-     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOLXF4Y2F5cmdXNmFUanY2ZTNBTUtWLS12dUg3Xy1hMFBlUjBEWE1sUHNySHotZUtDWXNKb2VzMXBMSWVKZXpzSDRRUzRVYXZNb0w1V3g0dmY1YmhTUGNVYzRuc2ZrclkzaHhWODR5Wnl0X20xc2VDcTVtQnBab2VQNA?oc=5",
-     "source": "ByDrug",
-     "time": "2026-12-29T01:10:52Z",
-     "desc": "医药生物行业2027年投资策略：创新出海步入收获期，寻找医药产业结构性机会 ByDrug",
-     "section": "政策与观点",
-     "summary": "ByDrug发布医药生物行业2027年投资策略，关注创新出海与结构性机会"
+     "summary": "Luke Wilson访谈：整合临床、生产与供应规划对新兴生物药企的重要性"
     },
     {
      "title": "Former HHS spokesperson calls Trump administration 'a joke'",
@@ -516,7 +489,16 @@
      "time": "2026-12-28T18:00:22Z",
      "desc": "Andrew Nixon, a former spokesperson for President Donald Trump’s health department, went scorched earth in a series of tweets over the weekend criticizing current senior officials. At the center of his frustrations is Stefanie Spear ...",
      "section": "政策与观点",
-     "summary": "前HHS发言人Andrew Nixon批评特朗普政府卫生部门"
+     "summary": "前HHS发言人Andrew Nixon猛烈批评特朗普政府卫生部门"
+    },
+    {
+     "title": "医药行业2027年投资策略：中国创新持续绽放锋芒，AI制药有望带来新增量",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOMlVNQm0yc05aTVRJcmIzMUE5alhleHc2TW84N3lpbWpUa0tmR3FKeUZUa3lJSmk1SmZyZks3Q1Vab2ZYNWFLOGpkd0F1Ull3ZTE0cHNjUC1FbFpJaWI1V1ZYMTJ3dXdiUXVNazE1MmtlbDUySVBjSjBXRmdZQXQtWA?oc=5",
+     "source": "ByDrug",
+     "time": "2026-12-28T08:00:00Z",
+     "desc": "医药行业2027年投资策略：中国创新持续绽放锋芒，AI制药有望带来新增量 ByDrug",
+     "section": "政策与观点",
+     "summary": "医药行业2027年投资策略：中国创新持续绽放，AI制药有望带来新增量"
     },
     {
      "title": "Opinion: How the U.S. medical school association thinks about AI",
@@ -525,7 +507,7 @@
      "time": "2026-12-30T09:30:00Z",
      "desc": "“Educators in medicine and other health professions must adopt new methods to determine what works, for whom, and in what setting,” write AAMC leaders.",
      "section": "政策与观点",
-     "summary": "评论：美国医学院协会对医学教育中人工智能应用的思考与立场。"
+     "summary": "STAT观点文章讨论美国医学院协会对医学教育中AI应用的看法。"
     }
    ]
   }
