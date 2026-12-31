@@ -55,7 +55,7 @@ def sync_site(date_str: str) -> None:
     print("===== Step 4: sync to site/ =====", flush=True)
     site = BASE / "site"
     site.mkdir(exist_ok=True)
-    names = ["index.html", "latest.html", "archive.html", "archive_meta.json", "weekly.html", "pharma_final.json", "pharma_build.py", "auto_build.py"]
+    names = ["index.html", "latest.html", "archive.html", "archive_meta.json", "weekly.html", "pharma_final.json", "pharma_build.py", "editorial_policy.py", "editorial_overrides.json", "editorial_decisions.json", "auto_build.py"]
     for name in names + [Path(p).name for p in glob.glob(str(BASE / "report-*.html"))]:
         source = BASE / name
         if not source.is_file():

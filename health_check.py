@@ -50,7 +50,11 @@ def check_report():
         latest = (site / "latest.html").read_text(encoding="utf-8")
         if date not in latest or 'href="assets/styles.css"' not in latest or "ms-badge" in latest or "今日数据管道" in latest:
             return False, "site/latest.html is not the current v2 page"
-        return True, f"{date} {total} items | site v2 verified"
+        meta = json.loads((site / "archive_meta.json").read_text(encoding="utf-8")).get(date, {})
+        main_n, secondary_n, removed_n = int(meta.get("total", 0)), int(meta.get("secondary", 0)), int(meta.get("filtered_out", 0))
+        if main_n < 10:
+            return False, f"editorial main pool too small: {main_n}"
+        return True, f"{date} raw={total} -> main={main_n} secondary={secondary_n} filtered={removed_n} | site v2 verified"
     except Exception as exc:
         return False, "report_error:" + str(exc)[:80]
 

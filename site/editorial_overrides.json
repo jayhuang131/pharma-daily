@@ -1,0 +1,58 @@
+{
+  "2026-12-30": {
+    "lead": {
+      "match_title_prefix": "恒瑞医药两款1类新药获批临床",
+      "title_lines": ["恒瑞医药两款", "1类新药获批临床"],
+      "accent": "分别针对前列腺癌耐药与原发性膜性肾病",
+      "summary": "两款候选药物获准开展临床试验：AR-PROTAC 靶向前列腺癌耐药，小分子候选药物靶向原发性膜性肾病。"
+    },
+    "briefs": [
+      {
+        "match_title_prefix": "PIVOT-006 Top-Line Results",
+        "category": "临床试验",
+        "title": "PIVOT-006 公布顶线结果",
+        "summary": "Cretostimogene 对比监测用于中危 NMIBC 的顶线结果。"
+      },
+      {
+        "match_title_prefix": "Moderna wins appeal",
+        "category": "行业动态 · 知识产权",
+        "title": "Moderna 专利诉讼上诉获胜",
+        "summary": "Moderna 在与 Roivant、Arbutus 的专利上诉中胜诉。"
+      },
+      {
+        "match_title_prefix": "加科思自研新药",
+        "category": "亦庄园区动态",
+        "title": "加科思 HER2-STING ADC 获 FDA 临床试验许可",
+        "summary": "北京经开区企业加科思自研 HER2-STING 抗体偶联药物 JAB-BX467 获美国 FDA 临床试验许可。"
+      }
+    ]
+  },
+  "2026-12-31": {
+    "lead": {
+      "match_title_prefix": "恒瑞医药两款1类新药获批临床",
+      "title_lines": ["恒瑞医药两款", "1类新药获批临床"],
+      "accent": "分别针对前列腺癌耐药与原发性膜性肾病",
+      "summary": "两款候选药物获准开展临床试验：AR-PROTAC 靶向前列腺癌耐药，小分子候选药物靶向原发性膜性肾病。"
+    },
+    "briefs": [
+      {
+        "match_title_prefix": "加科思自研新药",
+        "category": "监管审批 · 临床许可",
+        "title": "加科思 HER2-STING ADC 获 FDA 临床试验许可",
+        "summary": "北京经开区企业加科思自研 HER2-STING 抗体偶联药物 JAB-BX467 获美国 FDA 临床试验许可。"
+      },
+      {
+        "match_title_prefix": "Moderna wins appeal",
+        "category": "行业动态 · 知识产权",
+        "title": "Moderna 专利诉讼上诉获胜",
+        "summary": "Moderna 在与 Roivant、Arbutus 的专利上诉中胜诉。"
+      },
+      {
+        "match_title_prefix": "STAT+: 3 key issues to watch at the FDA in 2027",
+        "category": "政策与观点 · 监管前瞻",
+        "title": "STAT+：2027 年 FDA 值得关注的三大议题",
+        "summary": "STAT+ 梳理 2027 年 FDA 三大关注议题，涉及 Sanders 主导的拨款法案与 AI 监管挑战。"
+      }
+    ]
+  }
+}

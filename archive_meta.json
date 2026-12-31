@@ -236,7 +236,9 @@
  },
  "2026-12-31": {
   "file": "report-2026-12-31.html",
-  "total": 45,
+  "total": 19,
+  "secondary": 13,
+  "filtered_out": 13,
   "weekday": "周四",
   "renderer": "2"
  }

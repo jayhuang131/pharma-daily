@@ -29,6 +29,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
+import editorial_policy as editorial
+
 
 ROOT = Path(__file__).resolve().parent
 ASSET_SOURCE = ROOT / "assets"
@@ -247,7 +249,7 @@ def _pick_quality(row: dict[str, Any]) -> int:
     penalty = _SOURCE_PENALTY.get(clean(row.get("source")).lower(), 0)
     if _PROMO_TITLE.search(clean(row.get("title"))):
         penalty += 8
-    return -penalty
+    return (50 if row.get("editorial_decision") == "feature_candidate" else 0) - penalty
 
 
 def _pick_display(item: dict[str, Any], rule: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -365,14 +367,15 @@ def masthead_header(date_str: str, active: str) -> str:
   <nav class="primary-nav" aria-label="主导航"><div class="container nav-inner">{''.join(nav)}<span class="nav-spacer"></span><span class="nav-edition">{edition}</span></div></nav>'''
 
 
-def site_footer(date_str: str, total: int) -> str:
+def site_footer(date_str: str, total: int, secondary: int = 0) -> str:
+    count_text = f"主晨报 {total} 条" + (f" · 次级简报 {secondary} 条" if secondary else "")
     return f'''<footer class="site-footer">
     <div class="container footer-main">
       <div class="footer-brand"><a class="brand" href="index.html" aria-label="生物医药晨报首页">{BRAND_MARK_FOOTER}<span class="brand-copy"><span class="brand-cn">生物医药晨报</span><span class="brand-en">Biopharma Daily Brief</span></span></a><p class="footer-tagline">创新药与生物医药产业每日简报。以公开信息为起点，为产业观察提供清晰入口。</p></div>
       <div><p class="footer-title">快速导航</p><div class="footer-links"><a href="index.html">首页</a><a href="latest.html">今日晨报</a><a href="archive.html">往期存档</a><a href="index.html#about">关于晨报</a></div></div>
       <div class="footer-disclosure-wrap"><p class="footer-title">内容说明</p><p class="footer-disclosure">本站聚合公开来源并作中文摘要，不代替原始披露。AI 辅助摘要可能存在延迟或误差，请以来源原文为准。内容仅供产业信息参考，不构成医疗、投资或法律建议。</p></div>
     </div>
-    <div class="container footer-bottom"><span>© {parse_date(date_str).year} 生物医药晨报</span><span>{date_str} 刊 · 共 {total} 条</span></div>
+    <div class="container footer-bottom"><span>© {parse_date(date_str).year} 生物医药晨报</span><span>{date_str} 刊 · {count_text}</span></div>
   </footer>'''
 
 
@@ -458,22 +461,24 @@ def source_count(rows: list[dict[str, Any]]) -> int:
 
 def render_home(data: dict[str, Any], overrides: dict[str, Any]) -> str:
     date_str = data["reportDate"]
-    rows = flatten(data)
+    view, secondary, stats = editorial.editorial_view(data, editorial.load_manual())
+    rows = flatten(view)
     lead, briefs = choose_picks(data, rows, overrides)
     total, sources = len(rows), source_count(rows)
+    secondary_count = len(secondary)
     topics = "".join(
         f'<a class="topic-card" href="latest.html#sec-{i}"><span class="topic-top"><span class="topic-count">{len(section["items"])}</span><span class="topic-unit">条</span></span><span class="topic-name">{esc(section["label"])}</span></a>'
-        for i, section in enumerate(data["sections"])
+        for i, section in enumerate(view["sections"])
     )
     body = f'''{masthead_header(date_str, "home")}
   <main id="main" class="home-main"><div class="container">
-      <div class="edition-ribbon"><span><strong>{date_str}</strong><span class="dot">/</span>本期晨报已发布</span><span><span class="nowrap">收录时间窗 {esc(format_window(data["window"]))}</span> <span class="dot">·</span> <span class="nowrap">{total} 条信息</span> <span class="dot">·</span> <span class="nowrap">{sources} 个信息来源</span></span></div>
+      <div class="edition-ribbon"><span><strong>{date_str}</strong><span class="dot">/</span>本期晨报已发布</span><span><span class="nowrap">收录时间窗 {esc(format_window(data["window"]))}</span> <span class="dot">·</span> <span class="nowrap">主晨报 {total} 条</span> <span class="dot">·</span> <span class="nowrap">次级简报 {secondary_count} 条</span></span></div>
       <section class="home-hero" aria-labelledby="lead-title">{lead_article_html(lead, "home")}<aside class="brief-panel" aria-labelledby="highlights-title"><div class="panel-heading"><h2 id="highlights-title">本期重点</h2><span>IN THIS ISSUE</span></div><div class="brief-list">{briefs_html(briefs)}</div></aside></section>
-      <section class="home-index" aria-labelledby="index-title"><div class="section-heading"><div><p class="eyebrow">Issue Index</p><h2 id="index-title">按主题浏览本期</h2></div><p>从监管、临床到商业化，{len(data["sections"])} 个主题覆盖创新药产业的关键环节。点击主题可直接进入晨报对应章节。</p></div><div class="topic-grid">{topics}</div></section>
+      <section class="home-index" aria-labelledby="index-title"><div class="section-heading"><div><p class="eyebrow">Issue Index</p><h2 id="index-title">按主题浏览本期</h2></div><p>从监管、临床到商业化，主晨报按 {len(view["sections"])} 个主题编排；试验登记、地方简讯与观点另入次级简报。</p></div><div class="topic-grid">{topics}</div></section>
       <section class="about-brief" id="about" aria-labelledby="about-title"><div><p class="eyebrow">About the Brief</p><h2 id="about-title">关于这份晨报</h2><p class="about-intro">为生物医药从业者整理每日公开信息，把分散的研发、临床、监管与产业动态放回同一张地图。</p></div><div class="principle-grid"><div class="principle"><span class="principle-num">01 / FOCUS</span><h3>专注创新药</h3><p>围绕研发、临床试验、审批、交易、政策与园区产业，让信息服务于产业判断。</p></div><div class="principle"><span class="principle-num">02 / SOURCE</span><h3>每条都有出处</h3><p>标明原始来源与收录时间，读者可以直接查阅原文，核对关键数据与表述。</p></div><div class="principle"><span class="principle-num">03 / CLARITY</span><h3>透明使用 AI</h3><p>中文速览由 AI 辅助生成，可能存在遗漏或误差；涉及研发与投资决策时，请以原始信源为准。</p></div></div></section>
     </div></main>
-  {site_footer(date_str, total)}'''
-    desc = f"生物医药晨报 {date_str}：本期收录 {total} 条创新药与生物医药动态，覆盖 {sources} 个信息来源。"
+  {site_footer(date_str, total, secondary_count)}'''
+    desc = f"生物医药晨报 {date_str}：主晨报 {total} 条创新药与生物医药核心动态，另有 {secondary_count} 条次级简报。"
     structured = {"@context": "https://schema.org", "@type": "WebSite", "name": "生物医药晨报", "alternateName": "Biopharma Daily Brief", "url": SITE_URL + "/", "inLanguage": "zh-CN"}
     return html_document(f"生物医药晨报｜{date_str} 创新药与生物医药产业简报", desc, SITE_URL + "/", body, structured)
 
@@ -492,33 +497,47 @@ def story_card_html(data: dict[str, Any], section_index: int, item_index: int, i
     return f'''<article class="story-card"{article_id} data-key="{esc(data["reportDate"] + ":" + key)}"><div class="story-meta"><span class="story-source">{source}</span><span aria-hidden="true">·</span><time class="story-time" datetime="{esc(item["time"])}">{esc(format_beijing(item["time"]))} 北京时间</time></div><h3 class="{" ".join(classes)}">{esc(title)}</h3><p class="story-summary">{esc(clean(item["summary"]))}</p><div class="story-foot"><a class="read-link" href="{url}" target="_blank" rel="noopener noreferrer">查看原文 {EXTERNAL_ICON}</a><button class="fav-btn" type="button" aria-pressed="false" aria-label="收藏：{esc(title)}">{BOOKMARK_ICON}<span class="fav-label">收藏</span></button></div></article>'''
 
 
+def secondary_html(rows: list[dict[str, Any]]) -> str:
+    if not rows:
+        return ""
+    cards = []
+    for row in rows:
+        cards.append(
+            f'<article class="secondary-item"><div class="secondary-meta"><span class="secondary-section">{esc(row.get("sectionLabel", ""))}</span><span>{esc(row.get("source", ""))}</span><span aria-hidden="true">·</span><time datetime="{esc(row.get("time", ""))}">{esc(format_beijing(row.get("time")))} 北京时间</time></div>'
+            f'<h3><a href="{esc(safe_url(row.get("url")))}" target="_blank" rel="noopener noreferrer">{esc(clean(row.get("title")))}</a></h3><p>{esc(clean(row.get("summary")))} </p></article>'
+        )
+    return f'<section class="secondary-wire" aria-labelledby="secondary-title"><div class="secondary-head"><p class="eyebrow">More Briefs</p><h2 id="secondary-title">次级简报</h2><p>试验登记、地方政务、园区简讯、专业综述与观点。低于主晨报优先级，仍标明来源便于按需查阅。</p></div><div class="secondary-grid">{"".join(cards)}</div></section>'
+
+
 def render_report(data: dict[str, Any], overrides: dict[str, Any], is_latest: bool) -> str:
     date_str = data["reportDate"]
     dt = parse_date(date_str)
-    rows = flatten(data)
+    view, secondary, stats = editorial.editorial_view(data, editorial.load_manual())
+    rows = flatten(view)
     lead, briefs = choose_picks(data, rows, overrides)
     total, sources = len(rows), source_count(rows)
+    secondary_count = len(secondary)
     lead_key = f'{lead["item"]["sectionIndex"]}-{lead["item"]["origIndex"]}'
-    section_labels = "、".join(clean(section["label"]) for section in data["sections"])
+    section_labels = "、".join(clean(section["label"]) for section in view["sections"])
 
-    outline = "".join(f'<a class="outline-link" href="#sec-{i}"><span>{esc(section["label"])}</span><span class="n">{len(section["items"])}</span></a>' for i, section in enumerate(data["sections"]))
+    outline = "".join(f'<a class="outline-link" href="#sec-{i}"><span>{esc(section["label"])}</span><span class="n">{len(section["items"])}</span></a>' for i, section in enumerate(view["sections"]))
     stream_parts = []
-    for si, section in enumerate(data["sections"]):
+    for si, section in enumerate(view["sections"]):
         ordered = sorted(enumerate(section["items"]), key=lambda pair: (parse_iso(pair[1]["time"]) or datetime.min.replace(tzinfo=timezone.utc), -pair[0]), reverse=True)
         cards = "".join(story_card_html(data, si, ii, item, lead_key) for ii, item in ordered)
         stream_parts.append(f'''<section class="stream-section" id="sec-{si}" aria-labelledby="sec-title-{si}" style="--section-accent:{SECTION_ACCENTS[si % len(SECTION_ACCENTS)]}"><div class="section-bar"><span class="section-index" aria-hidden="true">{si + 1:02d}</span><h2 id="sec-title-{si}">{esc(section["label"])}</h2><span class="section-count">{len(section["items"])} 条</span><span class="section-rule" aria-hidden="true"></span></div><div class="story-grid">{cards}</div></section>''')
     stream = "".join(stream_parts)
     canonical = SITE_URL + ("/latest.html" if is_latest else f"/report-{date_str}.html")
-    desc = f"生物医药晨报 {date_str} 刊：共 {total} 条产业动态、{sources} 个信息来源，按 {len(data['sections'])} 个主题编排。"
+    desc = f"生物医药晨报 {date_str} 刊：主晨报 {total} 条核心产业动态、{sources} 个信息来源，另有 {secondary_count} 条次级简报。"
 
     body = f'''{masthead_header(date_str, "today")}
   <main id="main" class="issue-main"><div class="container">
-      <header class="issue-head"><div><p class="eyebrow">Daily Briefing · Issue {date_str}</p><div class="issue-title-row"><h1 class="issue-title">今日晨报</h1><span class="issue-date-cn">{dt.month}月{dt.day}日 · {weekday(date_str)}</span></div><p class="issue-deck">本期梳理 {esc(format_window(data["window"]))}公开渠道中的创新药与生物医药动态，按{esc(section_labels)}等 {len(data["sections"])} 个主题编排。</p></div><div class="issue-facts" aria-label="本期数据"><div class="fact"><strong id="fact-total">{total}</strong><span>条产业动态</span></div><div class="fact"><strong id="fact-sources">{sources}</strong><span>个信息来源</span></div><div class="fact"><strong>{len(data["sections"])}</strong><span>个主题栏目</span></div></div></header>
+      <header class="issue-head"><div><p class="eyebrow">Daily Briefing · Issue {date_str}</p><div class="issue-title-row"><h1 class="issue-title">今日晨报</h1><span class="issue-date-cn">{dt.month}月{dt.day}日 · {weekday(date_str)}</span></div><p class="issue-deck">本期从 {esc(format_window(data["window"]))}公开信息中筛选主晨报 {total} 条，按{esc(section_labels)}等主题编排；另有 {secondary_count} 条进入次级简报。</p></div><div class="issue-facts" aria-label="本期数据"><div class="fact"><strong id="fact-total">{total}</strong><span>条主晨报</span></div><div class="fact"><strong id="fact-sources">{sources}</strong><span>个信息来源</span></div><div class="fact"><strong>{secondary_count}</strong><span>条次级简报</span></div></div></header>
       <section class="daily-feature-wrap" aria-label="本期重点"><div class="home-hero">{lead_article_html(lead, "daily")}<aside class="brief-panel" aria-labelledby="daily-highlights-title"><div class="panel-heading"><h2 id="daily-highlights-title">本期重点</h2><span>IN THIS ISSUE</span></div><div class="brief-list">{briefs_html(briefs)}</div></aside></div></section>
       <div class="edition-layout"><aside class="edition-sidebar" aria-label="晨报检索与目录"><div class="sidebar-block"><p class="sidebar-label" id="search-label">检索本期</p><div class="search-wrap">{FOCUS_ICON}<label class="visually-hidden" for="search-input">搜索标题、摘要、来源或关键词</label><input class="search-input" id="search-input" type="search" autocomplete="off" placeholder="搜索公司、药品、关键词" aria-describedby="search-hint"><button class="search-clear" id="search-clear" type="button" aria-label="清空搜索" hidden>×</button></div><p class="search-hint" id="search-hint">在本期 {total} 条信息中检索</p></div><div class="sidebar-block"><p class="sidebar-label">本期目录</p><nav class="outline-list" id="outline-list" aria-label="本期栏目前往">{outline}</nav></div><div class="sidebar-block favorites-block"><p class="sidebar-label">我的收藏</p><button class="favorite-filter" id="favorite-filter" type="button" aria-pressed="false"><span>只看收藏</span><span class="count" id="favorite-count">0</span></button><p class="favorite-note">收藏仅保存在当前浏览器，可随时取消。</p></div></aside>
-        <div class="stream-wrap"><div class="stream-head"><h2>本期全部内容</h2><div class="stream-status" id="stream-status" role="status" aria-live="polite">共 {total} 条，按主题编排</div></div><p class="ai-note">{INFO_ICON}<span>阅读提示：以下中文速览由 AI 辅助生成，用于快速筛选信息，可能存在遗漏或误译。药物阶段、临床结果、交易金额与监管状态请以来源原文为准。</span></p><div class="empty-state" id="empty-state" role="status"><strong id="empty-title">没有找到匹配内容</strong><span id="empty-copy">试试更短的关键词，或清除搜索条件。</span></div><div id="edition-stream">{stream}</div></div></div>
+        <div class="stream-wrap"><div class="stream-head"><h2>主晨报</h2><div class="stream-status" id="stream-status" role="status" aria-live="polite">共 {total} 条，按主题编排</div></div><p class="ai-note">{INFO_ICON}<span>阅读提示：主晨报与次级简报由编辑分级规则 v1 分流，原始采集数据不改。中文速览由 AI 辅助生成，可能存在遗漏或误译；药物阶段、临床结果、交易金额与监管状态请以来源原文为准。</span></p><div class="empty-state" id="empty-state" role="status"><strong id="empty-title">没有找到匹配内容</strong><span id="empty-copy">试试更短的关键词，或清除搜索条件。</span></div><div id="edition-stream">{stream}</div>{secondary_html(secondary)}</div></div>
     </div></main>
-  {site_footer(date_str, total)}
+  {site_footer(date_str, total, secondary_count)}
   <script src="assets/site.js" defer></script>'''
     structured = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"生物医药晨报 {date_str}", "url": canonical, "datePublished": date_str, "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "生物医药晨报", "url": SITE_URL + "/"}}
     return html_document(f"今日晨报｜生物医药晨报 · {date_str}", desc, canonical, body, structured)
@@ -544,9 +563,11 @@ def render_archive(meta: dict[str, Any]) -> str:
             if not re.fullmatch(r"report-\d{4}-\d{2}-\d{2}\.html", file_name):
                 raise BuildError(f"存档 {date_str} 的 file 字段不合法: {file_name!r}")
             total = int(entry.get("total", 0))
+            secondary = int(entry.get("secondary", 0))
+            count_line = f"主晨报 {total} 条" + (f" · 次级简报 {secondary} 条" if "secondary" in entry else "")
             day_weekday = clean(entry.get("weekday")) or weekday(date_str)
             is_current = date_str == latest_date
-            rows.append(f'<a class="archive-row{" is-current" if is_current else ""}" href="{esc(file_name)}" aria-label="{esc(date_str + " " + day_weekday + "，收录 " + str(total) + " 条")}"><span class="archive-date"><span>{dt:%m.%d}</span><small>{esc(day_weekday)}</small></span><span class="archive-info"><strong>{dt.year}年{dt.month}月{dt.day}日 · 每日晨报</strong><span>本期收录 {total} 条公开信息</span></span><span class="archive-action">{"阅读本期" if is_current else "查看当期"} {ARROW_ICON}</span></a>')
+            rows.append(f'<a class="archive-row{" is-current" if is_current else ""}" href="{esc(file_name)}" aria-label="{esc(date_str + " " + day_weekday + "，" + count_line)}"><span class="archive-date"><span>{dt:%m.%d}</span><small>{esc(day_weekday)}</small></span><span class="archive-info"><strong>{dt.year}年{dt.month}月{dt.day}日 · 每日晨报</strong><span>{count_line}</span></span><span class="archive-action">{"阅读本期" if is_current else "查看当期"} {ARROW_ICON}</span></a>')
         month_html.append(f'<section class="archive-month" aria-labelledby="month-{month_key}"><div class="archive-month-head"><h2 id="month-{month_key}">{year}年{int(month)}月</h2><span>{len(month_dates)} 期</span></div>{"".join(rows)}</section>')
     latest_dt = parse_date(latest_date)
     body = f'''{masthead_header(latest_date, "archive")}
@@ -588,14 +609,16 @@ def load_overrides(path: Path | None) -> dict[str, Any]:
     return data if isinstance(data, dict) else {}
 
 
-def build(data: dict[str, Any], out_dir: Path, overrides: dict[str, Any] | None = None) -> dict[str, Any]:
+def build(data: dict[str, Any], out_dir: Path, overrides: dict[str, Any] | None = None, manual: dict[str, Any] | None = None) -> dict[str, Any]:
     validate_data(data)
     out_dir = out_dir.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     overrides = overrides or {}
     date_str = data["reportDate"]
-    rows = flatten(data)
+    view, secondary, stats = editorial.editorial_view(data, editorial.load_manual() if manual is None else manual)
+    rows = flatten(view)
     total = len(rows)
+    secondary_count = len(secondary)
 
     report = render_report(data, overrides, is_latest=False)
     latest = render_report(data, overrides, is_latest=True)
@@ -611,7 +634,7 @@ def build(data: dict[str, Any], out_dir: Path, overrides: dict[str, Any] | None 
         except Exception as exc:
             raise BuildError(f"现有 archive_meta.json 无法读取，拒绝覆盖: {exc}") from exc
     report_name = f"report-{date_str}.html"
-    meta[date_str] = {"file": report_name, "total": total, "weekday": weekday(date_str), "renderer": EDITORIAL_VERSION}
+    meta[date_str] = {"file": report_name, "total": total, "secondary": secondary_count, "filtered_out": stats.get("drop", 0), "weekday": weekday(date_str), "renderer": EDITORIAL_VERSION}
     archive = render_archive(meta)
 
     atomic_write(out_dir / report_name, report)
@@ -639,7 +662,7 @@ def build(data: dict[str, Any], out_dir: Path, overrides: dict[str, Any] | None 
     latest_text = (out_dir / "latest.html").read_text(encoding="utf-8")
     if date_str not in latest_text or "data-pipeline" in latest_text or "ms-badge" in latest_text:
         raise BuildError("latest.html 未通过版本或内容校验")
-    return {"date": date_str, "total": total, "sources": source_count(rows), "archive_count": len(meta), "out_dir": str(out_dir)}
+    return {"date": date_str, "total": total, "secondary": secondary_count, "sources": source_count(rows), "archive_count": len(meta), "out_dir": str(out_dir)}
 
 
 def main(argv: list[str] | None = None) -> int:
