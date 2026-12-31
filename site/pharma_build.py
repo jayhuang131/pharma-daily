@@ -1,657 +1,664 @@
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""读取 pharma_final.json，渲染「生物医药创新药晨报」独立网站：
-  1) index.html         —— 站点首页（Landing：简介 / 数据源 / 同步设置 / 入口）
-  2) latest.html        —— 最新一期晨报（带收藏 + 跨设备同步）
-  3) archive.html       —— 历史存档（按日期列出全部日报）
-  4) report-<date>.html —— 各期日报（供存档直链）
-  并维护 archive_meta.json。无外部资源（除可选的 config.js 同步地址）。
+"""生物医药晨报 v2 静态站点生成器。
+
+输入仍是原流水线生成的 pharma_final.json，输出：
+  index.html / latest.html / archive.html / report-YYYY-MM-DD.html
+  archive_meta.json / weekly.html（兼容旧地址的跳转页）
+
+设计约束：
+  * 只用 Python 标准库，可由原 auto_build.py 直接调用。
+  * 内容直接写入 HTML，不依赖浏览器执行脚本才看得见新闻。
+  * 所有外部文本统一转义；外部链接仅允许 http/https。
+  * 不生成同步令牌界面，不把运行指标展示给读者。
 """
-import json, os, sys, shutil
-from datetime import datetime
 
-WD = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
+from __future__ import annotations
 
-CSS = r'''
-  :root{
-    --bg:#0b0f17; --bg2:#0e131d; --card:#151b27; --line:#263041;
-    --text:#e8edf5; --muted:#9aa7bd; --faint:#6b7689;
-    --accent:#34d399; --accent2:#22d3ee; --chip:#1e2a3d; --chiptext:#7dd3c0; --gold:#fbbf24;
-    --bodybg:radial-gradient(1200px 600px at 70% -10%, #122031 0%, #0b0f17 55%);
-    --navbg:rgba(11,15,23,.9); --navbg2:rgba(11,15,23,.85);
-    --tint-reg:#1b2220; --tint-deal:#151d24; --tint-policy:#171720;
-    --sumtext:#dbe3ee;
-    --serif:"Noto Serif SC","Songti SC","SimSun","STSong",serif;
-  }
-  html[data-theme="light"]{
-    --bg:#f6f8fb; --bg2:#eef2f7; --card:#ffffff; --line:#e2e8f0;
-    --text:#0f172a; --muted:#475569; --faint:#94a3b8;
-    --accent:#0d9488; --accent2:#0891b2; --chip:#e8f1f0; --chiptext:#0f766e; --gold:#b45309;
-    --bodybg:radial-gradient(1200px 600px at 70% -10%, #e6f0f5 0%, #f6f8fb 55%);
-    --navbg:rgba(255,255,255,.92); --navbg2:rgba(255,255,255,.88);
-    --tint-reg:#fffaf0; --tint-deal:#f0f9ff; --tint-policy:#f5f3ff;
-    --sumtext:#334155;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bodybg) fixed;
-    color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-    line-height:1.6; -webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px 60px}
-  /* 站点顶栏 */
-  .sitenav{position:sticky;top:0;z-index:30;background:var(--navbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .sitenav .inner{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
-  .sitenav .brand{font-weight:800;font-size:16px;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:7px}
-  .sitenav .brand .badge{font-size:18px}
-  .sitenav a.navlink{font-size:14px;color:var(--muted);text-decoration:none;transition:.15s}
-  .sitenav a.navlink:hover,.sitenav a.navlink.active{color:var(--accent)}
-  .sitenav .spacer{flex:1}
-  .favToggle{cursor:pointer;font-size:13px;color:var(--muted);border:1px solid var(--line);background:transparent;padding:6px 12px;border-radius:999px;transition:.15s}
-  .favToggle:hover{color:var(--text);border-color:var(--gold)}
-  .favToggle.on{color:#0b0f17;background:var(--gold);border-color:var(--gold);font-weight:700}
-  .favCount{font-size:12.5px;color:var(--faint)}
-  /* 首页 */
-  .hero{padding:54px 0 26px}
-  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);
-    border:1px solid var(--line);background:rgba(52,211,153,.08);padding:5px 12px;border-radius:999px}
-  .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
-  h1{font-family:var(--serif);font-size:38px;line-height:1.2;margin:18px 0 10px;font-weight:700;letter-spacing:.5px}
-  h1 .hl{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{color:var(--muted);font-size:16px;max-width:640px}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-  .btn{font-size:15px;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:12px;transition:.18s;display:inline-flex;align-items:center;gap:8px}
-  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#06231b}
-  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(52,211,153,.25)}
-  .btn.ghost{border:1px solid var(--line);color:var(--text)}
-  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px}
-  .panel{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:22px}
-  .panel h3{font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-  .panel p,.panel li{color:var(--muted);font-size:14px}
-  .panel ul{margin:8px 0 0 18px}
-  .channels{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .channels span{font-size:12px;color:var(--chiptext);background:var(--chip);border:1px solid #2c3a4f;border-radius:999px;padding:4px 11px}
-  /* 同步设置 */
-  .syncbox{margin-top:14px}
-  .syncrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-  .syncrow input{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font-size:14px}
-  .syncrow input:focus{outline:none;border-color:var(--accent)}
-  .syncrow button{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:10px;padding:10px 16px;font-size:14px;transition:.15s}
-  .syncrow button:hover{border-color:var(--accent);color:var(--accent)}
-  .syncrow button.save{background:var(--accent);color:#06231b;border-color:var(--accent);font-weight:700}
-  .syncstatus{margin-top:10px;font-size:13px;color:var(--faint)}
-  .syncstatus.ok{color:var(--accent)}
-  .syncstatus.err{color:#f87171}
-  code{background:#0c1320;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px;color:var(--chiptext)}
-  /* channel-stats (首页管道面板) */
-  .src-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:12px}
-  .src-item{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-  .src-item .sn{font-size:13px;color:var(--muted)}
-  .src-item .sc{font-size:15px;font-weight:700;color:var(--accent)}
-  /* 晨报页 */
-  .sub2{color:var(--muted);font-size:15px}
-  .sub2 b{color:var(--text)}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
-  .stat{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:18px 16px}
-  .stat .n{font-size:30px;font-weight:800;color:var(--accent)}
-  .stat .l{font-size:13px;color:var(--muted);margin-top:4px}
-  .nav{position:sticky;top:57px;z-index:20;background:var(--navbg2);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:8px}
-  .nav .inner{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .nav a{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:999px;transition:.15s;white-space:nowrap}
-  .nav a:hover{color:var(--text);border-color:var(--accent);background:rgba(52,211,153,.08)}
-  .nav a .c{color:var(--accent);font-weight:700;margin-left:5px}
-  .nav .spacer{flex:1}
-  .backlink{font-size:13px;color:var(--accent2);text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
-  .backlink:hover{border-color:var(--accent2)}
-  section{padding-top:38px;scroll-margin-top:120px}
-  .sec-head{display:flex;align-items:baseline;gap:12px;border-left:4px solid var(--accent);padding-left:14px;margin-bottom:18px}
-  .sec-head h2{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.5px}
-  .sec-head .cnt{font-size:13px;color:var(--faint)}
-  .empty{color:var(--faint);font-size:14px;border:1px dashed var(--line);border-radius:12px;padding:18px;background:rgba(255,255,255,.02)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-  .card{position:relative;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:.18s;overflow:hidden}
-  .card:hover{transform:translateY(-3px);border-color:#3a4a63;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-  .card .idx{position:absolute;top:12px;right:14px;font-size:13px;font-weight:800;color:var(--muted);background:rgba(148,163,184,.08);border:1px solid rgba(148,163,184,.2);border-radius:8px;padding:1px 8px;min-width:30px;text-align:center}
-  .card h3{font-size:14px;font-weight:600;line-height:1.5;padding-right:42px;color:var(--muted)}
-  /* 监管审批里程碑高亮 */
-  .card.regulatory{border-left:3px solid var(--gold);background:linear-gradient(180deg,var(--tint-reg),var(--bg2))}
-  .card.regulatory:hover{border-left-color:#f59e0b}
-  .card.regulatory .idx{background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.3);color:var(--gold)}
-  .card.regulatory .milestone{display:inline-flex;align-items:center;gap:4px;
-    font-size:11px;color:var(--gold);border:1px solid rgba(251,191,36,.25);
-    background:rgba(251,191,36,.08);border-radius:999px;padding:2px 8px;margin-left:6px}
-  .card.regulatory .milestone::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold)}
-  /* 头条卡：每个版块首条跨两列，大标题 + 大摘要 */
-  .card.lead{grid-column:span 2;padding:24px 26px}
-  .card.lead h3{font-size:21px;font-weight:800;color:var(--text);line-height:1.3;padding-right:60px}
-  .card.lead .summary{font-size:16.5px;color:var(--text);line-height:1.7}
-  /* 首页数据源 chips（紧凑，不再一行一个） */
-  .src-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .src-chip{font-size:12.5px;color:var(--muted);background:var(--chip);border:1px solid #2c3a4f;border-radius:999px;padding:5px 11px;display:inline-flex;align-items:center;gap:6px}
-  .src-chip b{color:var(--accent);font-weight:700}
-  /* 亮/暗切换 */
-  .themeToggle{cursor:pointer;font-size:15px;line-height:1;color:var(--muted);border:1px solid var(--line);background:transparent;padding:5px 10px;border-radius:999px;transition:.15s}
-  .themeToggle:hover{color:var(--text);border-color:var(--accent)}
-  /* 分类色图例 */
-  .legend{display:flex;gap:16px;margin-top:12px;font-size:12px;color:var(--faint)}
-  .legend .lg{display:inline-flex;align-items:center;gap:6px}
-  .legend .lg::before{content:'';width:10px;height:10px;border-radius:3px}
-  .legend .gold::before{background:var(--gold)}
-  .legend .blue::before{background:#38bdf8}
-  .legend .purple::before{background:#818cf8}
-  /* 里程碑徽章 */
-  .ms-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:-4px;margin-bottom:2px}
-  .ms-badge{font-size:11px;font-weight:600;border-radius:999px;padding:2px 9px;line-height:1.5}
-  .ms-badge.ph3{color:#c084fc;background:rgba(192,132,252,.12);border:1px solid rgba(192,132,252,.3)}
-  .ms-badge.ph2{color:#60a5fa;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.3)}
-  .ms-badge.ph1{color:#94a3b8;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.3)}
-  .ms-badge.ft{color:var(--gold);background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3)}
-  .ms-badge.bt{color:#f59e0b;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3)}
-  .ms-badge.ok{color:var(--accent);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3)}
-  .ms-badge.deal{color:#38bdf8;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3)}
-  .ms-badge.ipo{color:#f472b6;background:rgba(244,114,182,.12);border:1px solid rgba(244,114,182,.3)}
-  /* 交易速览卡片 */
-  .card.deal{border-left:3px solid #38bdf8;background:linear-gradient(180deg,var(--tint-deal),var(--bg2))}
-  .card.deal:hover{border-left-color:#60a5fa}
-  .card.deal .idx{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.25);color:#38bdf8}
-  /* 政策追踪卡片 */
-  .card.policy{border-left:3px solid #818cf8;background:linear-gradient(180deg,var(--tint-policy),var(--bg2))}
-  .card.policy:hover{border-left-color:#a5b4fc}
-  .card.policy .idx{background:rgba(129,140,248,.12);border-color:rgba(129,140,248,.25);color:#818cf8}
-  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-  .chip{font-size:12px;color:var(--chiptext);background:var(--chip);border:1px solid #2c3a4f;border-radius:999px;padding:3px 10px}
-  .time{font-size:12px;color:var(--faint)}
-  .summary{font-size:15px;color:var(--sumtext);flex:1;line-height:1.65}
-  .foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .more{font-size:13px;color:var(--accent);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:4px}
-  .more:hover{gap:8px}
-  .fav{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--faint);font-size:18px;line-height:1;border-radius:9px;width:34px;height:30px;transition:.15s}
-  .fav:hover{color:var(--gold);border-color:var(--gold)}
-  .fav.active{color:var(--gold);border-color:var(--gold);background:rgba(251,191,36,.1)}
-  footer{margin-top:46px;border-top:1px solid var(--line);padding-top:20px;color:var(--faint);font-size:13px}
-  footer b{color:var(--muted)}
-  footer .note{margin-top:8px;font-size:12.5px;line-height:1.7}
-  footer .src{margin-top:10px;font-size:12.5px}
-  footer .src a{color:var(--chiptext);text-decoration:none;border-bottom:1px dotted #2c3a4f}
-  /* archive index */
-  .arc-item{display:flex;align-items:center;gap:16px;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;text-decoration:none;transition:.15s}
-  .arc-item:hover{border-color:var(--accent);transform:translateX(4px)}
-  .arc-item .d{font-size:20px;font-weight:800;color:var(--text);min-width:130px}
-  .arc-item .w{font-size:13px;color:var(--faint);min-width:48px}
-  .arc-item .t{font-size:13px;color:var(--muted);flex:1}
-  .badge-now{font-size:11.5px;color:#0b0f17;background:var(--accent);border-radius:999px;padding:2px 9px;font-weight:700}
-  .arc-item .go{color:var(--accent);font-weight:700}
-  @media (max-width:560px){
-    h1{font-size:27px}
-    .grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.card.lead{grid-column:span 1}
-    .arc-item .d{min-width:0;font-size:17px}
-    .nav{top:57px}
-    .cta{flex-direction:column}
-    .cta .btn{justify-content:center;text-align:center}
-    .syncrow{flex-direction:column}.syncrow input{min-width:auto}
-    .src-stats{grid-template-columns:1fr}
-    .sitenav .inner{gap:10px;flex-wrap:wrap}
-  }
-'''
+import argparse
+import html
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+from collections import OrderedDict
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlparse
 
-# 配置脚本：可被部署者改成自己的同步后端地址；也为首页 UI 提供默认值
-CONFIG_JS = r'''
-// 跨设备同步后端地址：留空则自动尝试同源 /api/favs，失败回退浏览器本地。
-// 部署到公开网址时，把下面改成你的同步服务地址（需公网可达，如 http://your-server:8000）。
-window.__SYNC_API__ = "";
-'''
 
-# ---- 同步地址解析 + 收藏逻辑（所有页面共用）----
-SYNC_CFG_JS = r'''
-// 同步地址 / 令牌：优先 config.js，其次首页 UI 存在 localStorage 的值
-(function(){
-  try{
-    window.__SYNC_API__=(localStorage.getItem('pharma_sync_api')||window.__SYNC_API__||'').trim();
-    window.__SYNC_TOKEN__=(localStorage.getItem('pharma_sync_token')||window.__SYNC_TOKEN__||'').trim();
-  }catch(e){}
-})();
-function apiBase(){var s=(window.__SYNC_API__||'').trim();return s?s.replace(/\/+$/,''):'';}
-function favApi(){var b=apiBase();return b?b+'/api/favs':'/api/favs';}
-function favHeaders(json){var h={};if(json)h['Content-Type']='application/json';
-  if(window.__SYNC_TOKEN__)h['X-Fav-Token']=window.__SYNC_TOKEN__;return h;}
-'''
+ROOT = Path(__file__).resolve().parent
+ASSET_SOURCE = ROOT / "assets"
+SITE_URL = "https://pharmadaily.cloud"
+EDITORIAL_VERSION = "2"
+_WARNED: set[str] = set()
 
-FAV_JS = r'''
-const FAV_KEY='pharma_favs';
-let FAVS=[];        // [{url,title,section,ts}]
-let SERVER=false;   // 是否连上同步服务（跨设备共享）
-let FAV_ONLY=false;
-function lsLoad(){try{return JSON.parse(localStorage.getItem(FAV_KEY))||[]}catch(e){return[]}}
-function lsSave(a){try{localStorage.setItem(FAV_KEY,JSON.stringify(a))}catch(e){}}
-async function loadFavs(){
-  if(!apiBase()){FAVS=lsLoad();SERVER=false;return;}   // 未配置后端 -> 本地
-  try{const r=await fetch(favApi(),{cache:'no-store',headers:favHeaders(false)});
-    if(r.ok){FAVS=await r.json();SERVER=true;return;}}catch(e){}
-  FAVS=lsLoad();SERVER=false;                          // 后端不可达 -> 本地回退
+WEEKDAYS = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
+MONTHS_EN = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+SECTION_ACCENTS = ["#bf5a43", "#0d6d65", "#a66a21", "#356688", "#557d54", "#6d5a90", "#8d6039", "#377783"]
+
+# 只影响首页“主头条／本期重点”的候选排序，不删除全文流里的任何条目。
+# 首页位置很稀缺，行情播客、基金份额、品牌榜单、与医药无关的消费电子 IPO
+# 不应仅因发布时间最新就占据重点位；后续仍可在全文流中查阅。
+_EXCLUDE_FROM_PICKS = re.compile(
+    r"\betf\b|基金份额|重仓股|基金提醒|基金持仓|股价|市值管理|股东回报|股票估值|"
+    r"\bstock\b|fell while sales rose|still looks pricey|"
+    r"oura|智能戒指|品牌竞争力|topgbr|荣登.*榜|榜单|获奖|银行贷款|拿到.*贷款|"
+    r"former hhs spokesperson.*joke|calls .*administration.*joke",
+    re.I,
+)
+_PROMO_TITLE = re.compile(r"攻克|直击|重磅|利好|就在刚刚|强强联合|入场券|王炸|炸裂|暴涨|暴跌|[!！]$")
+_SOURCE_PENALTY = {
+    "simply wall st": 30,
+    "yahoo finance": 30,
+    "证券之星": 35,
+    "搜狐网": 18,
+    "proactive financial news": 12,
+    "oncology nursing news": 8,
 }
-function isFav(u){return FAVS.some(f=>f.url===u);}
-function refreshCount(){const el=document.getElementById('favCount');
-  if(el)el.textContent='已收藏 '+FAVS.length+' 篇'+(SERVER?' · 已同步':' · 本地');}
-function paint(btn){const on=isFav(btn.dataset.url);
-  btn.classList.toggle('active',on);btn.textContent=on?'★':'☆';btn.title=on?'取消收藏':'收藏';}
-async function toggle(btn){
-  const u=btn.dataset.url,t=btn.dataset.title||'',s=btn.dataset.section||'';
-  if(SERVER){
-    try{
-      if(isFav(u))await fetch(favApi()+'?url='+encodeURIComponent(u),{method:'DELETE',headers:favHeaders(false)});
-      else await fetch(favApi(),{method:'POST',headers:favHeaders(true),
-        body:JSON.stringify({url:u,title:t,section:s,ts:Date.now()})});
-      const r=await fetch(favApi(),{cache:'no-store',headers:favHeaders(false)});
-      if(r.ok)FAVS=await r.json();
-    }catch(e){SERVER=false;}
-  }
-  if(!SERVER){
-    const i=FAVS.findIndex(f=>f.url===u);
-    if(i>=0)FAVS.splice(i,1);else FAVS.push({url:u,title:t,section:s,ts:Date.now()});
-    lsSave(FAVS);
-  }
-  document.querySelectorAll('.fav').forEach(b=>{if(b.dataset.url===u)paint(b);});
-  refreshCount();
-  if(FAV_ONLY)applyFilter();
-}
-function applyFilter(){
-  document.querySelectorAll('.card').forEach(c=>{
-    c.style.display=(!FAV_ONLY||isFav(c.dataset.url))?'':'none';
-  });
-  document.querySelectorAll('section[data-sec]').forEach(sec=>{
-    const any=[...sec.querySelectorAll('.card')].some(c=>c.style.display!=='none');
-    sec.style.display=any?'':'none';
-  });
-}
-document.addEventListener('click',e=>{
-  const btn=e.target.closest('.fav');
-  if(btn)toggle(btn);
-});
-document.addEventListener('DOMContentLoaded',async()=>{
-  await loadFavs();
-  document.querySelectorAll('.fav').forEach(paint);
-  refreshCount();
-  const tg=document.getElementById('favToggle');
-  if(tg)tg.addEventListener('click',()=>{FAV_ONLY=!FAV_ONLY;tg.classList.toggle('on',FAV_ONLY);
-    tg.textContent=FAV_ONLY?'★ 只看收藏':'☆ 只看收藏';applyFilter();});
-  // 首页同步设置
-  const inp=document.getElementById('syncUrl');
-  if(inp){
-    const tinp=document.getElementById('syncToken');
-    inp.value=window.__SYNC_API__||'';
-    if(tinp)tinp.value=window.__SYNC_TOKEN__||'';
-    const st=document.getElementById('syncStatus');
-    const save=document.getElementById('syncSave');
-    const clr=document.getElementById('syncClear');
-    function setStatus(t,cls){st.textContent=t;st.className='syncstatus '+(cls||'');}
-    if(window.__SYNC_API__)setStatus('当前同步地址：'+window.__SYNC_API__+(window.__SYNC_TOKEN__?'（已带令牌）':'')+'，已生效','ok');
-    else setStatus('未配置同步地址，收藏仅保存在本浏览器。填入你的同步服务地址即可跨设备共享。');
-    save.onclick=async()=>{
-      const v=inp.value.trim();
-      const tk=tinp?tinp.value.trim():'';
-      try{localStorage.setItem('pharma_sync_api',v);localStorage.setItem('pharma_sync_token',tk);}catch(e){}
-      window.__SYNC_API__=v;window.__SYNC_TOKEN__=tk;
-      if(!v){setStatus('已清除，收藏仅本浏览器保存。');await loadFavs();refreshCount();return;}
-      try{const r=await fetch(favApi(),{cache:'no-store',headers:favHeaders(false)});
-        if(r.ok){await loadFavs();refreshCount();setStatus('已连接同步服务：'+v+(tk?'（已带令牌）':''),'ok');}
-        else if(r.status===401)setStatus('已保存，但后端要求令牌校验失败(401)。请确认令牌填写正确，且后端 FAV_TOKEN 与之匹配。','err');
-        else setStatus('已保存，但连接测试返回 '+r.status+'，请确认地址可公网访问。','err');
-      }catch(e){setStatus('已保存，但无法连接（'+e.message+'）。请确认服务已启动且可公网访问。','err');}
-    };
-    clr.onclick=()=>{try{localStorage.removeItem('pharma_sync_api');localStorage.removeItem('pharma_sync_token');}catch(e){}window.__SYNC_API__='';window.__SYNC_TOKEN__='';inp.value='';if(tinp)tinp.value='';setStatus('已清除，收藏仅本浏览器保存。');};
-  }
-});
-'''
+
+EXTERNAL_ICON = (
+    '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true">'
+    '<path d="M6 3h7v7M13 3 5 11M11 9v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3" '
+    'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+)
+
+ARROW_ICON = (
+    '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true">'
+    '<path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" '
+    'stroke-linecap="round" stroke-linejoin="round"/></svg>'
+)
+
+BRAND_MARK = (
+    '<svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">'
+    '<rect width="48" height="48" rx="11" fill="#084c49"/>'
+    '<path d="M10 29a14 14 0 0 1 28 0" fill="#f5efe0"/>'
+    '<path d="M8 29h32" fill="none" stroke="#f5efe0" stroke-width="2.5" stroke-linecap="round"/>'
+    '<circle cx="34.5" cy="14" r="3" fill="#e99079"/></svg>'
+)
+
+BRAND_MARK_FOOTER = BRAND_MARK.replace('fill="#084c49"', 'fill="#0d6d65"')
+
+FOCUS_ICON = (
+    '<svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">'
+    '<circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.7"/>'
+    '<path d="m13 13 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+)
+
+INFO_ICON = (
+    '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true">'
+    '<circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/>'
+    '<path d="M10 9v5M10 6.2v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+)
+
+BOOKMARK_ICON = (
+    '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3.5h9a1 1 0 0 1 1 1V17l-5.5-3.2L4.5 17V4.5a1 1 0 0 1 1-1Z"/></svg>'
+)
 
 
-THEME_JS = r'''
-(function(){
-  var KEY='pharma_theme';
-  function apply(t){document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('themeToggle');if(b)b.textContent=(t==='light'?'🌙':'☀️');}
-  var q=new URLSearchParams(location.search).get('theme');
-  apply(q||localStorage.getItem(KEY)||'dark');
-  var b=document.getElementById('themeToggle');
-  if(b){b.addEventListener('click',function(){
-    var cur=(document.documentElement.getAttribute('data-theme')==='light')?'dark':'light';
-    apply(cur);try{localStorage.setItem(KEY,cur);}catch(e){}
-  });}
-})();
-'''
+class BuildError(RuntimeError):
+    """输入数据或输出校验失败。"""
 
-def site_nav(active, with_fav=False, with_search=False):
+
+def esc(value: Any) -> str:
+    return html.escape("" if value is None else str(value), quote=True)
+
+
+def clean(value: Any) -> str:
+    return re.sub(r"\s+", " ", str(value or "")).strip()
+
+
+def safe_url(value: Any) -> str:
+    raw = str(value or "").strip()
+    try:
+        parsed = urlparse(raw)
+        if parsed.scheme in ("http", "https") and parsed.netloc:
+            return raw
+    except ValueError:
+        pass
+    return "#"
+
+
+def parse_date(date_str: str) -> datetime:
+    try:
+        return datetime.strptime(date_str, "%Y-%m-%d")
+    except (TypeError, ValueError) as exc:
+        raise BuildError(f"reportDate 不是有效 YYYY-MM-DD 日期: {date_str!r}") from exc
+
+
+def parse_iso(value: Any) -> datetime | None:
+    raw = str(value or "").strip()
+    if not raw:
+        return None
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        return dt if dt.tzinfo is not None else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def format_beijing(value: Any) -> str:
+    dt = parse_iso(value)
+    if dt is None:
+        return "时间未标注"
+    bj = dt.astimezone(timezone(timedelta(hours=8)))
+    return f"{bj.month}月{bj.day}日 {bj.hour:02d}:{bj.minute:02d}"
+
+
+def format_window(window: str) -> str:
+    parts = re.split(r"\s*[~～至]\s*", str(window or "").strip())
+    if len(parts) == 2:
+        try:
+            a = datetime.strptime(parts[0], "%Y-%m-%d")
+            b = datetime.strptime(parts[1], "%Y-%m-%d")
+            if a.year == b.year:
+                return f"{a.month} 月 {a.day} 日至 {b.month} 月 {b.day} 日"
+        except ValueError:
+            pass
+    return str(window or "本期")
+
+
+def has_han(value: str) -> bool:
+    return bool(re.search(r"[\u3400-\u9fff]", value))
+
+
+def weekday(date_str: str) -> str:
+    return WEEKDAYS[parse_date(date_str).weekday()]
+
+
+def validate_data(data: Any) -> None:
+    if not isinstance(data, dict):
+        raise BuildError("输入 JSON 顶层必须是对象")
+    date_str = data.get("reportDate")
+    parse_date(date_str)
+    if not isinstance(data.get("window"), str) or not data["window"].strip():
+        raise BuildError("缺少 window 数据窗口")
+    sections = data.get("sections")
+    if not isinstance(sections, list) or not sections:
+        raise BuildError("sections 必须是非空数组")
+    seen = set()
+    total = 0
+    for si, section in enumerate(sections):
+        if not isinstance(section, dict) or not clean(section.get("label")):
+            raise BuildError(f"sections[{si}] 缺少 label")
+        items = section.get("items")
+        if not isinstance(items, list):
+            raise BuildError(f"sections[{si}].items 必须是数组")
+        for ii, item in enumerate(items):
+            where = f"sections[{si}].items[{ii}]"
+            if not isinstance(item, dict):
+                raise BuildError(f"{where} 必须是对象")
+            for field in ("title", "source", "summary", "url", "time"):
+                if not clean(item.get(field)):
+                    raise BuildError(f"{where} 缺少 {field}")
+            if safe_url(item.get("url")) == "#":
+                raise BuildError(f"{where}.url 不是 http/https 链接: {item.get('url')!r}")
+            if parse_iso(item.get("time")) is None:
+                raise BuildError(f"{where}.time 不是有效 ISO 时间: {item.get('time')!r}")
+            url = clean(item.get("url"))
+            if url in seen:
+                raise BuildError(f"{where} 与本期其他条目 URL 重复: {url[:100]}")
+            seen.add(url)
+            total += 1
+    if total == 0:
+        raise BuildError("本期没有任何条目，拒绝覆盖已有站点")
+
+
+def flatten(data: dict[str, Any]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for si, section in enumerate(data["sections"]):
+        label = clean(section["label"])
+        for ii, raw in enumerate(section["items"]):
+            item = dict(raw)
+            item.update(
+                {
+                    "key": f"{si}-{ii}",
+                    "sectionIndex": si,
+                    "sectionLabel": label,
+                    "origIndex": ii,
+                }
+            )
+            rows.append(item)
+    return rows
+
+
+def _match_item(rows: list[dict[str, Any]], rule: dict[str, Any]) -> dict[str, Any] | None:
+    prefix = clean(rule.get("match_title_prefix"))
+    exact_url = str(rule.get("match_url") or "").strip()
+    for row in rows:
+        if exact_url and row["url"] == exact_url:
+            return row
+        if prefix and str(row["title"]).startswith(prefix):
+            return row
+    return rows[0] if rule.get("match_index") == 0 else None
+
+
+def _warn_once(message: str) -> None:
+    if message not in _WARNED:
+        _WARNED.add(message)
+        print("[editorial] " + message, file=sys.stderr)
+
+
+def _pick_quality(row: dict[str, Any]) -> int:
+    """自动编排的保守降权；只用于挑首页位置，不是对事实的判定。"""
+    penalty = _SOURCE_PENALTY.get(clean(row.get("source")).lower(), 0)
+    if _PROMO_TITLE.search(clean(row.get("title"))):
+        penalty += 8
+    return -penalty
+
+
+def _pick_display(item: dict[str, Any], rule: dict[str, Any] | None = None) -> dict[str, Any]:
+    rule = rule or {}
+    display_title = clean(rule.get("title")) or clean(item["title"])
+    lines = rule.get("title_lines")
+    if lines is not None:
+        if not isinstance(lines, list) or not lines or any(not clean(x) for x in lines):
+            lines = None
+        else:
+            lines = [clean(x) for x in lines]
+    return {
+        "item": item,
+        "title": display_title,
+        "title_lines": lines,
+        "accent": clean(rule.get("accent")) or None,
+        "summary": clean(rule.get("summary")) or clean(item["summary"]),
+        "category": clean(rule.get("category")) or clean(item["sectionLabel"]),
+        "curated": bool(rule),
+    }
+
+
+def choose_picks(data: dict[str, Any], rows: list[dict[str, Any]], overrides: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """返回主头条与三条以内导读。
+
+    没有人工编辑稿时，按前端生成器已有的主题顺序，每个主题取最新一条，
+    只调整展示顺序，不自动改写标题、不下医学结论。
+    """
+    by_section: OrderedDict[int, list[dict[str, Any]]] = OrderedDict()
+    for row in rows:
+        by_section.setdefault(row["sectionIndex"], []).append(row)
+    ordered: list[dict[str, Any]] = []
+    for section_rows in by_section.values():
+        eligible = [row for row in section_rows if not _EXCLUDE_FROM_PICKS.search(clean(row.get("title")) + " " + clean(row.get("summary")))]
+        candidates = eligible or section_rows  # 整栏都被降权时仍要能出刊，不让首页空白
+        candidates.sort(
+            key=lambda row: (
+                _pick_quality(row),
+                parse_iso(row["time"]) or datetime.min.replace(tzinfo=timezone.utc),
+            ),
+            reverse=True,
+        )
+        ordered.append(candidates[0])
+    eligible_urls = {
+        row["url"] for row in rows
+        if not _EXCLUDE_FROM_PICKS.search(clean(row.get("title")) + " " + clean(row.get("summary")))
+    }
+    ordered.extend(row for row in rows if row["url"] in eligible_urls and row not in ordered)
+
+    date_overrides = overrides.get(data["reportDate"], {}) if isinstance(overrides, dict) else {}
+    lead_rule = date_overrides.get("lead") if isinstance(date_overrides, dict) else None
+    if isinstance(lead_rule, dict):
+        matched = _match_item(rows, lead_rule)
+        if matched is None:
+            _warn_once(f"{data['reportDate']} 主头条未匹配，使用自动选择")
+            lead = _pick_display(ordered[0])
+        else:
+            lead = _pick_display(matched, lead_rule)
+    else:
+        lead = _pick_display(ordered[0])
+
+    briefs: list[dict[str, Any]] = []
+    brief_rules = date_overrides.get("briefs") if isinstance(date_overrides, dict) else None
+    if isinstance(brief_rules, list):
+        for rule in brief_rules[:3]:
+            if not isinstance(rule, dict):
+                continue
+            matched = _match_item(rows, rule)
+            if matched is None:
+                _warn_once(f"{data['reportDate']} 导读 {rule.get('match_title_prefix', '')!r} 未匹配，忽略")
+                continue
+            if matched["url"] == lead["item"]["url"]:
+                continue
+            briefs.append(_pick_display(matched, rule))
+    else:
+        for item in ordered:
+            if item["sectionIndex"] == lead["item"]["sectionIndex"]:
+                continue
+            if len(briefs) >= 3:
+                break
+            briefs.append(_pick_display(item))
+        for item in ordered:
+            if len(briefs) >= 3:
+                break
+            if item["url"] != lead["item"]["url"] and all(x["item"]["url"] != item["url"] for x in briefs):
+                briefs.append(_pick_display(item))
+    return lead, briefs
+
+
+def masthead_header(date_str: str, active: str) -> str:
+    dt = parse_date(date_str)
+    if active == "home":
+        cta_href, cta_label = "latest.html", "阅读本期晨报"
+    elif active == "today":
+        cta_href, cta_label = "archive.html", "查看往期存档"
+    else:
+        cta_href, cta_label = "latest.html", "阅读本期晨报"
     links = [
         ("index.html", "首页", "home"),
         ("latest.html", "今日晨报", "today"),
-        ("archive.html", "历史存档", "archive"),
-        ("weekly.html", "本周周报", "weekly"),
+        ("archive.html", "往期存档", "archive"),
+        ("index.html#about", "关于晨报", "about"),
     ]
-    nav = '<nav class="sitenav"><div class="inner">'
-    nav += '<a class="brand" href="index.html"><span class="badge">💊</span> 生物医药晨报</a>'
+    nav = []
     for href, label, key in links:
-        cls = "navlink" + (" active" if key == active else "")
-        nav += f'<a class="{cls}" href="{href}">{label}</a>'
-    nav += '<span class="spacer"></span>'
-    if with_search:
-        nav += ('<input type="text" id="searchBox" placeholder="搜索标题/公司/药品..." '
-                'style="background:var(--bg);border:1px solid var(--line);color:var(--text);'
-                'border-radius:8px;padding:6px 14px;font-size:13px;width:200px;margin-right:8px" '
-                'oninput="doSearch(this.value)">')
-    if with_fav:
-        nav += ('<button class="favToggle" id="favToggle">☆ 只看收藏</button>'
-                '<span class="favCount" id="favCount">已收藏 0 篇</span>')
-    nav += '<button class="themeToggle" id="themeToggle" title="切换亮/暗">☀️</button>'
-    nav += '</div></nav>'
-    return nav
+        current = ' aria-current="page"' if key == active else ""
+        nav.append(f'<a class="nav-link" href="{href}"{current}>{label}</a>')
+    edition = f"{dt:%Y.%m.%d} · 每日版" if active != "archive" else "ARCHIVE · " + str(dt.year)
+    return f'''<a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="utility-bar"><div class="container utility-inner"><span>{dt.year}年{dt.month}月{dt.day}日 · {weekday(date_str)} · 北京时间</span><span class="utility-right">创新药与生物医药产业 · 每日晨间简报</span></div></div>
+  <header class="masthead"><div class="container masthead-inner">
+    <a class="brand" href="index.html" aria-label="生物医药晨报首页">{BRAND_MARK}<span class="brand-copy"><span class="brand-cn">生物医药晨报</span><span class="brand-en">Biopharma Daily Brief</span></span></a>
+    <div class="masthead-side"><span class="masthead-line">读懂创新药的下一步</span><a class="header-cta" href="{cta_href}">{cta_label} {ARROW_ICON}</a></div>
+  </div></header>
+  <nav class="primary-nav" aria-label="主导航"><div class="container nav-inner">{''.join(nav)}<span class="nav-spacer"></span><span class="nav-edition">{edition}</span></div></nav>'''
 
 
-def page_head(title, css_extra=""):
-    return (f'<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="UTF-8">\n'
-            f'<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
-            f'<title>{title}</title>\n<script src="config.js"></script>\n'
-            f'<script>try{{var q=new URLSearchParams(location.search).get("theme");document.documentElement.setAttribute("data-theme",q||localStorage.getItem("pharma_theme")||"dark");}}catch(e){{}}</script>\n'
-            f'<style>{CSS}{css_extra}</style>\n</head>\n<body>\n')
+def site_footer(date_str: str, total: int) -> str:
+    return f'''<footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="brand" href="index.html" aria-label="生物医药晨报首页">{BRAND_MARK_FOOTER}<span class="brand-copy"><span class="brand-cn">生物医药晨报</span><span class="brand-en">Biopharma Daily Brief</span></span></a><p class="footer-tagline">创新药与生物医药产业每日简报。以公开信息为起点，为产业观察提供清晰入口。</p></div>
+      <div><p class="footer-title">快速导航</p><div class="footer-links"><a href="index.html">首页</a><a href="latest.html">今日晨报</a><a href="archive.html">往期存档</a><a href="index.html#about">关于晨报</a></div></div>
+      <div class="footer-disclosure-wrap"><p class="footer-title">内容说明</p><p class="footer-disclosure">本站聚合公开来源并作中文摘要，不代替原始披露。AI 辅助摘要可能存在延迟或误差，请以来源原文为准。内容仅供产业信息参考，不构成医疗、投资或法律建议。</p></div>
+    </div>
+    <div class="container footer-bottom"><span>© {parse_date(date_str).year} 生物医药晨报</span><span>{date_str} 刊 · 共 {total} 条</span></div>
+  </footer>'''
 
 
-def page_foot(note=""):
-    return (f'<footer><div>本站为生物医药 / 创新药行业资讯聚合演示，数据来自公开权威渠道，仅供参考，不构成投资建议。</div>'
-            f'{("<div class=\"note\">"+note+"</div>") if note else ""}'
-            f'</footer>\n</body>\n</html>')
-
-
-def render_home(data):
-    date = data["reportDate"]
-    total = sum(len(s["items"]) for s in data["sections"])
-    channels = data.get("channels", [])
-    note = data.get("sourceNote", "")
-    ch_html = "".join(f"<span>{c['name']}</span>" for c in channels)
-    # 按来源统计条数
-    src_cnt = {}
-    for sec in data["sections"]:
-        for it in sec["items"]:
-            src = it.get("source", "未知")
-            src_cnt[src] = src_cnt.get(src, 0) + 1
-    src_stats = "".join(
-        f'<span class="src-chip">{s}<b>{c}</b></span>'
-        for s, c in sorted(src_cnt.items(), key=lambda x: -x[1]))
-    body = (
-        site_nav("home") +
-        '<div class="wrap"><div class="hero">'
-        '<span class="kicker"><span class="dot"></span> 生物医药 · 创新药 晨报 · 多渠道聚合</span>'
-        '<h1>生物医药行业<br><span class="hl">创新药每日晨报</span></h1>'
-        f'<p class="sub">聚合国际医药媒体、官方临床/文献数据库与园区官网的公开资讯，每日自动生成。最新一期：<b>{date}</b>（共 <b>{total}</b> 条 · <b>{len(src_cnt)}</b> 个渠道）。</p>'
-        '<div class="cta">'
-        '<a class="btn primary" href="latest.html">阅读今日晨报 →</a>'
-        '<a class="btn ghost" href="archive.html">历史存档</a>'
-        '</div></div>'
-        '<div class="cards">'
-        f'<div class="panel"><h3>📊 今日数据管道（{len(src_cnt)} 个渠道 · {total} 条）</h3>'
-        f'<div class="src-chips">{src_stats}</div></div>'
-        '<div class="panel"><h3>⭐ 收藏跨设备同步</h3>'
-        '<div class="syncbox"><p>收藏默认只存本浏览器。想跨设备共享，把本站指向你的同步服务即可（在运行 <code>pharma_server.py</code> 的机器/服务器上填写其可访问地址）：</p>'
-        '<div class="syncrow"><input id="syncUrl" placeholder="https://你的隧道地址:8000"><button class="save" id="syncSave">保存</button><button id="syncClear">清除</button></div>'
-        '<div class="syncrow"><input id="syncToken" placeholder="同步令牌（后端设了 FAV_TOKEN 时必填，留空表示无）"></div>'
-        '<div id="syncStatus" class="syncstatus"></div></div></div>'
-        '<div class="panel"><h3>🗂 关于本站</h3>'
-        '<ul><li>每日自动聚合创新药相关动态</li><li>八版块：监管审批 / 临床试验 / 交易速览 / 行业动态 / 亦庄园区动态 / 论文研究 / 政策追踪 / 政策与观点</li><li>里程碑徽章：Phase 3 / Fast Track / Breakthrough / 获批 / 交易 / IPO 等</li><li>收藏可跨设备同步（需自备同步服务）</li></ul></div>'
-        '</div></div>'
-    )
-    html = page_head("生物医药晨报 · 独立网站") + body + page_foot(note)
-    html = html.replace('</body>', '<script>' + SYNC_CFG_JS + FAV_JS + THEME_JS + '</script></body>')
-    return html
-
-
-def render_archive(entries):
-    items = ""
-    for e in entries:
-        badge = '<span class="badge-now">最新</span>' if e.get("latest") else ''
-        items += (f'<a class="arc-item" href="{e["file"]}">'
-                  f'<span class="d">{e["date"]}</span>'
-                  f'<span class="w">{e["weekday"]}</span>'
-                  f'<span class="t">共 {e["total"]} 条</span>{badge}'
-                  f'<span class="go">查看 →</span></a>\n')
-    if not items:
-        items = '<div class="empty">暂无历史日报。</div>'
-    body = (site_nav("archive") +
-            '<div class="wrap"><div class="hero">'
-            '<span class="kicker"><span class="dot"></span> 生物医药 · 创新药 晨报</span>'
-            '<h1><span class="hl">日报历史存档</span></h1>'
-            '<p class="sub">每日自动聚合的生物医药 / 创新药行业日报，按日期留存，点击任意一天回看。</p></div>'
-            f'<main>{items}</main></div>')
-    html = page_head("生物医药行业日报 · 历史存档") + body + page_foot(
-        "收藏通过同步服务（favs.json）跨设备共享；若未配置同步服务，则自动回退为浏览器本地存储。")
-    html = html.replace('</body>', '<script>' + SYNC_CFG_JS + FAV_JS + THEME_JS + '</script></body>')
-    return html
-
-
-def render_report(data, is_latest=False):
-    sections = data["sections"]
-    channels = data.get("channels", [])
-    data_json = json.dumps(data, ensure_ascii=False)
-    body = (
-        site_nav("today", with_fav=True, with_search=True) +
-        '<div class="wrap">'
-        '<header class="hero">'
-        '<span class="kicker"><span class="dot"></span> 生物医药 · 创新药 晨报 · 多渠道聚合</span>'
-        f'<h1>{data["reportDate"]} <span class="hl">生物医药行业日报</span></h1>'
-        f'<p class="sub2">数据窗口 <b>{data["window"]}</b> · 共 <b id="totalN">0</b> 条 · 覆盖 <b>{len(channels)}</b> 个权威公开渠道</p>'
-        '<div class="channels" id="channels"></div>'
-        '<div class="legend"><span class="lg gold">监管审批</span><span class="lg blue">交易速览</span><span class="lg purple">政策追踪</span></div>'
-        '<div class="stats" id="stats"></div>'
-        '</header>'
-        '<nav class="nav"><div class="inner">'
-        '<a class="backlink" href="archive.html">← 日报存档</a>'
-        '<span id="nav"></span>'
-        '<span class="spacer"></span>'
-        '<button class="favToggle" id="favToggle">☆ 只看收藏</button>'
-        '<span class="favCount" id="favCount">已收藏 0 篇</span>'
-        '</div></nav>'
-        '<main id="main"></main>'
-        '<footer>'
-        '<div>本日报共收录 <b id="footTotal">0</b> 条生物医药 / 创新药相关动态。</div>'
-        f'<div class="note">{data.get("sourceNote","")}</div>'
-        '<div class="src" id="srcLinks"></div>'
-        '</footer>'
-        '</div>'
-    )
-    script = r'''
-<script>
-const DATA = __DATA_JSON__;
-const WD = ["周日","周一","周二","周三","周四","周五","周六"];
-function fmtBJ(iso){ if(!iso) return ""; const d=new Date(iso); const bj=new Date(d.getTime()+8*3600*1000);
-  const m=bj.getUTCMonth()+1,day=bj.getUTCDate(),wd=WD[bj.getUTCDay()];
-  const hh=String(bj.getUTCHours()).padStart(2,'0'),mm=String(bj.getUTCMinutes()).padStart(2,'0');
-  return `${m}月${day}日 ${wd} ${hh}:${mm}`; }
-const chEl=document.getElementById('channels');
-(DATA.channels||[]).forEach(c=>{const s=document.createElement('span');s.textContent=c.name;chEl.appendChild(s);});
-const statsEl=document.getElementById('stats');
-DATA.sections.forEach(s=>{const d=document.createElement('div');d.className='stat';
-  d.innerHTML=`<div class="n">${s.items.length}</div><div class="l">${s.label}</div>`;statsEl.appendChild(d);});
-const navEl=document.getElementById('nav');
-DATA.sections.forEach((s,i)=>{const a=document.createElement('a');a.href=`#sec-${i}`;
-  a.innerHTML=`${s.label}<span class="c">${s.items.length}</span>`;navEl.appendChild(a);});
-let idx=0; const mainEl=document.getElementById('main');
-DATA.sections.forEach((s,i)=>{
-  const sec=document.createElement('section');sec.id=`sec-${i}`;sec.setAttribute('data-sec',i);
-  sec.innerHTML=`<div class="sec-head"><h2>${s.label}</h2><span class="cnt">${s.items.length} 条</span></div>`;
-  if(!s.items.length){const e=document.createElement('div');e.className='empty';
-    e.textContent='本期该渠道未检索到相关动态。';sec.appendChild(e);}
-  else{const g=document.createElement('div');g.className='grid';
-    [...s.items].sort((a,b)=>new Date(b.time)-new Date(a.time)).forEach((it,pos)=>{idx++;
-      const c=document.createElement('article');c.className='card';c.dataset.url=it.url;
-      if(pos===0)c.classList.add('lead');
-      if(s.label==='监管审批')c.classList.add('regulatory');
-      if(s.label==='交易速览')c.classList.add('deal');
-      if(s.label==='政策追踪')c.classList.add('policy');
-      c.innerHTML=`<div class="idx">${idx}</div><h3>${it.title}</h3>
-        <div class="meta"><span class="chip">${it.source}</span><span class="time">${fmtBJ(it.time)}（北京时间）</span></div>
-        <p class="summary">${it.summary}</p>
-        <div class="foot"><a class="more" href="${it.url}" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
-        <button class="fav" data-url="${it.url}" data-title="${it.title}" data-section="${s.label}" title="收藏">☆</button></div>`;
-      g.appendChild(c);});
-    sec.appendChild(g);}
-  mainEl.appendChild(sec);
-});
-document.getElementById('totalN').textContent=idx;
-document.getElementById('footTotal').textContent=idx;
-const sl=document.getElementById('srcLinks');
-if((DATA.channels||[]).length){sl.innerHTML='来源渠道：'+DATA.channels.map(c=>`<a href="${c.home}" target="_blank" rel="noopener noreferrer">${c.name}</a>`).join(' · ');}
-// 里程碑徽章注入（投资视角关键信号）
-document.querySelectorAll('.card').forEach(c=>{
-  const t=(c.querySelector('h3')?.textContent||'')+(c.querySelector('.summary')?.textContent||'');
-  const b=[];
-  if(/\bphase\s*3\b|phase\s*iii|iii期/.test(t.toLowerCase()))b.push('<span class="ms-badge ph3">Phase 3</span>');
-  if(/\bphase\s*2\b|phase\s*ii(?!\s*i)|ii期/.test(t.toLowerCase()))b.push('<span class="ms-badge ph2">Phase 2</span>');
-  if(/\bphase\s*1\b|phase\s*i(?!\s*i)|i期/.test(t.toLowerCase()))b.push('<span class="ms-badge ph1">Phase 1</span>');
-  if(/fast\s*track|快速通道/.test(t.toLowerCase()))b.push('<span class="ms-badge ft">Fast Track</span>');
-  if(/breakthrough|突破性疗法/.test(t.toLowerCase()))b.push('<span class="ms-badge bt">突破性</span>');
-  if(/fda\s*approv|获批|批准上市|authori[sz]/i.test(t.toLowerCase()))b.push('<span class="ms-badge ok">获批</span>');
-  if(/\$[\d.,]+\s*(billion|million|亿|万)|[\d.]+\s*(亿|万)\s*(美元|美金)/.test(t))b.push('<span class="ms-badge deal">交易</span>');
-  if(/\bipo\b|首次公开|上市/.test(t.toLowerCase()))b.push('<span class="ms-badge ipo">IPO</span>');
-  if(b.length){const d=document.createElement('div');d.className='ms-badges';
-    d.innerHTML=b.join('');c.insertBefore(d,c.querySelector('.meta'));}
-});
-// 搜索框
-function doSearch(q){
-  if(!q||q.trim().length<2){document.querySelectorAll('.card').forEach(c=>c.style.display='');
-    document.querySelectorAll('section[data-sec]').forEach(s=>s.style.display='');return;}
-  q=q.toLowerCase();
-  document.querySelectorAll('.card').forEach(c=>{
-    const txt=(c.querySelector('h3')?.textContent||'')+(c.querySelector('.summary')?.textContent||'');
-    c.style.display=txt.toLowerCase().includes(q)?'':'none';
-  });
-  document.querySelectorAll('section[data-sec]').forEach(sec=>{
-    const any=[...sec.querySelectorAll('.card')].some(c=>c.style.display!=='none');
-    sec.style.display=any?'':'none';
-  });
-}
-</script>
+def html_document(title: str, description: str, canonical: str, body: str, structured: dict[str, Any] | None = None) -> str:
+    ld = ""
+    if structured:
+        payload = json.dumps(structured, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        ld = f'<script type="application/ld+json">{payload}</script>\n  '
+    return f'''<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#102d38">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}">
+  <link rel="canonical" href="{esc(canonical)}">
+  <meta property="og:locale" content="zh_CN"><meta property="og:type" content="website"><meta property="og:site_name" content="生物医药晨报"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}">
+  <meta name="twitter:card" content="summary"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(description)}">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  {ld}</head>
+<body>
+{body}
+</body>
+</html>
 '''
-    html = page_head(f"生物医药晨报 · {data['reportDate']}") + body + "</body>\n</html>"
-    html = html.replace('</body>',
-                        '<script>' + SYNC_CFG_JS + FAV_JS + THEME_JS + '</script>'
-                        + script.replace("__DATA_JSON__", data_json) + '</body>')
-    return html
 
 
-def weekday_cn(date_str):
-    d = datetime.strptime(date_str, "%Y-%m-%d")
-    return WD[d.weekday()]
+def lead_title_html(lead: dict[str, Any], tag: str, hero_id: str = "") -> str:
+    title = clean(lead["title"])
+    lines = lead.get("title_lines")
+    if lines:
+        inner = "".join(f'<span class="title-line">{esc(line)}</span>' for line in lines)
+    else:
+        inner = esc(title)
+    accent = f'<span class="title-accent">{esc(lead["accent"])}</span>' if lead.get("accent") else ""
+    classes = ["lead-title"]
+    if not lines:
+        if not has_han(title) and re.search(r"[A-Za-z]{4,}", title):
+            classes.append("is-latin")
+        if len(title) > 34:
+            classes.append("is-long-auto")
+    attrs = f' class="{" ".join(classes)}"'
+    if hero_id:
+        attrs += f' id="{esc(hero_id)}"'
+    return f'<{tag}{attrs}>{inner}{accent}</{tag}>'
 
 
-def render_weekly(data, archive_entries):
-    """本周周报：本周统计 + 八版块 TOP + 各渠道统计"""
-    from collections import Counter
-    sections = data["sections"]
-    total = sum(len(s["items"]) for s in sections)
-    channels_str = " · ".join(c["name"] for c in data.get("channels", []))
+def lead_article_html(lead: dict[str, Any], mode: str) -> str:
+    item = lead["item"]
+    item_dt = parse_iso(item["time"]).astimezone(timezone(timedelta(hours=8)))
+    title = lead_title_html(lead, "h1" if mode == "home" else "h2", "lead-title" if mode == "home" else "")
+    url = esc(safe_url(item["url"]))
+    if mode == "home":
+        actions = f'<a class="btn btn-light" href="latest.html#sec-{item["sectionIndex"]}">查看本期晨报 {ARROW_ICON}</a><a class="btn btn-outline-light" id="lead-original-link" href="{url}" target="_blank" rel="noopener noreferrer">阅读原文</a>'
+    else:
+        actions = f'<a class="btn btn-light" href="#article-lead">查看收录摘要 {ARROW_ICON}</a>'
+    return f'''<article class="lead-feature">
+          <div class="lead-top"><p class="eyebrow on-dark">本期头条 · {esc(lead["category"])}</p><span class="lead-date">{item_dt.day:02d} {MONTHS_EN[item_dt.month - 1]} {item_dt.year}</span></div>
+          {title}
+          <p class="lead-summary">{esc(lead["summary"])}</p>
+          <div class="lead-bottom"><div class="meta-line"><span class="meta-source">{esc(item["source"])}</span><span class="meta-sep"></span><time datetime="{esc(item["time"])}">北京时间 {esc(format_beijing(item["time"]))}</time></div><div class="lead-actions">{actions}</div></div>
+        </article>'''
 
-    # 按渠道统计
-    src_cnt = Counter()
-    for sec in sections:
-        for it in sec["items"]:
-            src_cnt[it.get("source", "未知")] += 1
-    src_rows = "".join(
-        f"<div class='src-item'><span class='sn'>{s}</span><span class='sc'>{c}</span></div>"
-        for s, c in src_cnt.most_common())
 
-    # 各版块 TOP
-    sec_html = ""
-    for sec in sections:
-        items = sec["items"]
-        if not items:
-            continue
-        items_html = ""
-        top_n = min(5, len(items))
-        for i, it in enumerate(items[:top_n]):
-            items_html += (
-                f"<div class='card'>"
-                f"<div class='idx'>{i+1}</div>"
-                f"<h3>{it['title']}</h3>"
-                f"<div class='meta'><span class='chip'>{it.get('source','')}</span></div>"
-                f"<p class='summary'>{it.get('summary','')}</p>"
-                f"<a class='more' href='{it.get('url','#')}' target='_blank'>阅读原文 →</a>"
-                f"</div>"
-            )
-        sec_html += (
-            f"<section><div class='sec-head'><h2>{sec['label']}</h2>"
-            f"<span class='cnt'>共 {len(items)} 条</span></div>"
-            f"<div class='grid'>{items_html}</div></section>"
+def briefs_html(briefs: list[dict[str, Any]]) -> str:
+    chunks = []
+    for index, brief in enumerate(briefs, 1):
+        item = brief["item"]
+        chunks.append(
+            f'<article class="brief-item"><span class="brief-num" aria-hidden="true">{index:02d}</span><div><span class="brief-cat">{esc(brief["category"])}</span>'
+            f'<h3 class="brief-title"><a href="{esc(safe_url(item["url"]))}" target="_blank" rel="noopener noreferrer">{esc(brief["title"])}</a></h3>'
+            f'<p class="brief-summary">{esc(brief["summary"])}</p><div class="meta-line"><span class="meta-source">{esc(item["source"])}</span><span class="meta-sep" aria-hidden="true"></span><time datetime="{esc(item["time"])}">{esc(format_beijing(item["time"]))}</time></div></div></article>'
         )
+    return "".join(chunks)
 
-    body = (
-        site_nav("weekly") +
-        f'<div class="wrap"><div class="hero">'
-        f'<span class="kicker"><span class="dot"></span> 生物医药 · 创新药 晨报</span>'
-        f'<h1><span class="hl">本周周报</span></h1>'
-        f'<p class="sub2">报告日期 <b>{data["reportDate"]}</b> · 数据窗口 <b>{data["window"]}</b> · '
-        f'共 <b>{total}</b> 条 · <b>{len(src_cnt)}</b> 个渠道</p>'
-        f'<div class="cards">'
-        f'<div class="panel"><h3>📊 渠道统计（{len(src_cnt)} 路 · {total} 条）</h3>'
-        f'<div class="src-stats">{src_rows}</div></div>'
-        f'</div></div>'
-        f'<nav class="nav" style="top:57px"><div class="inner">'
-        f'<a class="backlink" href="index.html">← 回首页</a>'
-        f'<a href="#sec-0">监管审批</a><a href="#sec-1">临床试验</a>'
-        f'<a href="#sec-2">交易速览</a><a href="#sec-3">行业动态</a>'
-        f'<a href="#sec-4">亦庄园区</a><a href="#sec-5">论文研究</a>'
-        f'<a href="#sec-6">政策追踪</a><a href="#sec-7">政策与观点</a>'
-        f'</div></nav>'
-        f'<main>{sec_html}</main>'
-        f'<footer><div>本周共 {total} 条动态，覆盖 {len(src_cnt)} 个渠道。</div>'
-        f'<div class="note">{data.get("sourceNote","")}</div></footer></div>'
+
+def source_count(rows: list[dict[str, Any]]) -> int:
+    return len({clean(row.get("source")) for row in rows})
+
+
+def render_home(data: dict[str, Any], overrides: dict[str, Any]) -> str:
+    date_str = data["reportDate"]
+    rows = flatten(data)
+    lead, briefs = choose_picks(data, rows, overrides)
+    total, sources = len(rows), source_count(rows)
+    topics = "".join(
+        f'<a class="topic-card" href="latest.html#sec-{i}"><span class="topic-top"><span class="topic-count">{len(section["items"])}</span><span class="topic-unit">条</span></span><span class="topic-name">{esc(section["label"])}</span></a>'
+        for i, section in enumerate(data["sections"])
     )
+    body = f'''{masthead_header(date_str, "home")}
+  <main id="main" class="home-main"><div class="container">
+      <div class="edition-ribbon"><span><strong>{date_str}</strong><span class="dot">/</span>本期晨报已发布</span><span><span class="nowrap">收录时间窗 {esc(format_window(data["window"]))}</span> <span class="dot">·</span> <span class="nowrap">{total} 条信息</span> <span class="dot">·</span> <span class="nowrap">{sources} 个信息来源</span></span></div>
+      <section class="home-hero" aria-labelledby="lead-title">{lead_article_html(lead, "home")}<aside class="brief-panel" aria-labelledby="highlights-title"><div class="panel-heading"><h2 id="highlights-title">本期重点</h2><span>IN THIS ISSUE</span></div><div class="brief-list">{briefs_html(briefs)}</div></aside></section>
+      <section class="home-index" aria-labelledby="index-title"><div class="section-heading"><div><p class="eyebrow">Issue Index</p><h2 id="index-title">按主题浏览本期</h2></div><p>从监管、临床到商业化，{len(data["sections"])} 个主题覆盖创新药产业的关键环节。点击主题可直接进入晨报对应章节。</p></div><div class="topic-grid">{topics}</div></section>
+      <section class="about-brief" id="about" aria-labelledby="about-title"><div><p class="eyebrow">About the Brief</p><h2 id="about-title">关于这份晨报</h2><p class="about-intro">为生物医药从业者整理每日公开信息，把分散的研发、临床、监管与产业动态放回同一张地图。</p></div><div class="principle-grid"><div class="principle"><span class="principle-num">01 / FOCUS</span><h3>专注创新药</h3><p>围绕研发、临床试验、审批、交易、政策与园区产业，让信息服务于产业判断。</p></div><div class="principle"><span class="principle-num">02 / SOURCE</span><h3>每条都有出处</h3><p>标明原始来源与收录时间，读者可以直接查阅原文，核对关键数据与表述。</p></div><div class="principle"><span class="principle-num">03 / CLARITY</span><h3>透明使用 AI</h3><p>中文速览由 AI 辅助生成，可能存在遗漏或误差；涉及研发与投资决策时，请以原始信源为准。</p></div></div></section>
+    </div></main>
+  {site_footer(date_str, total)}'''
+    desc = f"生物医药晨报 {date_str}：本期收录 {total} 条创新药与生物医药动态，覆盖 {sources} 个信息来源。"
+    structured = {"@context": "https://schema.org", "@type": "WebSite", "name": "生物医药晨报", "alternateName": "Biopharma Daily Brief", "url": SITE_URL + "/", "inLanguage": "zh-CN"}
+    return html_document(f"生物医药晨报｜{date_str} 创新药与生物医药产业简报", desc, SITE_URL + "/", body, structured)
 
-    html = page_head(f"生物医药晨报 · 本周周报 · {data['reportDate']}") + body + page_foot(
-        f"渠道：{channels_str}。中文摘要 AI 生成，仅供参考。")
-    return html
+
+def story_card_html(data: dict[str, Any], section_index: int, item_index: int, item: dict[str, Any], lead_key: str) -> str:
+    key = f"{section_index}-{item_index}"
+    title = clean(item["title"])
+    classes = ["story-title"]
+    if len(title) > 92:
+        classes.append("is-long")
+    elif not has_han(title) and re.search(r"[A-Za-z]{4,}", title):
+        classes.append("is-latin")
+    article_id = ' id="article-lead"' if key == lead_key else ""
+    url = esc(safe_url(item["url"]))
+    source = esc(item["source"])
+    return f'''<article class="story-card"{article_id} data-key="{esc(data["reportDate"] + ":" + key)}"><div class="story-meta"><span class="story-source">{source}</span><span aria-hidden="true">·</span><time class="story-time" datetime="{esc(item["time"])}">{esc(format_beijing(item["time"]))} 北京时间</time></div><h3 class="{" ".join(classes)}">{esc(title)}</h3><p class="story-summary">{esc(clean(item["summary"]))}</p><div class="story-foot"><a class="read-link" href="{url}" target="_blank" rel="noopener noreferrer">查看原文 {EXTERNAL_ICON}</a><button class="fav-btn" type="button" aria-pressed="false" aria-label="收藏：{esc(title)}">{BOOKMARK_ICON}<span class="fav-label">收藏</span></button></div></article>'''
 
 
-def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else "pharma_final.json"
-    data = json.load(open(src, encoding="utf-8"))
-    date = data["reportDate"]
-    total = sum(len(s["items"]) for s in data["sections"])
+def render_report(data: dict[str, Any], overrides: dict[str, Any], is_latest: bool) -> str:
+    date_str = data["reportDate"]
+    dt = parse_date(date_str)
+    rows = flatten(data)
+    lead, briefs = choose_picks(data, rows, overrides)
+    total, sources = len(rows), source_count(rows)
+    lead_key = f'{lead["item"]["sectionIndex"]}-{lead["item"]["origIndex"]}'
+    section_labels = "、".join(clean(section["label"]) for section in data["sections"])
 
-    # 1) 各期日报 + 最新入口
-    report_file = f"report-{date}.html"
-    with open(report_file, "w", encoding="utf-8") as f:
-        f.write(render_report(data, is_latest=False))
-    with open("latest.html", "w", encoding="utf-8") as f:
-        f.write(render_report(data, is_latest=True))
+    outline = "".join(f'<a class="outline-link" href="#sec-{i}"><span>{esc(section["label"])}</span><span class="n">{len(section["items"])}</span></a>' for i, section in enumerate(data["sections"]))
+    stream_parts = []
+    for si, section in enumerate(data["sections"]):
+        ordered = sorted(enumerate(section["items"]), key=lambda pair: (parse_iso(pair[1]["time"]) or datetime.min.replace(tzinfo=timezone.utc), -pair[0]), reverse=True)
+        cards = "".join(story_card_html(data, si, ii, item, lead_key) for ii, item in ordered)
+        stream_parts.append(f'''<section class="stream-section" id="sec-{si}" aria-labelledby="sec-title-{si}" style="--section-accent:{SECTION_ACCENTS[si % len(SECTION_ACCENTS)]}"><div class="section-bar"><span class="section-index" aria-hidden="true">{si + 1:02d}</span><h2 id="sec-title-{si}">{esc(section["label"])}</h2><span class="section-count">{len(section["items"])} 条</span><span class="section-rule" aria-hidden="true"></span></div><div class="story-grid">{cards}</div></section>''')
+    stream = "".join(stream_parts)
+    canonical = SITE_URL + ("/latest.html" if is_latest else f"/report-{date_str}.html")
+    desc = f"生物医药晨报 {date_str} 刊：共 {total} 条产业动态、{sources} 个信息来源，按 {len(data['sections'])} 个主题编排。"
 
-    # 2) 维护存档元数据
-    meta_path = "archive_meta.json"
-    meta = {}
-    if os.path.exists(meta_path):
+    body = f'''{masthead_header(date_str, "today")}
+  <main id="main" class="issue-main"><div class="container">
+      <header class="issue-head"><div><p class="eyebrow">Daily Briefing · Issue {date_str}</p><div class="issue-title-row"><h1 class="issue-title">今日晨报</h1><span class="issue-date-cn">{dt.month}月{dt.day}日 · {weekday(date_str)}</span></div><p class="issue-deck">本期梳理 {esc(format_window(data["window"]))}公开渠道中的创新药与生物医药动态，按{esc(section_labels)}等 {len(data["sections"])} 个主题编排。</p></div><div class="issue-facts" aria-label="本期数据"><div class="fact"><strong id="fact-total">{total}</strong><span>条产业动态</span></div><div class="fact"><strong id="fact-sources">{sources}</strong><span>个信息来源</span></div><div class="fact"><strong>{len(data["sections"])}</strong><span>个主题栏目</span></div></div></header>
+      <section class="daily-feature-wrap" aria-label="本期重点"><div class="home-hero">{lead_article_html(lead, "daily")}<aside class="brief-panel" aria-labelledby="daily-highlights-title"><div class="panel-heading"><h2 id="daily-highlights-title">本期重点</h2><span>IN THIS ISSUE</span></div><div class="brief-list">{briefs_html(briefs)}</div></aside></div></section>
+      <div class="edition-layout"><aside class="edition-sidebar" aria-label="晨报检索与目录"><div class="sidebar-block"><p class="sidebar-label" id="search-label">检索本期</p><div class="search-wrap">{FOCUS_ICON}<label class="visually-hidden" for="search-input">搜索标题、摘要、来源或关键词</label><input class="search-input" id="search-input" type="search" autocomplete="off" placeholder="搜索公司、药品、关键词" aria-describedby="search-hint"><button class="search-clear" id="search-clear" type="button" aria-label="清空搜索" hidden>×</button></div><p class="search-hint" id="search-hint">在本期 {total} 条信息中检索</p></div><div class="sidebar-block"><p class="sidebar-label">本期目录</p><nav class="outline-list" id="outline-list" aria-label="本期栏目前往">{outline}</nav></div><div class="sidebar-block favorites-block"><p class="sidebar-label">我的收藏</p><button class="favorite-filter" id="favorite-filter" type="button" aria-pressed="false"><span>只看收藏</span><span class="count" id="favorite-count">0</span></button><p class="favorite-note">收藏仅保存在当前浏览器，可随时取消。</p></div></aside>
+        <div class="stream-wrap"><div class="stream-head"><h2>本期全部内容</h2><div class="stream-status" id="stream-status" role="status" aria-live="polite">共 {total} 条，按主题编排</div></div><p class="ai-note">{INFO_ICON}<span>阅读提示：以下中文速览由 AI 辅助生成，用于快速筛选信息，可能存在遗漏或误译。药物阶段、临床结果、交易金额与监管状态请以来源原文为准。</span></p><div class="empty-state" id="empty-state" role="status"><strong id="empty-title">没有找到匹配内容</strong><span id="empty-copy">试试更短的关键词，或清除搜索条件。</span></div><div id="edition-stream">{stream}</div></div></div>
+    </div></main>
+  {site_footer(date_str, total)}
+  <script src="assets/site.js" defer></script>'''
+    structured = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"生物医药晨报 {date_str}", "url": canonical, "datePublished": date_str, "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "生物医药晨报", "url": SITE_URL + "/"}}
+    return html_document(f"今日晨报｜生物医药晨报 · {date_str}", desc, canonical, body, structured)
+
+
+def render_archive(meta: dict[str, Any]) -> str:
+    dates = sorted((d for d in meta if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d)), reverse=True)
+    if not dates:
+        raise BuildError("archive_meta.json 中没有任何有效日期")
+    latest_date = dates[0]
+    groups: OrderedDict[str, list[str]] = OrderedDict()
+    for date_str in dates:
+        parse_date(date_str)
+        groups.setdefault(date_str[:7], []).append(date_str)
+    month_html = []
+    for month_key, month_dates in groups.items():
+        year, month = month_key.split("-")
+        rows = []
+        for date_str in month_dates:
+            entry = meta[date_str]
+            dt = parse_date(date_str)
+            file_name = str(entry.get("file") or f"report-{date_str}.html")
+            if not re.fullmatch(r"report-\d{4}-\d{2}-\d{2}\.html", file_name):
+                raise BuildError(f"存档 {date_str} 的 file 字段不合法: {file_name!r}")
+            total = int(entry.get("total", 0))
+            day_weekday = clean(entry.get("weekday")) or weekday(date_str)
+            is_current = date_str == latest_date
+            rows.append(f'<a class="archive-row{" is-current" if is_current else ""}" href="{esc(file_name)}" aria-label="{esc(date_str + " " + day_weekday + "，收录 " + str(total) + " 条")}"><span class="archive-date"><span>{dt:%m.%d}</span><small>{esc(day_weekday)}</small></span><span class="archive-info"><strong>{dt.year}年{dt.month}月{dt.day}日 · 每日晨报</strong><span>本期收录 {total} 条公开信息</span></span><span class="archive-action">{"阅读本期" if is_current else "查看当期"} {ARROW_ICON}</span></a>')
+        month_html.append(f'<section class="archive-month" aria-labelledby="month-{month_key}"><div class="archive-month-head"><h2 id="month-{month_key}">{year}年{int(month)}月</h2><span>{len(month_dates)} 期</span></div>{"".join(rows)}</section>')
+    latest_dt = parse_date(latest_date)
+    body = f'''{masthead_header(latest_date, "archive")}
+  <main class="archive-main"><div class="container"><header class="archive-intro"><div><p class="eyebrow">The Archive</p><h1>往期存档</h1><p>按日期回看每期晨报。用时间串联监管、临床与商业进展，追踪一条管线或一个赛道如何走到今天。</p></div><div class="archive-stamp">存档索引更新至 {latest_date}<br>共 {len(dates)} 期可回看</div></header><div class="archive-layout"><aside class="archive-side" aria-label="存档概览"><div class="archive-stat-main"><strong id="archive-total">{len(dates)}</strong><span>期已存档</span></div><p class="archive-note">当前存档覆盖 {parse_date(dates[-1]).year} 年 {parse_date(dates[-1]).month} 月至 {latest_dt.year} 年 {latest_dt.month} 月。点击任意日期，可回看当期收录内容。</p></aside><div class="archive-list" id="archive-list">{"".join(month_html)}</div></div></div></main>
+  {site_footer(latest_date, int(meta[latest_date].get("total", 0)))}'''
+    structured = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "生物医药晨报往期存档", "url": SITE_URL + "/archive.html", "inLanguage": "zh-CN"}
+    return html_document("往期存档｜生物医药晨报", f"生物医药晨报往期存档，共 {len(dates)} 期，按日期回看创新药研发、临床、监管、交易与政策动态。", SITE_URL + "/archive.html", body, structured)
+
+
+def render_weekly_redirect(latest_date: str) -> str:
+    return f'''<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=latest.html"><link rel="canonical" href="{SITE_URL}/latest.html"><title>查看最新晨报｜生物医药晨报</title></head><body><p>周度栏目正在重新规划，<a href="latest.html">请查看 {esc(latest_date)} 最新晨报</a>。</p></body></html>
+'''
+
+
+def atomic_write(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp_name = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(content)
+        os.replace(temp_name, path)
+    except Exception:
         try:
-            meta = json.load(open(meta_path, encoding="utf-8"))
-        except Exception:
-            meta = {}
-    meta[date] = {"file": report_file, "total": total, "weekday": weekday_cn(date)}
-    json.dump(meta, open(meta_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            os.unlink(temp_name)
+        except OSError:
+            pass
+        raise
 
-    # 3) 历史索引（日期倒序）+ 首页 + 周报
-    entries = []
-    for d in sorted(meta.keys(), reverse=True):
-        e = dict(meta[d])
-        e["date"] = d
-        entries.append(e)
-    if entries:
-        entries[0]["latest"] = True
-    with open("archive.html", "w", encoding="utf-8") as f:
-        f.write(render_archive(entries))
-    with open("index.html", "w", encoding="utf-8") as f:
-        f.write(render_home(data))
 
-    # 4) 周报
-    with open("weekly.html", "w", encoding="utf-8") as f:
-        f.write(render_weekly(data, entries))
+def load_overrides(path: Path | None) -> dict[str, Any]:
+    if path is None or not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"[editorial] 无法读取 {path}: {exc}；使用自动编排", file=sys.stderr)
+        return {}
+    return data if isinstance(data, dict) else {}
 
-    # 5) config.js
-    with open("config.js", "w", encoding="utf-8") as f:
-        f.write(CONFIG_JS)
 
-    print(f"site built: index.html + latest.html + archive.html + weekly.html + {report_file} | date={date} total={total} | 存档 {len(entries)} 期")
+def build(data: dict[str, Any], out_dir: Path, overrides: dict[str, Any] | None = None) -> dict[str, Any]:
+    validate_data(data)
+    out_dir = out_dir.resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    overrides = overrides or {}
+    date_str = data["reportDate"]
+    rows = flatten(data)
+    total = len(rows)
+
+    report = render_report(data, overrides, is_latest=False)
+    latest = render_report(data, overrides, is_latest=True)
+    home = render_home(data, overrides)
+
+    meta_path = out_dir / "archive_meta.json"
+    meta: dict[str, Any] = {}
+    if meta_path.exists():
+        try:
+            loaded = json.loads(meta_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                meta = loaded
+        except Exception as exc:
+            raise BuildError(f"现有 archive_meta.json 无法读取，拒绝覆盖: {exc}") from exc
+    report_name = f"report-{date_str}.html"
+    meta[date_str] = {"file": report_name, "total": total, "weekday": weekday(date_str), "renderer": EDITORIAL_VERSION}
+    archive = render_archive(meta)
+
+    atomic_write(out_dir / report_name, report)
+    atomic_write(out_dir / "latest.html", latest)
+    atomic_write(out_dir / "index.html", home)
+    atomic_write(out_dir / "archive.html", archive)
+    atomic_write(out_dir / "archive_meta.json", json.dumps(meta, ensure_ascii=False, indent=1) + "\n")
+    atomic_write(out_dir / "weekly.html", render_weekly_redirect(date_str))
+
+    if not ASSET_SOURCE.is_dir():
+        raise BuildError(f"找不到新版静态资源目录: {ASSET_SOURCE}")
+    asset_targets = [out_dir / "assets"]
+    site_dir = out_dir / "site"
+    if site_dir.is_dir():
+        asset_targets.append(site_dir / "assets")
+    for target in asset_targets:
+        if target.resolve() != ASSET_SOURCE.resolve():
+            shutil.copytree(ASSET_SOURCE, target, dirs_exist_ok=True)
+
+    # 产物自检：写完后重新读取，避免静默生成空页或旧版模板。
+    for name in ("index.html", "latest.html", "archive.html", report_name):
+        output = out_dir / name
+        if not output.is_file() or output.stat().st_size < 1000:
+            raise BuildError(f"产物校验失败: {name}")
+    latest_text = (out_dir / "latest.html").read_text(encoding="utf-8")
+    if date_str not in latest_text or "data-pipeline" in latest_text or "ms-badge" in latest_text:
+        raise BuildError("latest.html 未通过版本或内容校验")
+    return {"date": date_str, "total": total, "sources": source_count(rows), "archive_count": len(meta), "out_dir": str(out_dir)}
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="生成生物医药晨报 v2 静态站点")
+    parser.add_argument("input", nargs="?", default="pharma_final.json", help="输入数据，默认 pharma_final.json")
+    parser.add_argument("--out-dir", default=str(ROOT), help="输出目录；默认是脚本所在目录")
+    parser.add_argument("--overrides", default=str(ROOT / "editorial_overrides.json"), help="可选的人工编排 JSON")
+    args = parser.parse_args(argv)
+    try:
+        input_path = Path(args.input)
+        data = json.loads(input_path.read_text(encoding="utf-8"))
+        overrides = load_overrides(Path(args.overrides) if args.overrides else None)
+        result = build(data, Path(args.out_dir), overrides)
+        print(f"site v2 built: index.html + latest.html + archive.html + report-{result['date']}.html | date={result['date']} total={result['total']} sources={result['sources']} | 存档 {result['archive_count']} 期")
+        return 0
+    except (OSError, json.JSONDecodeError, BuildError, ValueError) as exc:
+        print(f"[BUILD FAILED] {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
