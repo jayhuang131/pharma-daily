@@ -241,5 +241,13 @@
   "filtered_out": 13,
   "weekday": "周四",
   "renderer": "2"
+ },
+ "2027-01-01": {
+  "file": "report-2027-01-01.html",
+  "total": 18,
+  "secondary": 20,
+  "filtered_out": 1,
+  "weekday": "周五",
+  "renderer": "2"
  }
 }
