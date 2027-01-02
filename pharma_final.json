@@ -1,6 +1,6 @@
 {
- "reportDate": "2027-01-01",
- "window": "2026-12-29 ~ 2027-01-01",
+ "reportDate": "2027-01-02",
+ "window": "2026-12-30 ~ 2027-01-02",
  "channels": [
   {
    "name": "Endpoints News",
@@ -73,13 +73,13 @@
      "summary": "恒瑞医药创新药注射用HRS-8427上市许可申请获受理，进入审评阶段。"
     },
     {
-     "title": "恒瑞医药两款1类新药获批临床：AR-PROTAC攻克前列腺癌耐药，小分子直击原发性膜性肾病空白",
-     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5RWU9jMmpOVnJBcWNRakx1TDBaX1cxQlZRcGhBaGJUQ1hyb1l2MklGNFdBdDE1amNqVzlUeHhpM2xtN1RBRzdFR1VZYnNZOEFVQVZTbE5UOVZLdw?oc=5",
-     "source": "摩熵医药",
-     "time": "2026-12-30T03:11:05Z",
-     "desc": "恒瑞医药两款1类新药获批临床：AR-PROTAC攻克前列腺癌耐药，小分子直击原发性膜性肾病空白 摩熵医药",
+     "title": "中国同辐旗下原子高科1类创新药HTA-308临床试验注册申请获受理",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1QRmhMLThwLXd1eGNQRHJ3Q0tUcmhNUUk5aml1QmxxVk42QnNnVy1YdUVybVd0UUJncWdTUFFUdF9CMk9IeXk2RGlZTjFLNmliaXl0eGdrT2syVlRreFNnTXoyMHExbUtNZDQxLURZSDFFVFRnOGh3elQxMFRiQQ?oc=5",
+     "source": "ByDrug",
+     "time": "2027-01-02T01:04:00Z",
+     "desc": "中国同辐旗下原子高科1类创新药HTA-308临床试验注册申请获受理 ByDrug",
      "section": "监管审批",
-     "summary": "恒瑞医药两款1类新药获批临床，AR-PROTAC针对前列腺癌耐药，小分子针对原发性膜性肾病。"
+     "summary": "中国同辐旗下原子高科1类创新药HTA-308临床试验注册申请获受理。"
     }
    ]
   },
@@ -87,64 +87,64 @@
    "label": "临床试验",
    "items": [
     {
-     "title": "A Study to Investigate the Safety, Tolerability, Pharmacokinetics, and Immunogenicity of ACER1416 in Healthy Adults",
-     "url": "https://clinicaltrials.gov/study/NCT08016710",
+     "title": "Efficacy of Bowel Cleansing for Colonoscopy Between Suprep Mini S Tablet and Orafang Tablet",
+     "url": "https://clinicaltrials.gov/study/NCT08018010",
      "source": "ClinicalTrials.gov",
-     "time": "2026-12-27T16:00:00Z",
-     "desc": "登记号 NCT08016710；申办方 Aceris Biosciences；适应症 Healthy Adult。The purpose of this study in healthy adults is to look at the safety of the drug, how well it is tolerated, how the body processes the drug, and how the immune system responds to the study drug.",
+     "time": "2026-12-28T16:00:00Z",
+     "desc": "登记号 NCT08018010；申办方 Seoul National University Hospital；适应症 Colonoscopy、Bowel Preparation。This randomized, evaluator-blinded, multicenter trial aims to evaluate whether Suprep Mini S Tablet, a small-sized oral sulfate tablet, is non-inferior to Orafang Tablet in bowel cleansing efficacy for colonoscopy. Adult",
      "section": "临床试验",
-     "_nct": "NCT08016710",
-     "summary": "Aceris Biosciences登记NCT08016710，评估ACER1416在健康成人中的安全性、耐受性、药代及"
+     "_nct": "NCT08018010",
+     "summary": "首尔大学医院登记NCT08018010，比较Suprep Mini S与Orafang片肠道清洁效果。"
     },
     {
-     "title": "Dactinomycin Plus Toripalimab as First-Line Treatment for Patients With Gestational Trophoblastic Neoplasia With a FIGO Score of 5-6",
-     "url": "https://clinicaltrials.gov/study/NCT08015956",
+     "title": "Comparison of Post-Operative Pain After the Use of Sodium Hypochlorite Gel Versus Sodium Hypochlorite Solution.",
+     "url": "https://clinicaltrials.gov/study/NCT08017802",
      "source": "ClinicalTrials.gov",
-     "time": "2026-12-27T16:00:00Z",
-     "desc": "登记号 NCT08015956；申办方 Peking Union Medical College Hospital；适应症 Gestational Trophoblastic Neoplasias (GTN)、Immunotherapy、Toripalimab。Gestational trophoblastic neoplasia (GTN) is a group of pregnancy-related tumors that arise from placental trophoblastic cells. Although most patients with low-risk GTN can be cured with single-agent chemotherapy, patien",
+     "time": "2026-12-28T16:00:00Z",
+     "desc": "登记号 NCT08017802；申办方 College of Physicians and Surgeons Pakistan；适应症 Symptomatic Apical Periodontitis、Symptomatic Irreversible Pulpitis。This study aims to compare postoperative pain following root canal treatment using sodium hypochlorite gel versus sodium hypochlorite solution. A total of 104 patients aged 18-60 years with symptomatic apical periodontit",
      "section": "临床试验",
-     "_nct": "NCT08015956",
-     "summary": "北京协和医院登记NCT08015956，评估Dactinomycin联合Toripalimab一线治疗FIGO评分5-6"
+     "_nct": "NCT08017802",
+     "summary": "巴基斯坦医师外科医学院登记NCT08017802，比较次氯酸钠凝胶与溶液术后疼痛。"
     },
     {
-     "title": "A Study of KT-300 in Adults With Advanced Solid Tumors That Have a RAS Mutation",
-     "url": "https://clinicaltrials.gov/study/NCT08013499",
+     "title": "Study to Assess the Efficacy and Safety of Rina-S Plus Pembrolizumab Versus Chemotherapy Plus Pembrolizumab for First-line (1L) Treatment of Participants With Primary Advanced or Recurrent Proficient Mismatch Repair (pMMR) Endometrial Cancer (EC)",
+     "url": "https://clinicaltrials.gov/study/NCT08017503",
      "source": "ClinicalTrials.gov",
-     "time": "2026-12-27T16:00:00Z",
-     "desc": "登记号 NCT08013499；申办方 Kayak Therapeutics Inc；适应症 Solid Tumor, Adult、Carcinoma, Non-Small-Cell Lung、Colorectal Neoplasms。The goal of this study is to learn about the safety of KT-300 and how well people tolerate it. KT-300 is an experimental medicine taken by mouth. It is being tested in adults with advanced solid tumors that have a change",
+     "time": "2026-12-28T16:00:00Z",
+     "desc": "登记号 NCT08017503；申办方 Genmab；适应症 Endometrial Cancer。This Phase 3 study will be conducted in different countries around the world and will enroll approximately 700 participants with proficient mismatched repair (pMMR) type endometrial cancer (EC). The purpose of this study",
      "section": "临床试验",
-     "_nct": "NCT08013499",
-     "summary": "Kayak Therapeutics登记NCT08013499，评估KT-300治疗RAS突变晚期实体瘤（含NSCLC）"
+     "_nct": "NCT08017503",
+     "summary": "Genmab登记III期NCT08017503，评估Rina-S联合Pembrolizumab一线治疗pMMR子宫内膜癌"
     },
     {
-     "title": "Periapical Healing Assessment Following the Use of Mesoporous Silica Nanoparticles With or Without Manuka Honey Versus Calcium Hydroxide as Intracanal Medicament in Necrotic Mandibular First Premolars With Apical Periodontitis \"A Randomized Clinical Trial\"",
-     "url": "https://clinicaltrials.gov/study/NCT08011133",
+     "title": "A Study to Investigate the Pharmacokinetics, Pharmacodynamics and Safety of Ozureprubart in Male and Female Participants Aged 12 to 70 Years of Age With Elevated Total Immunoglobulin E (IgE) Levels",
+     "url": "https://clinicaltrials.gov/study/NCT08017945",
      "source": "ClinicalTrials.gov",
-     "time": "2026-12-27T16:00:00Z",
-     "desc": "登记号 NCT08011133；申办方 Future University in Egypt；适应症 Periapical Healing。The goal of this randomized clinical trial is to evaluate the effectiveness of mesoporous silica nanoparticles (MSNs), with or without Manuka honey, compared with calcium hydroxide as intracanal medicaments in promoting ",
+     "time": "2026-12-28T16:00:00Z",
+     "desc": "登记号 NCT08017945；申办方 RAPT Therapeutics, Inc., a member of the GSK plc group of companies；适应症 Immune System Diseases。The study will evaluate how the body processes ozureprubart, how the drug affects immunoglobulin E (IgE) levels in the body, how safe and tolerable it is, and whether the body produces antibodies against it in participan",
      "section": "临床试验",
-     "_nct": "NCT08011133",
-     "summary": "埃及Future University登记NCT08011133，比较介孔二氧化硅纳米颗粒联合或不联合Manuka蜂蜜与"
+     "_nct": "NCT08017945",
+     "summary": "RAPT/GSK登记NCT08017945，研究Ozureprubart在IgE升高人群中的PK/PD与安全性。"
     },
     {
-     "title": "Comparison of Early Combination Therapy withEmpagliflozin and Furosamide Verses Furosamide Alone on Decongestion Biomarker and 30 Days Readmission in Type 2 Diabetics With Congestive Heart Failure.",
-     "url": "https://clinicaltrials.gov/study/NCT08011393",
+     "title": "A Study of LY4279635 in Participants With Obesity or Overweight Who Are Otherwise Healthy",
+     "url": "https://clinicaltrials.gov/study/NCT08018231",
      "source": "ClinicalTrials.gov",
-     "time": "2026-12-27T16:00:00Z",
-     "desc": "登记号 NCT08011393；申办方 Shalamar Institute of Health Sciences；适应症 Congestive Heart Failure (CHF)。This 18-month prospective, two-arm comparative study at Shalamar Medical and Dental College / Shalamar Hospital in Lahore evaluates the short-term clinical efficacy and safety of adding empagliflozin to standardized loop",
+     "time": "2026-12-28T16:00:00Z",
+     "desc": "登记号 NCT08018231；申办方 Eli Lilly and Company；适应症 Obesity、Overweight。The main purpose of this study is to look at how safe and well-tolerated LY4279635 is in participants with obesity or overweight who are otherwise healthy. Blood tests will be performed to check how much LY4279635 gets i",
      "section": "临床试验",
-     "_nct": "NCT08011393",
-     "summary": "巴基斯坦Shalamar研究所登记NCT08011393，比较Empagliflozin联合Furosamide与单用F"
+     "_nct": "NCT08018231",
+     "summary": "礼来登记NCT08018231，评估LY4279635在肥胖或超重健康受试者中的表现。"
     },
     {
-     "title": "Sepsis Immunometabolism and Metformin Study",
-     "url": "https://clinicaltrials.gov/study/NCT08013226",
+     "title": "Expanded Access Protocol of NUZ-001 for People With ALS Who Are Unable to Participate in Clinical Trials.",
+     "url": "https://clinicaltrials.gov/study/NCT08016918",
      "source": "ClinicalTrials.gov",
-     "time": "2026-12-27T16:00:00Z",
-     "desc": "登记号 NCT08013226；申办方 University of Pittsburgh；适应症 Sepsis、Immunometabolism。The goal of this study is to evaluate health outcomes and learn whether metformin can improve recovery following sepsis in adults ages 50 years and older. Sepsis is a life-threatening condition cause by the body's respon",
+     "time": "2026-12-28T16:00:00Z",
+     "desc": "登记号 NCT08016918；申办方 Neurizon Therapeutics Limited；适应症 Amyotrophic Lateral Sclerosis。The primary purpose of this Expanded Access Protocol is to provide NUZ-001 to ALS participants who do not qualify for clinical trials of NUZ-001 or are not suitable for other clinical trials. This Expanded Access Protoco",
      "section": "临床试验",
-     "_nct": "NCT08013226",
-     "summary": "匹兹堡大学登记NCT08013226，研究脓毒症免疫代谢及Metformin的作用。"
+     "_nct": "NCT08016918",
+     "summary": "Neurizon登记NCT08016918，为无法入组试验的ALS患者提供NUZ-001扩展用药。"
     }
    ]
   },
@@ -152,13 +152,31 @@
    "label": "交易速览",
    "items": [
     {
-     "title": "总金额1988亿美元，首付款110亿美元！2026中国创新药BD迎来价值拐点",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9uWU9sdTY1RFdKdXFwbHZIYldPSk0yaU44YjRaT0tqelF2QW5IVVJkQVhkQ2sxbTBmMG5BbUgydmxBN2I3dmwtNlhSWi1VbFJsV19WRDBtbGlmZ2trYmN4cmJoTVN0ZVR6RmtFY3BVcXFuWmtJcmRsX1V6YldwQQ?oc=5",
+     "title": "中国药企，开启创新药买买买模式",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1OY0pFNHFWOFdjeVdra1pLWDhEZWktSWJZeE5vMm9zUWREZEZ5alZxb0luZW5hMU1McUtiQ2pEMDRuOEREcXNGb1JWU0d1Y01mUDFPQW9HeUhUZC1BOUxxMnVYLUQ5WFhkODM4NkhQT2txNERQZzdZd1ZDaU1Jdw?oc=5",
      "source": "ByDrug",
-     "time": "2027-01-01T00:00:00Z",
-     "desc": "总金额1988亿美元，首付款110亿美元！2026中国创新药BD迎来价值拐点 ByDrug",
+     "time": "2027-01-01T01:33:17Z",
+     "desc": "中国药企，开启创新药买买买模式 ByDrug",
      "section": "交易速览",
-     "summary": "2026年中国创新药BD总金额1988亿美元、首付款110亿美元，价值拐点显现。"
+     "summary": "ByDrug报道中国药企开启创新药“买买买”模式，加速外部引进。"
+    },
+    {
+     "title": "12月30日科创创新药ETF国泰基金份额增加1400万份，重仓股艾力斯、百济神州、荣昌生物_基金提醒_雷达",
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9PT0VGMFJNNnVEWGJ2NWdvS2FKbXk0X0swOVJyckNxbXMyQmg0VXlxZVRzWjBoYzJjWVhsRTctVktLeEllblJvME9ENTJTejlRN2RBd0VUTU8xUDNpWk5MLWhB?oc=5",
+     "source": "证券之星",
+     "time": "2026-12-30T22:52:10Z",
+     "desc": "12月30日科创创新药ETF国泰基金份额增加1400万份，重仓股艾力斯、百济神州、荣昌生物_基金提醒_雷达 证券之星",
+     "section": "交易速览",
+     "summary": "科创创新药ETF国泰份额增1400万份，重仓艾力斯、百济神州、荣昌生物。"
+    },
+    {
+     "title": "JP Morgan 2027 Preview: Bristol Myers Squibb Builds for the 2030s",
+     "url": "https://www.pharmexec.com/view/jp-morgan-2027-preview-bristol-myers-squibb-builds-2030s",
+     "source": "Pharmaceutical Executive",
+     "time": "2026-12-30T11:00:00Z",
+     "desc": "BMS heads into J.P. Morgan 2027 after a $1.8B Halia deal and a CAR-T setback, with investors watching if its pipeline can offset patent losses.",
+     "section": "交易速览",
+     "summary": "JP Morgan 2027前瞻：BMS完成18亿美元Halia交易后布局2030年代。"
     }
    ]
   },
@@ -166,13 +184,22 @@
    "label": "行业动态",
    "items": [
     {
-     "title": "财报解读｜创新药对外授权收入到账，恒瑞医药业绩回到两位数增长",
-     "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE03Xzl1ZVd5TFdnY2NDZnhZQUpwZlVXUHRubFdLZ3VybV8zY0NuaGdZSGc1RGhyZklYcnRYUHhxbWE4NEJZMVpKbEszaHpkVmhj?oc=5",
-     "source": "第一财经",
-     "time": "2026-12-29T16:01:10Z",
-     "desc": "财报解读｜创新药对外授权收入到账，恒瑞医药业绩回到两位数增长 第一财经",
+     "title": "南模生物今日涨停20%！创新药上游陆续爆发",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5PRVYtMVVuUnRnZlBTdmxVYWxZUWtmRnNHeHFFZGJ1STd3SGhMc0N1MEY5RHYtUUVuTURleGQzdmxfTVR6TldOR1hMTHpNWE9JWnkyOXI4Y096QnhsejFmQUpuTEt2ZXBZbXp2RTJ0QW16QS1WSkMtNWozTEJJdw?oc=5",
+     "source": "ByDrug",
+     "time": "2027-01-01T22:40:43Z",
+     "desc": "南模生物今日涨停20%！创新药上游陆续爆发 ByDrug",
      "section": "行业动态",
-     "summary": "恒瑞医药创新药对外授权收入到账，业绩恢复两位数增长。"
+     "summary": "南模生物涨停20%，创新药上游产业链陆续爆发。"
+    },
+    {
+     "title": "老牌龙头药企转型进阶：从发现分子到兑现价值",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE81dDVtckU3TzdBdFBzM2o4XzZLblBIWVFaM25zcFBqakVNUm1JUTZYTy1UdUtvVXdRRHVDSG9QeS03UFVNbmVrSVpmY0N2NjY4c05rVGVjZ251eUMtZUx5b3RvZmw?oc=5",
+     "source": "中国经营网",
+     "time": "2027-01-01T20:13:00Z",
+     "desc": "老牌龙头药企转型进阶：从发现分子到兑现价值 中国经营网",
+     "section": "行业动态",
+     "summary": "中国经营网报道老牌龙头药企转型，从分子发现走向价值兑现。"
     },
     {
      "title": "Seres caps 2026 with search for a new home for live biotherapeutics",
@@ -181,7 +208,7 @@
      "time": "2026-12-31T15:54:51Z",
      "desc": "Seres Therapeutics' 15-year journey of transforming poop into treatments, beginning in the labs of Flagship Pioneering, could be reaching its conclusion. The Cambridge, MA-based biotech said on the penultimate day of ...",
      "section": "行业动态",
-     "summary": "Seres Therapeutics为其活体生物药寻找新归属，结束15年研发历程。"
+     "summary": "Seres Therapeutics为活体生物药业务寻找新归宿，结束15年探索。"
     },
     {
      "title": "Lilly cuts Zepbound price to take on Novo’s new obesity med Glemway",
@@ -199,16 +226,7 @@
      "time": "2026-12-31T11:00:00Z",
      "desc": "AbbVie heads into J.P. Morgan 2027 with Humira erosion largely absorbed, new depression data and a wave of AI and bispecific deals.",
      "section": "行业动态",
-     "summary": "AbbVie携Humira专利到期影响消化、新抑郁数据及管线进展进入J.P. Morgan 2027。"
-    },
-    {
-     "title": "稳中有进 笃行致远 | 恒瑞医药2026年盘点",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBFZFJMckZEYVNsaExNMUo4cmN4NXZuc3N3QW1OZXc2X0YzUERoUzVBUGlFNFp5OW1sUTdVNDJ5azJraHcxRnk2eVNXaGE3a1hrVm5hOEk0dXYwbDdoOVJVSHlQZVZ3RVFkalM0SU9CZHhoNHVGWUhHX3h2RjhPZw?oc=5",
-     "source": "ByDrug",
-     "time": "2026-12-31T10:09:00Z",
-     "desc": "稳中有进 笃行致远 | 恒瑞医药2026年盘点 ByDrug",
-     "section": "行业动态",
-     "summary": "恒瑞医药2026年盘点：稳中有进，笃行致远。"
+     "summary": "JP Morgan 2027前瞻：AbbVie完成Humira专利到期冲击消化，转向增长。"
     },
     {
      "title": "STAT+: The top medical advances of 2026",
@@ -218,24 +236,6 @@
      "desc": "By any measure, 2026 was a banner year for medical innovation.",
      "section": "行业动态",
      "summary": "STAT盘点2026年重大医学进展，称其为医疗创新丰收年。"
-    },
-    {
-     "title": "IQVIA 2026报告：中国创新药不到10%为first-in-class，全球为38%",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1ZbjJHVjhkYlkzYlNJak1wTVZSWENCUUtwOW1QRmRCRFRMaEtHMHZCbENOSTJ2ajk1VWRBcjV4bWxtZ0poci1MT3dhRGFwSWVKLXVnZEYwVHY2QjlEQzVMZjdiREwxa0JCcXFUNHdpeldIbXQzM0poaG52cGdrUQ?oc=5",
-     "source": "ByDrug",
-     "time": "2026-12-31T05:56:00Z",
-     "desc": "IQVIA 2026报告：中国创新药不到10%为first-in-class，全球为38% ByDrug",
-     "section": "行业动态",
-     "summary": "IQVIA 2026报告：中国创新药first-in-class占比不足10%，全球为38%。"
-    },
-    {
-     "title": "百亿美元之后，创新药BD的下一个战场在哪里？",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5VTmhsLTgyWEZ5cUkyXzA5bGZ4TEg3c3ZUNG03OTV2MENJMkJaYndCaWNZbTk1Q0xPbGhQNVNfWlY3N2dlNHZlN1lZUkNCbGJxb3lDWEJoNS1EOHJraU9ObkwxZ3pNNXlZVjFCX0FMVlNKMEJlcG91RFlPWFppZw?oc=5",
-     "source": "ByDrug",
-     "time": "2026-12-31T03:56:00Z",
-     "desc": "百亿美元之后，创新药BD的下一个战场在哪里？ ByDrug",
-     "section": "行业动态",
-     "summary": "探讨百亿美元之后创新药BD的下一个战场。"
     },
     {
      "title": "两江新区政协复兴地区委员组调研生物医药产业发展",
@@ -253,25 +253,7 @@
      "time": "2026-12-31T02:23:50Z",
      "desc": "【成都】聚焦企业创新药研发全周期 助力生物医药产业建圈强链 四川统一战线",
      "section": "行业动态",
-     "summary": "成都聚焦企业创新药研发全周期，助力生物医药产业建圈强链。"
-    },
-    {
-     "title": "JP Morgan 2027 Preview: Bristol Myers Squibb Builds for the 2030s",
-     "url": "https://www.pharmexec.com/view/jp-morgan-2027-preview-bristol-myers-squibb-builds-2030s",
-     "source": "Pharmaceutical Executive",
-     "time": "2026-12-30T11:00:00Z",
-     "desc": "BMS heads into J.P. Morgan 2027 after a $1.8B Halia deal and a CAR-T setback, with investors watching if its pipeline can offset patent losses.",
-     "section": "行业动态",
-     "summary": "BMS携18亿美元Halia交易及CAR-T挫折进入J.P. Morgan 2027，布局2030年代。"
-    },
-    {
-     "title": "Recursion Pharmaceuticals (RXRX) Fell While Sales Rose",
-     "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNX0xzY1lqYV8tRlZfZXBRNGt0RDh0cU45dWc2YmxkUXdWZ010VjU3WkVobWhHUkdsZUN5bTJFaG55R1R6Ynk0WTZSVHlCcFZQQ21BczE2RWZXR3RqS0ZqRkUySGxKbWU5QVpZRWRIdmN6SjRUMUxOblBCNWFnNUVtUnlOWU5yM2JhbHdwVmNZZ0hkS0dEWnk3M1hqQmIzUDZ2NWZZWEljdG1wdXpBcnkyWl9kWjctVmZxTlVnWGRzNDZPaE1wdXhIcHp4bUNiei1tY19HMTdlMjNCbW5vUW1SREFEZWo5QdIB6wFBVV95cUxNbkJibDN0Q2FXcDJfc3NtZ2hHWjM2MXBERFFya21EMEFCVks5TmVObzRWQ1U4cXFIOWFqQ3c5dFh5cDFCQWxhbEdpcVZnUW5SYXR0ZEZEdnR0WjIyblFCbXlzUUhJX2ZLY1A2MjZPYkR5SzBUMTVVVVh1djA0b09Ya1RGNzRtV3VIanp3YXFOSFRUakV2T3pxbEVfV0dTLU45LUxWR3dpMzBET0VvWlhreVVXOFI2TGp1WkR6Zm1EVTRUVTlELURiMEtTTDZLWGtWZ3FqV1c5WWRHbVluSU5RUjJuWV9lV2ZZaU9N?oc=5",
-     "source": "Simply Wall St",
-     "time": "2026-12-30T04:21:44Z",
-     "desc": "Recursion Pharmaceuticals (RXRX) Fell While Sales Rose Simply Wall St",
-     "section": "行业动态",
-     "summary": "Recursion Pharmaceuticals销售额增长但股价下跌。"
+     "summary": "成都聚焦创新药研发全周期，助力生物医药产业建圈强链。"
     }
    ]
   },
@@ -285,7 +267,7 @@
      "time": "2026-12-30T00:00:00Z",
      "desc": "本报讯（融媒体中心 许淑芳）近日，北京经开区企业北京神州细胞生物技术集团股份公司控股子公司神州细胞工程有限公司（以下简称“神州细胞”）与云顶新耀医药科技有限公司（以下简称“云顶新耀”）达成合作与许可协议，将1类创新药SCT650C在大中华区（包括中国内地、中国香港、中国澳门和中国台湾地区）的开发和商业化权益授予云顶新耀，并由云顶新耀旗下主体担任药品上市许可持有人。 根据协议，神州细胞将继续负责SCT650C用于治疗银屑病、强直性脊柱炎、类风湿关节炎及化脓性汗腺炎四项适应症在中国大陆地区的研发并承担全部费用。云顶新耀需向神州细胞支付人民币2.2亿元的首付款",
      "section": "亦庄园区动态",
-     "summary": "北京经开区神州细胞与云顶新耀达成合作与许可协议，推动1类创新药SCT650C商业化。"
+     "summary": "北京经开区神州细胞与云顶新耀达成合作与许可协议，推进1类创新药SCT650C商业化。"
     },
     {
      "title": "加科思自研新药获得美国FDA临床“入场券”",
@@ -294,16 +276,7 @@
      "time": "2026-12-28T00:00:00Z",
      "desc": "本报讯（融媒体中心 许淑芳）近日，北京经开区企业北京加科思新药研发有限公司（以下简称“加科思”）宣布，其自主研发的HER2-STING免疫细胞招募型抗体偶联药物JAB-BX467的新药临床试验申请获美国食品药品监督管理局（FDA）批准，拟用于开展针对晚期实体瘤患者的I/IIa期临床试验，标志着该药物正式从早期研发进入临床试验阶段，取得新药研发的关键突破。 JAB-BX467是一款靶向HER2的STING招募剂抗体偶联药物。STING是人体免疫系统里一个重要的“开关”，激活它，可以唤醒免疫系统去攻击肿瘤。所谓“招募剂”，就是能把STING这个开关“拉响”的",
      "section": "亦庄园区动态",
-     "summary": "北京经开区加科思HER2-STING抗体偶联药物JAB-BX467获美国FDA临床试验许可。"
-    },
-    {
-     "title": "经开区医疗器械企业扩产提效忙交付",
-     "url": "https://kfqgw.beijing.gov.cn/cxyzkfq/yzal/202612/t20261225_5016784.html",
-     "source": "北京亦庄·经开区官网",
-     "time": "2026-12-25T00:00:00Z",
-     "desc": "本报讯（融媒体中心 许淑芳）近日，走进位于北京经开区的北京科仪邦恩医疗器械科技有限公司（以下简称“科仪医疗”）生产车间，自动化设备一字排开，轰鸣声扑面而来，关节、运动医学、脊柱、创伤四类产品线同步运转，一片繁忙的生产景象。公司创始人兼董事长郭谦介绍：“现在我们所处的生产空间大约1万平方米，产线全部是饱和生产状态，机器昼夜运转，各类临床急需产品从这里持续发往全国各地。” 科仪医疗深耕骨科植入类医疗器械，产品覆盖关节、脊柱、创伤、运动医学四大板块，在集中带量采购常态化的行业背景下，公司稳步推进全国渠道建设，目前地市级市场基本完成布局，产品进入全国千余家医院，",
-     "section": "亦庄园区动态",
-     "summary": "北京经开区科仪医疗扩产提效，关节、运动医学、脊柱、创伤四类产品线同步运转。"
+     "summary": "北京经开区加科思HER2-STING ADC药物JAB-BX467获FDA临床试验许可。"
     }
    ]
   },
@@ -311,94 +284,13 @@
    "label": "论文研究",
    "items": [
     {
-     "title": "Antifungal activity of Moringa oleifera extract-incorporated polymethyl methacrylate denture base resin at graded concentrations (0.5%, 1%, and 2% wt/wt) against Candida albicans : An in vitro study.",
-     "url": "https://doi.org/10.4103/jips.jips_295_26",
+     "title": "The importance of neonatal intensive care literature in the guidelines for the treatment of neonatal pulmonary hypertension.",
+     "url": "https://doi.org/10.1016/j.healun.2026.11.024",
      "source": "Europe PMC",
-     "time": "2026-12-31T16:00:00Z",
-     "desc": "期刊 。To assess the antifungal activity of heat cured PMMA with different concentrations of MOE (0.5%, 1% and 2% wt/wt) against C. albicans (ATCC 10231). Four groups of 80 polymethylmethacrylate (PMMA) disc samples (20 mm×3 mm) were prepared according to ISO 20795-1",
-     "section": "论文研究",
-     "summary": "体外研究评估含Moringa oleifera提取物的PMMA义齿基托树脂对白色念珠菌的抗真菌活性。"
-    },
-    {
-     "title": "Circulating miR-371a-3p Quantification for Malignant Germ Cell Tumour Detection: Use of the TaqMan Standard/Classic Methodology, Not the Fast/Advanced System, Critical for Optimal Assay Sensitivity.",
-     "url": "https://doi.org/10.1111/andr.70479",
-     "source": "Europe PMC",
-     "time": "2026-12-31T16:00:00Z",
+     "time": "2027-01-01T16:00:00Z",
      "desc": "期刊 。",
      "section": "论文研究",
-     "summary": "评估循环miR-371a-3p定量检测恶性生殖细胞肿瘤，强调TaqMan标准法对灵敏度的重要性。"
-    },
-    {
-     "title": "National Activity of the Italian Group for Bone Marrow and Stem Cell Transplantation (GITMO): A Ten-Year Analysis of Hematopoietic Stem Cell Transplantation and CAR-T Cell Therapy in Italy (2015-2025).",
-     "url": "https://doi.org/10.1002/hon.70318",
-     "source": "Europe PMC",
-     "time": "2026-12-31T16:00:00Z",
-     "desc": "期刊 。The Italian Group for Bone Marrow and Stem Cell Transplantation (GITMO) maintains a prospective national registry that captures all cellular therapies performed across Italy, including hematopoietic stem cell transplantation (HSCT) and chimeric antigen recepto",
-     "section": "论文研究",
-     "summary": "意大利GITMO十年分析（2015-2025）造血干细胞移植与CAR-T细胞治疗活动。"
-    },
-    {
-     "title": "Metabolomics-guided Profiling of Antiplasmodial Metabolites From Dialium lopense Breteler Sawmill By-Products.",
-     "url": "https://doi.org/10.1002/cbdv.72075",
-     "source": "Europe PMC",
-     "time": "2026-12-31T16:00:00Z",
-     "desc": "期刊 。Dialium lopense Breteler (Fabaceae), an endemic species traditionally used in Gabonese ethnomedicine for malaria management, is here investigated for the first time for its phytochemical composition and antiplasmodial potential, with a particular focus on its ",
-     "section": "论文研究",
-     "summary": "代谢组学指导分析Dialium lopense锯木副产物中的抗疟代谢物。"
-    },
-    {
-     "title": "From Metabolites to Modifications: Integrating Lipid Metabolism and S-Palmitoylation in Inflammatory Bowel Disease.",
-     "url": "https://doi.org/10.1096/fsb2.72621",
-     "source": "Europe PMC",
-     "time": "2026-12-31T16:00:00Z",
-     "desc": "期刊 。Inflammatory bowel disease (IBD) is driven by immune dysregulation, barrier disruption, and gut microbiota imbalance, with emerging evidence highlighting the critical roles of abnormal lipid metabolism and protein S-palmitoylation. Lipids not only fuel inflamm",
-     "section": "论文研究",
-     "summary": "综述整合脂质代谢与S-棕榈酰化在炎症性肠病中的作用。"
-    },
-    {
-     "title": "Pareto front convexity and non-convexity evaluation in oropharyngeal cancer radiotherapy.",
-     "url": "https://doi.org/10.1002/acm2.70934",
-     "source": "Europe PMC",
-     "time": "2026-12-31T16:00:00Z",
-     "desc": "期刊 。Modern radiotherapy aims for a uniform dose to the planning target volume (PTV) and the lowest achievable dose to multiple organs at risk (OAR). The continuum of optimal solutions to this multi-criteria optimization (MCO) problem forms the Pareto front, where ",
-     "section": "论文研究",
-     "summary": "评估口咽癌放疗中Pareto前沿的凸性与非凸性。"
-    },
-    {
-     "title": "An integrated diffusion-weighted imaging processing and interpretation platform for MR-guided radiotherapy.",
-     "url": "https://doi.org/10.1002/acm2.70958",
-     "source": "Europe PMC",
-     "time": "2026-12-31T16:00:00Z",
-     "desc": "期刊 。Magnetic resonance imaging-guided linear accelerators (MR-Linacs) can acquire diffusion-weighted imaging (DWI) repeatedly during a treatment course. Using these low-signal-to-noise-ratio scans clinically requires reliable quantitative processing and interpreta",
-     "section": "论文研究",
-     "summary": "开发整合弥散加权成像处理与解读平台，用于MR引导放疗。"
-    },
-    {
-     "title": "Performance evaluation of an open-source software toolkit for medical linear accelerator imaging quality assurance tasks for resource-limited clinics.",
-     "url": "https://doi.org/10.1002/acm2.70951",
-     "source": "Europe PMC",
-     "time": "2026-12-31T16:00:00Z",
-     "desc": "期刊 。Numerous commercial software platforms exist for quality assurance (QA) of medical linear accelerator (LINAC)-based imaging systems. However, in resource-limited settings, the high cost of these tools can pose a financial challenge. This study comparatively be",
-     "section": "论文研究",
-     "summary": "评估开源软件工具包在资源有限诊所医用直线加速器成像质控中的性能。"
-    },
-    {
-     "title": "AI and radiomics-driven clinical classification of cardiac sarcoidosis using myocardial FDG PET imaging.",
-     "url": "https://doi.org/10.1002/acm2.70971",
-     "source": "Europe PMC",
-     "time": "2026-12-31T16:00:00Z",
-     "desc": "期刊 。Myocardial Fluorodeoxyglucose (FDG) Positron Emission Tomography (PET) scans are utilized to clinically diagnose cardiac sarcoidosis. Due to the low prevalence of cardiac sarcoidosis, radiologists at low-volume centers may have limited experience interpreting ",
-     "section": "论文研究",
-     "summary": "Europe PMC刊发研究，用AI与影像组学基于心肌FDG PET对心脏结节病进行临床分类。"
-    },
-    {
-     "title": "Future directions to support online adaptive treatments in multi-vendor environments.",
-     "url": "https://doi.org/10.1002/acm2.70955",
-     "source": "Europe PMC",
-     "time": "2026-12-31T16:00:00Z",
-     "desc": "期刊 。With the growing adoption of online adaptive workflows and advanced imaging in multi-vendor clinics, IHE-RO (Integrating the Healthcare Enterprise-Radiation Oncology) is advancing two complementary standards to address the need for in-session data exchange and",
-     "section": "论文研究",
-     "summary": "Europe PMC刊文探讨多厂商环境下支持在线自适应放疗的未来方向。"
+     "summary": "Europe PMC刊文探讨新生儿重症监护文献在新生儿肺动脉高压治疗指南中的重要性。"
     }
    ]
   },
@@ -406,13 +298,13 @@
    "label": "政策追踪",
    "items": [
     {
-     "title": "解读创新药首发价格新规：分数怎么变成价格，锚点又设在哪里？",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4wZGxLZ01vM0xfRlNzb0tZeDhxSnE0Ql95TU9sVldjejAtUnlYMWZQX203VG9ydjNPektjTFZsUU05eWt1N1NDUEx0QXEtYVB6ektYV3VCZy1TUHB1SGNTOWJobER6Y25xcjROQXFCcTdNdURaZUprbE5DYXJGdw?oc=5",
-     "source": "ByDrug",
-     "time": "2026-12-31T11:43:00Z",
-     "desc": "解读创新药首发价格新规：分数怎么变成价格，锚点又设在哪里？ ByDrug",
+     "title": "泰州生物医药撮合体系全省推广",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNemtTSUJUTENMWmpZOThBV3loYklUYW5ZcTlyWWVSQW05ckI5V0d6VHVPT3I3Q1JuOFhsbVNKU2ZhS0dDZ3BtYWc4MVZPSXBkSkdNbGJzU1BuSU5vYkhKekpNR2p4WVVCM09XLTA1M2JGYXBBZzZiSk05WnY2ZXdHSklCel91TjNxR3hGd3prSQ?oc=5",
+     "source": "泰州市人民政府",
+     "time": "2026-12-31T08:26:00Z",
+     "desc": "泰州生物医药撮合体系全省推广 泰州市人民政府",
      "section": "政策追踪",
-     "summary": "解读创新药首发价格新规，分析评分如何转化为价格及锚点设定。"
+     "summary": "泰州生物医药撮合体系获全省推广，助力产业对接。"
     }
    ]
   },
@@ -420,31 +312,40 @@
    "label": "政策与观点",
    "items": [
     {
+     "title": "2026创新药的一张答卷",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5idFo5YnJENFV6VTNIajR5WDAtVWpVNTRNMEZXNThkczNFOEpJRm9UNHhIWVdhSFZCWFdsemdIT01RV0NzajQ1azJlS2Z2YTVyQWh6blhjMUtLUmNyMGN3WURMQVNlclRUQ19iVWM5TXpveUJLdjl2aVRnRlNKdw?oc=5",
+     "source": "ByDrug",
+     "time": "2027-01-02T02:21:00Z",
+     "desc": "2026创新药的一张答卷 ByDrug",
+     "section": "政策与观点",
+     "summary": "ByDrug刊文回顾2026年创新药发展答卷，梳理行业进展与挑战。"
+    },
+    {
+     "title": "创新药的下半场：从分子到生意",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9KbnY2MXo5WVNORXI1ODcxcklycW5zM1UxX0t0VmhYajl1bTdYNGZrVHVYVEN5WEVlVzZiYjhBdDNFbm90Qmo5UHdWYmU1UWU3bzFTQW9zMDBpN3Ffb1BsRkN1UDY?oc=5",
+     "source": "中国经营网",
+     "time": "2027-01-01T20:16:00Z",
+     "desc": "创新药的下半场：从分子到生意 中国经营网",
+     "section": "政策与观点",
+     "summary": "中国经营网评论：创新药下半场聚焦从分子到商业化的转化。"
+    },
+    {
+     "title": "IQVIA 2026报告：中国创新药不到10%为first-in-class，全球为38%",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1ZbjJHVjhkYlkzYlNJak1wTVZSWENCUUtwOW1QRmRCRFRMaEtHMHZCbENOSTJ2ajk1VWRBcjV4bWxtZ0poci1MT3dhRGFwSWVKLXVnZEYwVHY2QjlEQzVMZjdiREwxa0JCcXFUNHdpeldIbXQzM0poaG52cGdrUQ?oc=5",
+     "source": "ByDrug",
+     "time": "2026-12-31T05:56:00Z",
+     "desc": "IQVIA 2026报告：中国创新药不到10%为first-in-class，全球为38% ByDrug",
+     "section": "政策与观点",
+     "summary": "IQVIA 2026报告：中国创新药first-in-class占比不足10%，全球为38%。"
+    },
+    {
      "title": "医药行业2027年投资策略：中国创新持续绽放锋芒，AI制药有望带来新增量",
      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOMlVNQm0yc05aTVRJcmIzMUE5alhleHc2TW84N3lpbWpUa0tmR3FKeUZUa3lJSmk1SmZyZks3Q1Vab2ZYNWFLOGpkd0F1Ull3ZTE0cHNjUC1FbFpJaWI1V1ZYMTJ3dXdiUXVNazE1MmtlbDUySVBjSjBXRmdZQXQtWA?oc=5",
      "source": "ByDrug",
      "time": "2026-12-31T01:11:36Z",
      "desc": "医药行业2027年投资策略：中国创新持续绽放锋芒，AI制药有望带来新增量 ByDrug",
      "section": "政策与观点",
-     "summary": "医药行业2027年投资策略：中国创新持续绽放，AI制药有望带来新增量。"
-    },
-    {
-     "title": "Former Pfizer CSO, NVIDIA & Lilly on AI Drug Discovery",
-     "url": "https://www.fiercebiotech.com/resource/former-pfizer-cso-nvidia-lilly-ai-drug-discovery",
-     "source": "Fierce Biotech",
-     "time": "2026-12-29T19:56:16Z",
-     "desc": "Former Pfizer CSO, NVIDIA & Lilly on AI Drug Discovery Is AI delivering on its promise in drug discovery? Hear from former Pfizer CSO Dr. Mikael Dolsten and leaders from NVIDIA and Eli Lilly as they explore real-world progress, remaining challenges, and the path from AI models to medicines. Join us during JPM Week on Jan 13 in San Francisco or online. pesurya Tue, 12/29/2026 - 14:56 Is AI delivering on its promise in drug discovery? Hear from former Pfizer CSO Dr. Mikael Dolsten and leaders from NVIDIA and Eli Lilly as they explore real-world progress, remaining challenges, and the path from AI models to medicines. Join us during JPM Week on Jan 13 in San Francisco or online. GenScript Resource Type Industry Event fierce_preview_issue.jpg Tue, 12/29/2026 - 14:56 Biotech Landing Page Url Learn More Byline Hosted by GenScript & ProBio",
-     "section": "政策与观点",
-     "summary": "前辉瑞CSO、NVIDIA与礼来高管探讨AI药物发现是否兑现承诺。"
-    },
-    {
-     "title": "The Case for Integrated Development: Q&A with Luke Wilson",
-     "url": "https://www.pharmexec.com/view/case--integrated-development-qa-luke-wilson",
-     "source": "Pharmaceutical Executive",
-     "time": "2026-12-29T11:00:00Z",
-     "desc": "Luke Wilson discusses how aligning clinical, manufacturing, and supply planning early can help emerging biotechs avoid costly delays and preserve runway toward key milestones.",
-     "section": "政策与观点",
-     "summary": "Luke Wilson谈整合开发：早期对齐临床、生产与供应规划助力新兴企业。"
+     "summary": "医药行业2027投资策略：中国创新持续绽放，AI制药有望带来新增量。"
     },
     {
      "title": "Opinion: The most-read First Opinions of 2026",
@@ -453,7 +354,7 @@
      "time": "2026-12-31T09:30:00Z",
      "desc": "STAT’s most read First Opinion essay of 2026 was no surprise.",
      "section": "政策与观点",
-     "summary": "STAT盘点2026年阅读量最高的First Opinion评论文章。"
+     "summary": "STAT盘点2026年最受关注的第一观点评论文章。"
     }
    ]
   }
